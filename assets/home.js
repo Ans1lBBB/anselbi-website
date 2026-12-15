@@ -111,7 +111,7 @@
     setTimeout(function () { boot.hidden = true; }, 500);
   }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=4")
+  import("/assets/immersive/world.js?v=5")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");

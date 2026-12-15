@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ansel Bi</title>
-    <meta name="description" content="キュレーター兼インディーアプリ開発者 Ansel Bi。15年以上、四大陸で約60の展覧会を企画。キュレーションの美学をオリジナルアプリとiMessageステッカーに注ぐ。">
+    <meta name="description" content="Ansel Bi。出荷まで届くアプリ、ウェブサイト、ショート動画をつくります。">
     <meta name="keywords" content="Ansel Bi, キュレーター, インディー開発者, ProfitFairy, RubyDays, AIOS Sea, 台客柴, MeowCAT">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.anselbi.com/zh-tw/">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.anselbi.com/zh-cn/">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.anselbi.com/ja/">
     <meta property="og:title" content="Ansel Bi">
-    <meta property="og:description" content="キュレーター兼インディーアプリ開発者 Ansel Bi。15年以上、四大陸で約60の展覧会を企画。キュレーションの美学をオリジナルアプリとiMessageステッカーに注ぐ。">
+    <meta property="og:description" content="Ansel Bi。出荷まで届くアプリ、ウェブサイト、ショート動画をつくります。">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:image" content="https://www.anselbi.com/apple-touch-icon.png">
     <meta name="twitter:card" content="summary">
@@ -27,71 +27,67 @@
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e2bd5f7ddf3049f3b2d845ae133f7276"}'></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
     <style>* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: auto; }
+html { scroll-behavior: auto; background: #000; }
 body {
     font-family: Inter, "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif;
-    background: #05070d;
-    color: #f4f7fb;
-    line-height: 1.45;
+    background: #000;
+    color: #ededee;
+    line-height: 1.5;
     overflow-x: hidden;
     color-scheme: dark;
 }
 img { max-width: 100%; display: block; }
 button, a { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid #7eb6ff; outline-offset: 3px; }
-::selection { background: rgba(90, 140, 255, 0.35); }
+:focus-visible { outline: 2px solid #ededee; outline-offset: 3px; }
+::selection { background: rgba(237, 237, 238, 0.22); }
 
 .topnav {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     z-index: 8;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: max(14px, env(safe-area-inset-top)) 6vw 14px;
-    background: linear-gradient(#05070d, rgba(5, 7, 13, 0));
+    padding: max(12px, env(safe-area-inset-top)) 7vw 12px;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(237, 237, 238, 0.08);
 }
 .brand {
     text-decoration: none;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
     font-size: 0.78rem;
-    font-weight: 560;
+    font-weight: 500;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
 }
-.top-links { display: flex; gap: 22px; }
+.top-links { display: flex; gap: 28px; }
 .top-links a {
     text-decoration: none;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(244, 247, 251, 0.72);
+    font-size: 0.84rem;
+    color: rgba(237, 237, 238, 0.72);
     min-height: 44px;
     display: inline-flex;
     align-items: center;
 }
-html[lang^="zh"] .top-links a,
-html[lang="ja"] .top-links a,
-html[lang="ko"] .top-links a { text-transform: none; letter-spacing: 0.04em; font-size: 0.86rem; }
 .top-links a:hover { color: #fff; }
 .lang-switch { display: flex; align-items: center; }
-.lang-divider { color: rgba(244, 247, 251, 0.28); font-size: 0.7rem; }
+.lang-divider { color: rgba(237, 237, 238, 0.28); font-size: 0.72rem; }
 .lang-btn {
     text-decoration: none;
-    color: rgba(244, 247, 251, 0.45);
+    color: rgba(237, 237, 238, 0.45);
     font-size: 0.72rem;
     min-height: 44px;
     padding: 0 6px;
     display: inline-flex;
     align-items: center;
 }
-.lang-btn.active { color: #f4f7fb; }
+.lang-btn.active { color: #fff; }
 
 .gl-canvas {
     position: fixed;
@@ -103,91 +99,106 @@ html[lang="ko"] .top-links a { text-transform: none; letter-spacing: 0.04em; fon
     pointer-events: none;
     opacity: 0;
 }
-body.gl .gl-canvas { opacity: 1; transition: opacity 0.8s ease; }
+body.gl .gl-canvas { opacity: 1; transition: opacity 0.6s ease; }
 .boot {
     position: fixed;
     top: 0; left: 0; right: 0;
-    height: 2px;
+    height: 1px;
     z-index: 20;
-    background: rgba(126, 182, 255, 0.15);
+    background: rgba(237, 237, 238, 0.12);
 }
 .boot[hidden] { display: none; }
-.boot span { display: block; height: 100%; width: 0; background: #7eb6ff; animation: boot 1s ease forwards; }
-.boot.is-done { opacity: 0; transition: opacity 0.4s ease; }
+.boot span { display: block; height: 100%; width: 0; background: #ededee; animation: boot 0.8s ease forwards; }
+.boot.is-done { opacity: 0; transition: opacity 0.3s ease; }
 @keyframes boot { to { width: 100%; } }
 
 main { position: relative; z-index: 2; }
-.copy h1, .copy h2, .copy h3 {
-    font-family: "Cormorant Garamond", "Noto Serif TC", "Noto Serif SC", serif;
-    font-weight: 400;
-    letter-spacing: -0.03em;
+.screen { min-height: 100vh; display: flex; align-items: center; position: relative; }
+.copy { width: min(640px, 100%); padding: 14vh 0 12vh 7vw; }
+h1, h2, h3 {
+    font-family: "Inter Tight", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Inter, sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: #fff;
 }
-.copy h1 { font-size: clamp(4.4rem, 10vw, 8.2rem); line-height: 0.86; }
-.copy h2 { font-size: clamp(2.8rem, 5.5vw, 4.6rem); line-height: 0.95; margin: 0.15em 0 0.35em; }
-.copy h3 { font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1; margin: 0.2em 0; }
-.role { letter-spacing: 0.06em; }
-.kicker, .cat, .idx {
-    color: #9eb6ff;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+h1 { font-size: clamp(3.4rem, 6.4vw, 4.6rem); }
+h2 { font-size: clamp(2.35rem, 4.2vw, 3.2rem); margin: 0.15em 0 0.45em; }
+h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin: 0.1em 0 0.35em; }
+.kicker {
+    color: rgba(237, 237, 238, 0.45);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+    margin-bottom: 1.1rem;
 }
-html[lang^="zh"] .kicker, html[lang="ja"] .kicker, html[lang="ko"] .kicker,
-html[lang^="zh"] .cat, html[lang="ja"] .cat, html[lang="ko"] .cat { text-transform: none; letter-spacing: 0.06em; font-size: 0.84rem; }
-.role, .line, .frame-line { color: rgba(244, 247, 251, 0.78); max-width: 28rem; }
-.role { margin-top: 0.8rem; font-size: 1.05rem; }
-.line { margin: 0.7rem 0 1rem; font-size: 1.02rem; }
-.disclaimer { color: rgba(158, 182, 255, 0.9); font-size: 0.82rem; max-width: 28rem; margin-bottom: 0.8rem; }
-.actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+html[lang^="zh"] .kicker,
+html[lang="ja"] .kicker,
+html[lang="ko"] .kicker { text-transform: none; letter-spacing: 0.04em; font-size: 0.86rem; }
+.lead { font-size: 1.15rem; color: rgba(237, 237, 238, 0.78); max-width: 28rem; margin-top: 1rem; }
+.pain { color: rgba(237, 237, 238, 0.5); max-width: 26rem; margin-bottom: 0.7rem; }
+.line { max-width: 28rem; margin-bottom: 0.6rem; }
+.note, .disclaimer { color: rgba(237, 237, 238, 0.5); font-size: 0.88rem; max-width: 28rem; margin: 0.4rem 0 0.8rem; }
+.actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 1.4rem; }
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    background: #ededee;
+    color: #0a0a0b;
+    text-decoration: none;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 0;
+    cursor: pointer;
+}
+.cta:hover { background: #fff; }
+.cta .chev { transition: transform 0.2s ease; }
+.cta:hover .chev { transform: translateX(2px); }
+.watch {
+    background: rgba(237, 237, 238, 0.12);
+    border: 0;
+    color: #fff;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.watch:hover { background: rgba(237, 237, 238, 0.2); }
 .store-badge a { display: inline-flex; min-height: 44px; align-items: center; }
 .store-badge img { height: 40px; width: auto; }
-.watch {
-    background: transparent;
-    border: 1px solid rgba(244, 247, 251, 0.45);
-    color: #f4f7fb;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 999px;
-    cursor: pointer;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-size: 0.72rem;
+.steps { list-style: none; margin-top: 0.4rem; max-width: 22rem; }
+.steps li {
+    padding: 0.85rem 0;
+    border-top: 1px solid rgba(237, 237, 238, 0.12);
+    color: rgba(237, 237, 238, 0.72);
+    font-size: 1.05rem;
+    display: flex;
+    gap: 16px;
 }
-html[lang^="zh"] .watch, html[lang="ja"] .watch, html[lang="ko"] .watch { text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; }
-.watch:hover { background: #f4f7fb; color: #05070d; }
+.steps li span { color: rgba(237, 237, 238, 0.35); font-variant-numeric: tabular-nums; width: 1.4rem; }
+.connect-links { display: flex; gap: 22px; margin-top: 0.4rem; flex-wrap: wrap; }
+.connect-links a { text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid rgba(237, 237, 238, 0.35); }
+.privacy-link { display: inline-block; margin-top: 1.6rem; color: rgba(237, 237, 238, 0.4); font-size: 0.75rem; }
 
-.panel, .beat { min-height: 100vh; display: flex; align-items: flex-end; }
-.copy { width: min(440px, 100%); padding: 0 6vw 12vh; }
-#works { display: block; }
-#works > .section-intro { padding: 18vh 6vw 0; }
-#process { min-height: 170vh; align-items: center; }
-#process .copy { position: sticky; top: 22vh; }
-.steps { list-style: none; margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
-.steps li { color: rgba(244, 247, 251, 0.38); font-size: 1.05rem; }
-.steps li.is-on { color: #f4f7fb; }
-#about { display: block; min-height: 260vh; }
-.frame-line { margin-top: 0.45rem; }
-#contact { align-items: flex-end; }
-.connect-links { display: flex; gap: 22px; margin-top: 1.2rem; flex-wrap: wrap; }
-.connect-links a { text-decoration: none; color: #d5e2ff; min-height: 44px; display: inline-flex; align-items: center; }
-.privacy-link { display: inline-block; margin-top: 1.4rem; color: rgba(244, 247, 251, 0.45); font-size: 0.75rem; }
-footer { padding: 0 6vw 28px; color: rgba(244, 247, 251, 0.35); font-size: 0.75rem; position: relative; z-index: 2; }
-
-.fallback-visual { margin-top: 1.4rem; }
+.portrait { width: 112px; margin: 1.3rem 0 0; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.fallback-visual { margin-top: 1.6rem; }
 .fallback-phone {
-    width: min(220px, 62vw);
-    border-radius: 28px;
-    padding: 8px;
-    background: linear-gradient(160deg, #d5dbe6, #6d7380 40%, #1c1f27);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(80, 140, 255, 0.18);
+    width: min(200px, 52vw);
+    border-radius: 22px;
+    padding: 7px;
+    background: #1a1c22;
 }
-.fallback-phone img { border-radius: 22px; width: 100%; height: auto; }
-.fallback-portrait { width: min(280px, 70vw); border-radius: 4px; margin-top: 1rem; }
-
+.fallback-phone img { border-radius: 16px; width: 100%; height: auto; }
 body.gl .fallback-visual { display: none; }
 body.gl main { pointer-events: none; }
 body.gl .topnav, body.gl a, body.gl button { pointer-events: auto; }
-body.gl .copy { text-shadow: 0 10px 30px rgba(5, 7, 13, 0.45); }
 
 .player[hidden] { display: none; }
 .player {
@@ -198,36 +209,36 @@ body.gl .copy { text-shadow: 0 10px 30px rgba(5, 7, 13, 0.45); }
     place-items: center;
     padding: 24px;
 }
-.player-backdrop { position: absolute; inset: 0; background: rgba(5, 7, 13, 0.82); border: 0; cursor: pointer; }
+.player-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.82); border: 0; cursor: pointer; }
 .player-dialog { position: relative; z-index: 1; width: min(420px, 100%); }
-.player-dialog video { width: 100%; max-height: 78svh; background: #000; border-radius: 16px; display: block; }
-.player-caption { margin-top: 10px; text-align: center; font-size: 0.8rem; color: rgba(244, 247, 251, 0.8); }
-.player-tag { display: inline-block; margin-right: 8px; color: #9eb6ff; }
+.player-dialog video { width: 100%; max-height: 78svh; background: #000; border-radius: 4px; display: block; }
+.player-caption { margin-top: 10px; text-align: center; font-size: 0.8rem; color: rgba(237, 237, 238, 0.75); }
+.player-tag { display: inline-block; margin-right: 8px; color: rgba(237, 237, 238, 0.5); }
 .player-close, .player-next {
     position: absolute;
     width: 44px; height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(244, 247, 251, 0.25);
-    background: #12151c;
+    border-radius: 2px;
+    border: 1px solid rgba(237, 237, 238, 0.2);
+    background: #0a0a0b;
     color: #fff;
     cursor: pointer;
 }
 .player-close { top: -8px; right: -8px; }
 .player-next { bottom: 52px; right: 8px; }
 body.player-open { overflow: hidden; }
+footer { padding: 0 7vw 28px; color: rgba(237, 237, 238, 0.35); font-size: 0.75rem; position: relative; z-index: 2; }
 
 @media (max-width: 860px) {
     .top-links { display: none; }
-    .copy { padding: 0 22px 28px; width: 100%; background: linear-gradient(transparent, rgba(5, 7, 13, 0.94) 30%); }
-    .panel, .beat { align-items: flex-end; }
-    #process .copy { position: relative; top: auto; }
-    body.gl .steps li { display: none; }
-    body.gl .steps li.is-on { display: block; font-size: 1.25rem; }
-}
-@media (min-width: 861px) {
-    .panel, .beat { align-items: center; }
-    .copy { padding-bottom: 0; }
-    #hero .copy { align-self: end; padding-bottom: 14vh; }
+    .screen { align-items: flex-end; }
+    .copy {
+        width: 100%;
+        padding: 0 22px 32px;
+        background: linear-gradient(transparent, #000 36%);
+    }
+    .portrait { width: 88px; margin: 1rem 0 0.2rem; }
+    h1 { font-size: 2.7rem; }
+    h2 { font-size: 2.15rem; }
 }
 html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
 </style>
@@ -240,8 +251,8 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
 <header class="topnav">
     <a class="brand" href="/ja/">ANSEL BI</a>
     <nav class="top-links">
+        <a href="#services">サービス</a>
         <a href="#works">作品</a>
-        <a href="#about">について</a>
         <a href="#contact">連絡</a>
     </nav>
     <div class="lang-switch"><a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
@@ -251,89 +262,95 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
             <a href="/ko/" class="lang-btn" hreflang="ko">한국어</a></div>
 </header>
 <main>
-    <section class="panel" id="hero">
+    <section class="screen" id="hero">
         <div class="copy">
             <h1>ANSEL BI</h1>
-            <p class="role">インディーのデジタルクリエイター</p>
+            <p class="lead">出荷まで届くアプリ、ウェブサイト、ショート動画をつくります。</p>
+            <figure class="portrait"><img src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886"></figure>
+            <div class="actions"><a class="cta" href="#contact">プロジェクトを始める <span class="chev" aria-hidden="true">›</span></a></div>
         </div>
     </section>
-    <section id="works">
-        <article class="beat" id="profitfairy" data-product="pf">
+    <section id="services">
+        <article class="screen" id="svc-ios">
             <div class="copy">
-                <p class="kicker">主な作品</p>
-                <h2>つくったもの</h2>
-                <p class="idx">01</p>
-                <h3>ProfitFairy</h3>
-                <p class="cat">ビジネス、財務、生産性</p>
-                <p class="line">見積の前に、本当の粗利を見る。</p>
-                <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/profitfairy-zh-1.mp4|/assets/video/profitfairy-zh-2.mp4|/assets/video/profitfairy-en-haggle.mp4|/assets/video/profitfairy-en-holiday.mp4" data-posters="/assets/video/posters/profitfairy-zh-1.jpg|/assets/video/posters/profitfairy-zh-2.jpg|/assets/video/posters/profitfairy-en-haggle.jpg|/assets/video/posters/profitfairy-en-holiday.jpg" data-tags="繁中|繁中|EN|EN" data-caption="AI生成のシナリオ">見る</button></div>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955"></div></div>
+                <p class="kicker">あなたのためにできること</p>
+                <h2>iOS アプリ</h2>
+                <p class="pain">アイデアは資料のまま。誰も製品にして公開しない。</p>
+                <p class="line">画面から App Store まで、一人で仕上げます。</p>
             </div>
         </article>
-        <article class="beat" id="rubydays" data-product="ruby">
+        <article class="screen" id="svc-web">
             <div class="copy">
-                <p class="idx">02</p>
-                <h3>RubyDays</h3>
-                <p class="cat">周期、手札、養生</p>
+                <h2>ウェブサイト</h2>
+                <p class="pain">サイトが、あなたが誰で何ができるかを伝えていない。</p>
+                <p class="line">伝わるサイトをつくります。今見ているこのページが、その見本です。</p>
+            </div>
+        </article>
+        <article class="screen" id="svc-video">
+            <div class="copy">
+                <h2>ショート動画</h2>
+                <p class="pain">製品はできた。見せるための映像がない。</p>
+                <p class="line">製品を説明し、話を開く短い映像をつくります。</p>
+            </div>
+        </article>
+    </section>
+    <section id="works">
+        <article class="screen" id="rubydays" data-product="ruby">
+            <div class="copy">
+                <p class="kicker">公開済み</p>
+                <h2>RubyDays</h2>
+                <p class="pain">周期は残したい。手札は、自分だけの場所に置きたい。</p>
                 <p class="line">周期のリズムを、自分だけの手札に。</p>
                 <p class="disclaimer">古籍の抜粋は参照のためです。医療上の助言ではありません。</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/rubydays-zh-1.mp4|/assets/video/rubydays-zh-2.mp4" data-posters="/assets/video/posters/rubydays-zh-1.jpg|/assets/video/posters/rubydays-zh-2.jpg" data-tags="繁中|繁中" data-caption="AI生成のシナリオ">見る</button></div>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="小主日記：老中医の月事養生手札" width="900" height="1955" loading="lazy"></div></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="小主日記：老中医の月事養生手札" width="900" height="1955"></div></div>
             </div>
         </article>
-        <article class="beat" id="aios" data-product="aios">
+        <article class="screen" id="profitfairy" data-product="pf">
             <div class="copy">
-                <p class="idx">03</p>
-                <h3>AIOS Sea</h3>
-                <p class="cat">マージゲーム</p>
+                <h2>ProfitFairy</h2>
+                <p class="pain">見積もる前は、本当の粗利がまだ見えにくい。</p>
+                <p class="line">見積の前に、本当の粗利を見る。</p>
+                <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/profitfairy-zh-1.mp4|/assets/video/profitfairy-zh-2.mp4|/assets/video/profitfairy-en-haggle.mp4|/assets/video/profitfairy-en-holiday.mp4" data-posters="/assets/video/posters/profitfairy-zh-1.jpg|/assets/video/posters/profitfairy-zh-2.jpg|/assets/video/posters/profitfairy-en-haggle.jpg|/assets/video/posters/profitfairy-en-holiday.jpg" data-tags="繁中|繁中|EN|EN" data-caption="AI生成のシナリオ">見る</button></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="lazy"></div></div>
+            </div>
+        </article>
+        <article class="screen" id="aios" data-product="aios">
+            <div class="copy">
+                <h2>AIOS Sea</h2>
+                <p class="pain">AIOS Sea はマージゲームです。オペレーティングシステムではありません。</p>
                 <p class="line">潮印を合わせ、37柱の女神を醒ます。</p>
+                <p class="note">MeowCAT と台客柴のステッカーも公開しています。</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/aiossea-en-merge.mp4" data-posters="/assets/video/posters/aiossea-en-merge.jpg" data-tags="EN" data-caption="AI生成のシナリオ">見る</button></div>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/AIOS_icon.png?v=9cfe6de2" alt="AIOS Sea" width="512" height="512" loading="lazy"></div></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/assets/video/posters/aiossea-en-merge.jpg?v=a105c5e3" alt="AIOS Sea" width="540" height="960" loading="lazy"></div></div>
             </div>
         </article>
     </section>
-    <section class="panel" id="process">
+    <section class="screen" id="process">
         <div class="copy">
-            <p class="kicker">制作の過程</p>
-            <h2>アイデアから現実へ</h2>
+            <p class="kicker">進め方</p>
+            <h2>プロジェクトの進み方</h2>
             <ol class="steps">
-                <li>AI の探索</li>
-                <li>プロダクト思考</li>
-                <li>デザイン</li>
-                <li>制作</li>
-                <li>公開</li>
+                <li><span>01</span>話を聞く</li>
+                <li><span>02</span>範囲を決める</li>
+                <li><span>03</span>デザイン</li>
+                <li><span>04</span>制作</li>
+                <li><span>05</span>公開</li>
             </ol>
         </div>
     </section>
-    <section id="about">
-        <article class="beat">
-            <div class="copy">
-                <p class="kicker">背景</p>
-                <h2>別の視点</h2>
-                <p class="idx">かつて</p>
-                <p class="frame-line">15年のキュレーション。約60の展覧会。4つの大陸。</p>
-            </div>
-        </article>
-        <article class="beat">
-            <div class="copy">
-                <p class="idx">転機</p>
-                <p class="frame-line">体験を編むことから、体験をつくることへ。</p>
-            </div>
-        </article>
-        <article class="beat">
-            <div class="copy">
-                <p class="idx">いま</p>
-                <p class="frame-line">使う人と一緒に形にするデジタルプロダクト。</p>
-                <img class="fallback-portrait fallback-visual" src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886" loading="lazy">
-            </div>
-        </article>
+    <section class="screen" id="about">
+        <div class="copy">
+            <p class="lead">元インターナショナル・アートキュレーター。15年、約60の展覧会。味と見せ方に目を配ります。</p>
+        </div>
     </section>
-    <section class="panel" id="contact">
+    <section class="screen" id="contact">
         <div class="copy">
             <h2>一緒につくろう</h2>
+            <div class="actions"><a class="cta" href="mailto:hi@anselbi.com">プロジェクトを始める <span class="chev" aria-hidden="true">›</span></a></div>
             <div class="connect-links">
-                <a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">@Ans1LBi</a>
                 <a href="mailto:hi@anselbi.com">hi@anselbi.com</a>
+                <a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">@Ans1LBi</a>
             </div>
             <a class="privacy-link" href="/ja/privacy/">プライバシーポリシー</a>
         </div>
@@ -462,7 +479,7 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
     setTimeout(function () { boot.hidden = true; }, 500);
   }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=4")
+  import("/assets/immersive/world.js?v=5")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");
