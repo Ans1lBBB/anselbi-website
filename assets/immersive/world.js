@@ -56,12 +56,18 @@ function create(canvas, opts) {
 
   const orb = buildOrb(quality);
   scene.add(orb.group);
-  const works = {
-    ruby: buildCluster("ruby", loadTex, quality),
-    pf: buildCluster("pf", loadTex, quality),
-    aios: buildCluster("aios", loadTex, quality),
-  };
-  Object.values(works).forEach((g) => scene.add(g));
+  let works = null;
+  function ensureWorks() {
+    if (works) return;
+    works = {
+      ruby: buildCluster("ruby", loadTex, quality),
+      pf: buildCluster("pf", loadTex, quality),
+      aios: buildCluster("aios", loadTex, quality),
+    };
+    Object.values(works).forEach((g) => scene.add(g));
+  }
+  if (capture) ensureWorks();
+  else setTimeout(ensureWorks, 1400);
   addRoom(scene, quality);
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -176,15 +182,23 @@ function create(canvas, opts) {
     const p = places[id] || places.hero;
     orb.group.position.set(p[0] + pointer.x * 0.06, p[1], p[2]);
     orb.group.scale.setScalar(p[3] * (1 + Math.sin(time * 0.5) * 0.012));
-    orb.spin.rotation.y = time * 0.16 + pointer.x * 0.35;
-    orb.spin.rotation.x = pointer.y * 0.12;
+    orb.spin.rotation.y = time * 0.12 + pointer.x * 0.28;
+    orb.spin.rotation.x = Math.sin(time * 0.35) * 0.08 + pointer.y * 0.1;
+    if (orb.caustic) orb.caustic.uniforms.uTime.value = time;
 
-    Object.entries(works).forEach(([key, group]) => {
+    if (id === "works" || id === "approach") ensureWorks();
+    if (works) Object.entries(works).forEach(([key, group]) => {
       const on = id === "works" && product === key;
       group.visible = on;
       if (!on) return;
       group.position.set(mobile ? 0.02 : 0.85, mobile ? 0.55 : 0.02, workZ[key]);
       group.rotation.y = pointer.x * 0.08 + Math.sin(time * 0.2) * 0.03;
+      const watch = group.userData.watch;
+      const maps = group.userData.watchMaps;
+      if (watch && maps && maps.length > 1) {
+        const frame = Math.floor(time / 2.4) % maps.length;
+        if (watch.material.map !== maps[frame]) watch.material.map = maps[frame];
+      }
     });
 
     renderer.render(scene, camera);
@@ -221,24 +235,47 @@ function buildEnv(renderer) {
 function buildOrb(quality) {
   const group = new THREE.Group();
   const spin = new THREE.Group();
-  const seg = quality >= 2 ? 72 : 36;
+  const seg = quality >= 2 ? 96 : 48;
+  const causticMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: "varying vec3 vN; varying vec3 vP; void main(){ vN=normalize(normal); vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+    fragmentShader: `
+      uniform float uTime; varying vec3 vN; varying vec3 vP;
+      void main(){
+        vec3 p=normalize(vP);
+        float w1=sin(p.x*7.0+uTime*0.7)*sin(p.y*6.0-uTime*0.5);
+        float w2=sin((p.y+p.z)*8.0-uTime*0.4)*sin(p.x*5.0+uTime*0.6);
+        float c=smoothstep(0.05,0.72,w1*w2);
+        vec3 warm=vec3(0.96,0.90,0.78);
+        vec3 cool=vec3(0.35,0.48,0.95);
+        vec3 col=mix(cool,warm,c);
+        float edge=pow(1.0-abs(dot(vN,vec3(0.0,0.0,1.0))),1.6);
+        gl_FragColor=vec4(col*(0.22+c*0.85)*edge,0.9);
+      }`,
+  });
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.58, seg, seg), causticMat);
   const glass = new THREE.Mesh(
-    new THREE.SphereGeometry(0.9, seg, seg),
+    new THREE.SphereGeometry(0.92, seg, seg),
     new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
       transmission: 1,
-      thickness: 1.4,
-      roughness: 0.04,
-      ior: 1.45,
-      iridescence: 0.45,
-      iridescenceIOR: 1.3,
-      iridescenceThicknessRange: [120, 380],
+      thickness: 1.8,
+      roughness: 0.03,
+      metalness: 0,
+      ior: 1.5,
+      iridescence: 0.35,
+      iridescenceIOR: 1.28,
+      iridescenceThicknessRange: [140, 420],
       clearcoat: 1,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.04,
       transparent: true,
-      opacity: 0.28,
-      envMapIntensity: 1.35,
-      attenuationColor: new THREE.Color("#d7e2ff"),
-      attenuationDistance: 1.6,
+      opacity: 0.22,
+      envMapIntensity: 1.5,
+      attenuationColor: new THREE.Color("#c9d6f2"),
+      attenuationDistance: 2.1,
     })
   );
   glass.material.depthWrite = false;
@@ -247,22 +284,16 @@ function buildOrb(quality) {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     vertexShader: "varying vec3 vN; varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }",
-    fragmentShader: "varying vec3 vN; varying vec3 vW; void main(){ float f=pow(1.0-abs(dot(normalize(vN),normalize(cameraPosition-vW))),2.6); gl_FragColor=vec4(mix(vec3(0.95,0.9,0.8), vec3(0.45,0.6,1.0), f)*f, f*0.75); }",
+    fragmentShader: "varying vec3 vN; varying vec3 vW; void main(){ float f=pow(1.0-abs(dot(normalize(vN),normalize(cameraPosition-vW))),3.0); gl_FragColor=vec4(mix(vec3(1.0,0.96,0.9), vec3(0.55,0.68,1.0), f)*f*0.9, f); }",
   });
-  spin.add(glass, new THREE.Mesh(new THREE.SphereGeometry(0.94, seg, seg), fresnel));
+  spin.add(core, glass, new THREE.Mesh(new THREE.SphereGeometry(0.96, seg, seg), fresnel));
   const chrome = new THREE.Mesh(
-    new THREE.TorusGeometry(1.22, 0.02, 12, 140),
-    new THREE.MeshPhysicalMaterial({ color: 0xe4e0d6, metalness: 1, roughness: 0.2, envMapIntensity: 1.5 })
+    new THREE.TorusGeometry(1.18, 0.045, 20, 180),
+    new THREE.MeshPhysicalMaterial({ color: 0xe7e2d8, metalness: 1, roughness: 0.16, clearcoat: 0.6, envMapIntensity: 1.6 })
   );
-  chrome.rotation.x = 1.2;
-  const inner = new THREE.Mesh(
-    new THREE.TorusGeometry(0.42, 0.012, 8, 80),
-    new THREE.MeshBasicMaterial({ color: 0xb9ccff, toneMapped: false })
-  );
-  inner.rotation.x = 0.4;
-  inner.rotation.y = 0.8;
-  group.add(spin, chrome, inner);
-  return { group, spin };
+  chrome.rotation.x = 1.15;
+  group.add(spin, chrome);
+  return { group, spin, caustic: causticMat };
 }
 
 function roundedGeo(w, h, d, r) {
@@ -312,20 +343,29 @@ function buildWatch(map) {
 }
 
 function buildCard(map, i) {
+  const hero = i === 0;
+  const w = hero ? 0.7 : 0.46;
+  const h = hero ? 1.05 : 0.7;
   const g = new THREE.Group();
   const frame = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.46, 0.64),
-    new THREE.MeshPhysicalMaterial({ color: 0xe8e2d4, metalness: 0.7, roughness: 0.3 })
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshPhysicalMaterial({ color: 0xe8e2d4, metalness: 0.75, roughness: 0.28, envMapIntensity: 1.1 })
   );
   const face = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.38, 0.38),
+    new THREE.PlaneGeometry(w * 0.9, h * 0.9),
     new THREE.MeshBasicMaterial({ map, toneMapped: false })
   );
-  face.position.z = 0.01;
+  face.position.z = 0.012;
   g.add(frame, face);
-  g.position.set(0.55 + (i % 2) * 0.35, 0.35 - i * 0.22, -0.2 - i * 0.15);
-  g.rotation.y = -0.4 - i * 0.15;
-  g.rotation.z = (i - 1) * 0.08;
+  const spots = [
+    [0.95, 0.15, 0.35],
+    [1.15, 0.72, -0.15],
+    [1.2, -0.55, -0.05],
+  ];
+  const spot = spots[i] || spots[0];
+  g.position.set(spot[0], spot[1], spot[2]);
+  g.rotation.y = hero ? -0.25 : -0.55 - i * 0.12;
+  g.rotation.z = hero ? 0.02 : (i - 1) * 0.06;
   return g;
 }
 
@@ -335,20 +375,34 @@ function buildCluster(key, loadTex, quality) {
   const phone = buildPhone(loadTex(spec.phone[0]));
   phone.rotation.y = -0.18;
   group.add(phone);
-  if (spec.phone[1] && quality >= 1) {
+  if (spec.phone[1]) {
     const back = buildPhone(loadTex(spec.phone[1]), 0.82);
     back.position.set(-0.85, 0.08, -0.45);
     back.rotation.y = 0.55;
     group.add(back);
   }
+  const orbit = spec.orbit || [];
+  orbit.forEach((url, i) => {
+    const mini = buildPhone(loadTex(url), 0.38);
+    const a = -0.5 + i * 0.55;
+    mini.position.set(1.05 + Math.sin(a) * 0.15, 0.85 - i * 0.42, -0.35 - i * 0.08);
+    mini.rotation.y = -0.35;
+    group.add(mini);
+  });
+  let watchScreen = null;
+  const watchMaps = [];
   if (spec.watch[0]) {
-    const watch = buildWatch(loadTex(spec.watch[0]));
+    spec.watch.forEach((url) => watchMaps.push(loadTex(url)));
+    const watch = buildWatch(watchMaps[0]);
     watch.position.set(0.62, -0.35, 0.25);
     watch.rotation.y = -0.4;
     watch.rotation.z = -0.08;
+    watchScreen = watch.children[1];
     group.add(watch);
   }
-  spec.cards.forEach((url, i) => group.add(buildCard(loadTex(url), i)));
+  (spec.cards || []).forEach((url, i) => group.add(buildCard(loadTex(url), i)));
+  group.userData.watch = watchScreen;
+  group.userData.watchMaps = watchMaps;
   return group;
 }
 

@@ -122,7 +122,7 @@
   }
   if (!hasGL()) { hideIntro(); return; }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=7")
+  import("/assets/immersive/world.js?v=8")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");

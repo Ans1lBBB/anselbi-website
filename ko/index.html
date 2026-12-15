@@ -417,6 +417,7 @@ html.reduce .gl-canvas, html.reduce .intro { display: none !important; }
                 <p class="meta"><span>게임 디자인과 개발</span><span>iOS</span></p>
                 <p class="insight">조수 표식을 합치고 여신을 깨운다. 이것은 게임이다.</p>
                 <p class="note">MeowCAT과 타이커 시바 스티커도 스토어에 있습니다.</p>
+                <p class="fine">다섯 가지 미니게임, 여신 화권, 카드 뽑기.</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/aiossea-en-merge.mp4" data-posters="/assets/video/posters/aiossea-en-merge.jpg" data-tags="EN" data-caption="AI 생성 시나리오">보기</button></div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="/assets/video/posters/aiossea-en-merge.jpg?v=a105c5e3" alt="AIOS Sea" width="540" height="960" loading="lazy"></div></div>
             </div>
@@ -595,7 +596,7 @@ html.reduce .gl-canvas, html.reduce .intro { display: none !important; }
   }
   if (!hasGL()) { hideIntro(); return; }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=7")
+  import("/assets/immersive/world.js?v=8")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");

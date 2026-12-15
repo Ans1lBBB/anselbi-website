@@ -417,6 +417,7 @@ html.reduce .gl-canvas, html.reduce .intro { display: none !important; }
                 <p class="meta"><span>ゲームデザインと開発</span><span>iOS</span></p>
                 <p class="insight">潮印を合わせ、女神を醒ます。これはゲームです。</p>
                 <p class="note">MeowCAT と台客柴のステッカーも公開しています。</p>
+                <p class="fine">5つの小ゲーム、女神画巻、カード抽選。</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/aiossea-en-merge.mp4" data-posters="/assets/video/posters/aiossea-en-merge.jpg" data-tags="EN" data-caption="AI生成のシナリオ">見る</button></div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="/assets/video/posters/aiossea-en-merge.jpg?v=a105c5e3" alt="AIOS Sea" width="540" height="960" loading="lazy"></div></div>
             </div>
@@ -595,7 +596,7 @@ html.reduce .gl-canvas, html.reduce .intro { display: none !important; }
   }
   if (!hasGL()) { hideIntro(); return; }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=7")
+  import("/assets/immersive/world.js?v=8")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");

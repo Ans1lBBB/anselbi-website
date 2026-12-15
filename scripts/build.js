@@ -243,6 +243,7 @@ ${analyticsHead}
                 <p class="meta"><span>${esc(c.aios_role)}</span><span>${esc(c.aios_platform)}</span></p>
                 <p class="insight">${esc(c.aios_insight)}</p>
                 <p class="note">${esc(c.aios_extra)}</p>
+                <p class="fine">${esc(c.aios_detail)}</p>
                 <div class="actions">${storeLink("6745821288")}${aiosWatch}</div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("assets/video/posters/aiossea-en-merge.jpg")}" alt="${esc(c.aios_title)}" width="540" height="960" loading="lazy"></div></div>
             </div>
