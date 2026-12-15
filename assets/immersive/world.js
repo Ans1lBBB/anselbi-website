@@ -26,7 +26,7 @@ export function start(canvas, opts) {
 function create(canvas, opts) {
   const capture = opts.capture === true;
   const coarse = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
-  let quality = coarse ? 1 : 2;
+  let quality = capture ? 2 : (coarse ? 1 : 2);
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: !coarse,
@@ -59,32 +59,47 @@ function create(canvas, opts) {
 
   const loader = new THREE.TextureLoader();
   function loadTex(url) {
-    const t = loader.load(url);
+    const t = loader.load(url, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.needsUpdate = true;
+    });
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
   }
 
-  const hero = buildHero(quality);
+  const mirrorOn = capture || (!coarse && quality >= 2);
+  const hero = buildHero(quality, mirrorOn ? renderer : null);
   scene.add(hero.group);
-  const phones = {
-    pf: buildPhone(loadTex(SHOT.pf[0]), quality),
-    ruby: buildPhone(loadTex(SHOT.ruby[0]), quality),
-    aios: buildPhone(null, quality, loadTex(SHOT.icon)),
+  const clusters = {
+    pf: buildCluster([loadTex(SHOT.pf[0]), loadTex(SHOT.pf[1])], false, mirrorOn ? renderer : null),
+    ruby: buildCluster([
+      loadTex(SHOT.ruby[0]),
+      loadTex(SHOT.ruby[1]),
+      loadTex("/images/screens/ruby-iphone-journal.jpg"),
+    ], false, mirrorOn ? renderer : null),
+    aios: buildCluster([loadTex(SHOT.icon), loadTex(SHOT.icon)], true, mirrorOn ? renderer : null),
   };
   const works = new THREE.Group();
   works.position.z = -16;
-  Object.values(phones).forEach((p) => works.add(p.group));
+  Object.values(clusters).forEach((c) => works.add(c.group));
   scene.add(works);
-  const pfAlt = loadTex(SHOT.pf[1]);
-  const rubyAlt = loadTex(SHOT.ruby[1]);
 
-  const city = buildCity(quality >= 2 ? 36 : 18, false);
+  const city = buildCity(quality >= 2 ? 27 : 12);
   city.group.position.set(1.15, 0.1, -32);
   city.group.scale.setScalar(0.72);
   scene.add(city.group);
 
-  const gallery = buildGallery(loadTex(SHOT.portrait));
+  const gallery = buildGallery(
+    loadTex(SHOT.portrait),
+    loadTex("/assets/video/posters/profitfairy-zh-1.jpg"),
+    loadTex("/images/screens/pf-iphone-basic.jpg"),
+    mirrorOn ? renderer : null
+  );
   gallery.group.position.z = -48;
   scene.add(gallery.group);
 
@@ -121,7 +136,7 @@ function create(canvas, opts) {
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, quality >= 2 ? 1.6 : 1.25);
+    const dpr = capture ? 1.75 : Math.min(window.devicePixelRatio || 1, quality >= 2 ? 1.5 : 1.25);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
@@ -183,7 +198,7 @@ function create(canvas, opts) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     fpsEma = fpsEma * 0.9 + (1 / Math.max(0.008, dt)) * 0.1;
-    if (now > droppedAt && fpsEma < 26 && quality > floorQ) {
+    if (!capture && now > droppedAt && fpsEma < 26 && quality > floorQ) {
       quality -= 1;
       droppedAt = now + 2500;
       resize();
@@ -202,8 +217,8 @@ function create(canvas, opts) {
     const processLocal = sectionLocal("process");
     const xShift = id === "about" ? lerp(-2.1, 2.1, aboutLocal) : 0;
     const yLift = mobile ? 0.45 : 0.05;
-    wantPos.set(xShift * 0.12 + pointer.x * 0.12, (mobile ? 0.15 : 0.08) - pointer.y * 0.06, z + (mobile ? 7.4 : 6.4));
-    wantLook.set(id === "about" ? xShift : (mobile ? 0 : 0.35), mobile ? 0.7 : 0.1, z);
+    wantPos.set(xShift * 0.1 + pointer.x * 0.1, (mobile ? 0.95 : 1.15) - pointer.y * 0.05, z + (mobile ? 7.2 : 6.2));
+    wantLook.set(id === "about" ? xShift : (mobile ? 0 : 0.45), mobile ? 0.55 : 0.12, z);
     const follow = capture ? 1 : 0.14;
     camPos.lerp(wantPos, follow);
     camLook.lerp(wantLook, follow);
@@ -226,17 +241,14 @@ function create(canvas, opts) {
     hero.group.position.set(mobile ? 0 : 0.55, mobile ? 1.05 : 0.12, 0);
 
     const product = beatId();
-    ["pf", "ruby", "aios"].forEach((key) => {
-      const phone = phones[key];
+    Object.entries(clusters).forEach(([key, cluster]) => {
       const on = product === key && id === "works";
-      phone.group.visible = on;
-      phone.group.scale.setScalar(1);
-      phone.group.position.set(mobile ? 0 : 0.95, mobile ? 0.95 : 0.05, 0);
-      phone.pivot.rotation.y = -0.22 + pointer.x * 0.28 + Math.sin(time * 0.35) * 0.02;
-      phone.pivot.rotation.x = pointer.y * 0.08;
+      cluster.group.visible = on;
+      if (!on) return;
+      cluster.group.position.set(mobile ? 0 : 0.72, mobile ? 1.15 : 0.02, 0);
+      cluster.group.rotation.y = Math.sin(time * 0.28) * 0.05 + pointer.x * 0.16;
+      cluster.group.rotation.x = pointer.y * 0.04;
     });
-    setScreen(phones.pf, product === "pf" && sectionLocal("profitfairy") > 0.45 ? pfAlt : phones.pf.baseMap);
-    setScreen(phones.ruby, product === "ruby" && sectionLocal("rubydays") > 0.45 ? rubyAlt : phones.ruby.baseMap);
 
     city.update(processLocal, time);
     const step = Math.min(4, Math.floor(processLocal * 5));
@@ -292,57 +304,117 @@ function buildEnv(renderer) {
   return tex;
 }
 
-function buildHero(quality) {
+function buildHero(quality, renderer) {
   const group = new THREE.Group();
   const spin = new THREE.Group();
-  const seg = quality >= 2 ? 96 : 48;
+  const seg = quality >= 2 ? 128 : 64;
   const glass = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, seg, seg),
+    new THREE.SphereGeometry(0.92, seg, seg),
     new THREE.MeshPhysicalMaterial({
-      transmission: quality >= 2 ? 1 : 0.92,
-      thickness: 1.5,
-      roughness: 0.04,
+      color: 0xffffff,
+      transmission: 1,
+      thickness: 1.6,
+      roughness: 0.03,
       metalness: 0,
       ior: 1.45,
-      iridescence: quality >= 2 ? 0.85 : 0,
+      iridescence: 0.8,
       iridescenceIOR: 1.3,
-      iridescenceThicknessRange: [80, 360],
+      iridescenceThicknessRange: [120, 420],
       clearcoat: 1,
       clearcoatRoughness: 0.04,
-      attenuationColor: new THREE.Color("#3d6dff"),
-      attenuationDistance: 0.85,
-      envMapIntensity: 1.6,
+      attenuationColor: new THREE.Color("#7eb6ff"),
+      attenuationDistance: 2.2,
+      envMapIntensity: 1.4,
       transparent: true,
+      opacity: 0.22,
     })
   );
+  glass.material.depthWrite = false;
+  glass.renderOrder = 2;
   spin.add(glass);
+  const fresnel = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.FrontSide,
+    vertexShader: `
+      varying vec3 vN; varying vec3 vW;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vW = w.xyz;
+        vN = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vN; varying vec3 vW;
+      void main() {
+        float f = pow(1.0 - abs(dot(normalize(vN), normalize(cameraPosition - vW))), 2.6);
+        vec3 col = mix(vec3(0.20, 0.42, 1.0), vec3(0.72, 0.62, 1.0), f);
+        gl_FragColor = vec4(col * f, f);
+      }
+    `,
+  });
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.96, seg, seg), fresnel);
+  shell.renderOrder = 3;
+  spin.add(shell);
+  const glow = new THREE.Mesh(
+    new THREE.SphereGeometry(1.18, 32, 32),
+    new THREE.MeshBasicMaterial({
+      color: 0x3d6dff,
+      transparent: true,
+      opacity: 0.07,
+      side: THREE.BackSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+    })
+  );
+  group.add(glow);
   const ribbons = new THREE.Group();
-  const colors = [0x8eb7ff, 0xc4b6ff, 0xf4f7ff];
+  const colors = [0x7eb6ff, 0xb9a2ff, 0xe7efff];
   for (let i = 0; i < 3; i++) {
     const pts = [];
-    for (let k = 0; k < 10; k++) {
-      const a = (k / 10) * Math.PI * 2 + i;
-      const r = 0.45 + (k % 3) * 0.08;
-      pts.push(new THREE.Vector3(Math.cos(a) * r, (k - 5) * 0.09, Math.sin(a * 1.3) * r));
+    for (let k = 0; k < 28; k++) {
+      const t = k / 28;
+      const a = t * Math.PI * 2;
+      const b = Math.sin(a + i * 1.4) * 0.55;
+      const r = 0.5 + i * 0.05;
+      pts.push(new THREE.Vector3(Math.cos(a) * Math.cos(b) * r, Math.sin(b) * r, Math.sin(a) * Math.cos(b) * r));
     }
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 64, 0.012, 6, false),
-      new THREE.MeshBasicMaterial({ color: colors[i], toneMapped: false })
-    );
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const mat = new THREE.MeshBasicMaterial({
+      color: colors[i],
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    mat.color.multiplyScalar(3.2);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.018, 12, true), mat);
+    tube.renderOrder = 1;
     ribbons.add(tube);
   }
+  ribbons.renderOrder = 1;
   spin.add(ribbons);
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.32, 0.006, 12, 140),
-    new THREE.MeshBasicMaterial({ color: 0xb7d4ff, toneMapped: false })
-  );
-  ring.rotation.x = 1.15;
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0xd6e6ff,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  ringMat.color.multiplyScalar(1.35);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.008, 16, 280), ringMat);
+  ring.rotation.x = 1.2;
   group.add(spin, ring);
-  const rim = new THREE.PointLight(0x4d7dff, 6, 8, 2);
-  rim.position.set(1.5, 0.4, 1.2);
-  group.add(rim);
-  return { group, spin, ribbons, ring };
+  const floor = renderer ? makeMirror(renderer, 3.4, 3.4, 0.28) : glossyFloor(3.4, 3.4);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -1.22;
+  group.add(floor);
+  return { group, spin, ribbons, ring, floor };
 }
 
 function roundedShape(w, h, r) {
@@ -400,200 +472,226 @@ function roundedGeo(w, h, d, r) {
   return geo;
 }
 
-function buildPhone(map, quality, icon) {
+function buildPhone(map, iconMode) {
   const group = new THREE.Group();
   const pivot = new THREE.Group();
   const metal = new THREE.MeshPhysicalMaterial({
-    color: 0xd5dbe6,
+    color: 0x8e959e,
     metalness: 1,
-    roughness: 0.16,
-    clearcoat: 1,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.35,
+    roughness: 0.3,
+    clearcoat: 0.4,
+    clearcoatRoughness: 0.25,
+    envMapIntensity: 1.25,
   });
-  const black = new THREE.MeshPhysicalMaterial({
-    color: 0x07080c,
-    metalness: 0.45,
-    roughness: 0.32,
-    clearcoat: 0.6,
-    envMapIntensity: 0.8,
-  });
-  const shell = new THREE.Mesh(roundedGeo(0.76, 1.62, 0.072, 0.12), metal);
+  const shell = new THREE.Mesh(roundedGeo(0.74, 1.58, 0.046, 0.1), metal);
   const screenMat = new THREE.MeshBasicMaterial({
-    map: map || null,
-    color: map ? 0xffffff : 0x071422,
+    map: iconMode ? null : map,
+    color: iconMode ? 0x071018 : 0xffffff,
+    toneMapped: false,
   });
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.46), screenMat);
-  screen.position.z = 0.08;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.32), screenMat);
+  screen.position.z = 0.085;
   const glass = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.66, 1.42),
+    new THREE.PlaneGeometry(0.6, 1.32),
     new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      metalness: 0,
-      roughness: 0.02,
+      metalness: 0.05,
+      roughness: 0.04,
       transparent: true,
-      opacity: 0.08,
-      envMapIntensity: 1.2,
+      opacity: 0.1,
+      envMapIntensity: 1.5,
       depthWrite: false,
     })
   );
-  glass.position.z = 0.086;
+  glass.position.z = 0.092;
   const island = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.022, 0.09, 4, 10),
-    new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.35, metalness: 0.2 })
+    new THREE.CapsuleGeometry(0.018, 0.08, 4, 12),
+    new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.4, metalness: 0.15 })
   );
   island.rotation.z = Math.PI / 2;
-  island.position.set(0, 0.62, 0.092);
-  const bump = new THREE.Mesh(roundedGeo(0.3, 0.34, 0.02, 0.06), metal);
-  bump.position.set(-0.16, 0.5, -0.05);
+  island.position.set(0, 0.54, 0.1);
+  const bump = new THREE.Mesh(roundedGeo(0.28, 0.32, 0.03, 0.06), metal);
+  bump.position.set(-0.14, 0.46, -0.05);
   function lens(x, y) {
     const g = new THREE.Group();
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.006, 8, 20), metal);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.006, 8, 24), metal);
     const dot = new THREE.Mesh(
-      new THREE.CircleGeometry(0.03, 20),
-      new THREE.MeshStandardMaterial({ color: 0x07111c, metalness: 0.7, roughness: 0.08, emissive: 0x16386e, emissiveIntensity: 0.5 })
+      new THREE.CircleGeometry(0.026, 20),
+      new THREE.MeshStandardMaterial({ color: 0x0c1424, metalness: 0.6, roughness: 0.18, emissive: 0x1a3a6e, emissiveIntensity: 0.45 })
     );
-    dot.position.z = 0.008;
+    dot.position.z = 0.01;
     g.add(ring, dot);
-    g.position.set(x, y, -0.064);
+    g.position.set(x, y, -0.068);
     return g;
   }
-  const button = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.16, 0.028), metal);
-  button.position.set(0.4, 0.18, 0);
-  pivot.add(shell, screen, glass, island, bump, lens(-0.22, 0.56), lens(-0.1, 0.56), lens(-0.16, 0.42), button);
-  if (icon) {
+  const volume = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.22, 0.02), metal);
+  volume.position.set(-0.38, 0.12, 0);
+  const power = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.12, 0.02), metal);
+  power.position.set(0.38, 0.28, 0);
+  pivot.add(shell, screen, glass, island, bump, lens(-0.2, 0.54), lens(-0.1, 0.54), lens(-0.15, 0.4), volume, power);
+  if (iconMode && map) {
     const tile = new THREE.Mesh(
       new THREE.PlaneGeometry(0.42, 0.42),
-      new THREE.MeshBasicMaterial({ map: icon, transparent: true })
+      new THREE.MeshBasicMaterial({ map, toneMapped: false })
     );
-    tile.position.z = 0.058;
+    tile.position.z = 0.09;
     pivot.add(tile);
   }
-  const rim = new THREE.PointLight(0x3d7eff, 1.4, 7, 2);
-  rim.position.set(-1.3, 0.3, -0.4);
-  const rim2 = new THREE.PointLight(0x7a5cff, 0.8, 6, 2);
-  rim2.position.set(1.2, -0.2, -0.2);
-  group.add(pivot, rim, rim2);
-  const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(0.55, 24),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false })
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -0.9;
-  group.add(shadow);
-  return { group, pivot, screen, baseMap: map || null };
+  group.add(pivot);
+  return { group, pivot };
 }
 
-function buildCity(count, glass) {
-  const geo = new THREE.BoxGeometry(0.55, 0.55, 0.55);
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: 0x9fd0ff,
-    metalness: 0.92,
-    roughness: 0.08,
-    transmission: 0,
-    thickness: 0.4,
-    transparent: false,
-    opacity: 1,
-    emissive: new THREE.Color("#2f6dff"),
-    emissiveIntensity: 0.55,
-    envMapIntensity: 1.3,
-    iridescence: glass ? 0.4 : 0,
-    clearcoat: 1,
-    clearcoatRoughness: 0.08,
-  });
-  const mesh = new THREE.InstancedMesh(geo, mat, count);
-  const home = [];
-  const scatter = [];
-  const dummy = new THREE.Object3D();
-  const n = Math.ceil(Math.cbrt(count));
-  for (let i = 0; i < count; i++) {
-    const x = (i % n) - (n - 1) / 2;
-    const y = Math.floor(i / n) % n - (n - 1) / 2;
-    const z = Math.floor(i / (n * n)) - 0.5;
-    home.push(new THREE.Vector3(x * 0.85, y * 0.85, z * 0.85));
-    scatter.push(new THREE.Vector3((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 5, (Math.random() - 0.5) * 6));
-    dummy.position.copy(scatter[i]);
-    dummy.rotation.set(Math.random(), Math.random(), 0);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(i, dummy.matrix);
-  }
+function buildCluster(textures, iconMode, renderer) {
   const group = new THREE.Group();
-  group.add(mesh);
+  const poses = [
+    { x: -0.78, y: 0.02, z: 0.05, ry: 2.55, rx: 0.12 },
+    { x: 0.05, y: -0.02, z: 0.2, ry: -0.42, rx: 0.06 },
+    { x: 0.78, y: 0.16, z: -0.05, ry: 0.38, rx: -0.05 },
+  ];
+  textures.forEach((tex, i) => {
+    const phone = buildPhone(tex, iconMode);
+    const pose = poses[i] || poses[0];
+    phone.group.position.set(pose.x, pose.y, pose.z);
+    phone.pivot.rotation.set(pose.rx, pose.ry, 0);
+    phone.group.scale.setScalar(i === 0 ? 0.92 : 1);
+    group.add(phone.group);
+  });
+  const floor = renderer ? makeMirror(renderer, 4.2, 3.2, 0.32) : glossyFloor(4.2, 3.2);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.95;
+  group.add(floor);
+  const rim = new THREE.PointLight(0x3d7eff, 3.2, 12, 2);
+  rim.position.set(1.8, 0.6, 1.6);
+  group.add(rim);
+  return { group };
+}
+
+function crispPhoto(tex, w, h) {
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 8;
+  tex.needsUpdate = true;
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+  );
+}
+
+function buildCity(count) {
+  const group = new THREE.Group();
+  const box = new THREE.BoxGeometry(0.72, 0.72, 0.72);
+  const edges = new THREE.EdgesGeometry(box);
+  const homes = [];
+  const scatters = [];
+  const cubes = [];
+  const cols = Math.ceil(Math.cbrt(count));
+  for (let i = 0; i < count; i++) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(
+      box,
+      new THREE.MeshPhysicalMaterial({
+        color: 0x1a2740,
+        metalness: 0.72,
+        roughness: 0.22,
+        clearcoat: 1,
+        clearcoatRoughness: 0.15,
+        envMapIntensity: 1.1,
+        emissive: 0x1a3d86,
+        emissiveIntensity: 0.28 + (i % 5) * 0.1,
+        transparent: false,
+      })
+    );
+    const line = new THREE.LineSegments(
+      edges,
+      new THREE.LineBasicMaterial({
+        color: i % 3 === 0 ? 0xe4d8ff : 0xd6e8ff,
+        transparent: true,
+        opacity: 0.9,
+        toneMapped: false,
+      })
+    );
+    g.add(body, line);
+    const x = (i % cols) - (cols - 1) / 2;
+    const y = Math.floor(i / cols) % cols - (cols - 1) / 2;
+    const z = Math.floor(i / (cols * cols)) - 0.5;
+    homes.push(new THREE.Vector3(x * 1.2, y * 1.2, z * 1.2));
+    scatters.push(new THREE.Vector3((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 5));
+    g.position.copy(scatters[i]);
+    group.add(g);
+    cubes.push(g);
+  }
   return {
     group,
     update(t, time) {
       const k = smooth(t);
-      for (let i = 0; i < count; i++) {
-        dummy.position.lerpVectors(scatter[i], home[i], k);
-        dummy.rotation.set(time * 0.15 + i, time * 0.1, 0);
-        dummy.scale.setScalar(0.55 + k * 0.45);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
-      }
-      mesh.instanceMatrix.needsUpdate = true;
-      group.rotation.y = time * 0.05;
+      cubes.forEach((g, i) => {
+        g.position.lerpVectors(scatters[i], homes[i], k);
+        g.rotation.y = (1 - k) * i * 0.35 + time * 0.04;
+      });
     },
   };
 }
 
-function buildGallery(portraitMap) {
+function buildGallery(portraitMap, pastMap, transitionMap, renderer) {
   const group = new THREE.Group();
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(14, 10),
-    new THREE.MeshStandardMaterial({ color: 0x070b14, metalness: 1, roughness: 0.16, envMapIntensity: 1 })
-  );
+  const floor = renderer ? makeMirror(renderer, 14, 10, 0.42) : glossyFloor(14, 10);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -1.15;
+  floor.position.y = -1.2;
   group.add(floor);
-  const slatMat = new THREE.MeshStandardMaterial({ color: 0xd5def0, emissive: 0xd5def0, emissiveIntensity: 0.7, roughness: 0.3 });
-  for (let i = 0; i < 7; i++) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(8, 0.035, 0.12), slatMat);
-    slat.position.set(0, 2.4, -1.5 + i * 0.55);
+  const slatMat = new THREE.MeshStandardMaterial({
+    color: 0xe7eef8,
+    emissive: 0xd5e2f4,
+    emissiveIntensity: 1.1,
+    roughness: 0.25,
+  });
+  for (let i = 0; i < 8; i++) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(9, 0.03, 0.08), slatMat);
+    slat.position.set(0, 2.55, -2.2 + i * 0.42);
     group.add(slat);
   }
   const wall = new THREE.Mesh(
-    new THREE.PlaneGeometry(12, 4.2),
-    new THREE.MeshStandardMaterial({ color: 0x070910, roughness: 0.9 })
+    new THREE.PlaneGeometry(14, 4.4),
+    new THREE.MeshStandardMaterial({ color: 0x070910, roughness: 0.92 })
   );
-  wall.position.set(0, 0.7, -2.8);
+  wall.position.set(0, 0.7, -3.2);
   group.add(wall);
-  function frame(x, withPhoto) {
+  function frame(x, photo, w, h) {
     const g = new THREE.Group();
     const border = new THREE.Mesh(
-      new THREE.BoxGeometry(1.5, 1.7, 0.06),
-      new THREE.MeshStandardMaterial({ color: 0xcfd6e4, metalness: 0.85, roughness: 0.22, emissive: 0x1a2744, emissiveIntensity: 0.4 })
+      new THREE.BoxGeometry(w + 0.16, h + 0.16, 0.05),
+      new THREE.MeshStandardMaterial({
+        color: 0xd5dce8,
+        metalness: 0.8,
+        roughness: 0.28,
+        emissive: 0x243656,
+        emissiveIntensity: 0.55,
+      })
     );
     g.add(border);
-    if (withPhoto) {
-      const photo = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.18, 1.18),
-        new THREE.MeshStandardMaterial({ map: portraitMap, roughness: 0.62, metalness: 0 })
-      );
-      photo.position.z = 0.03;
-      g.add(photo);
-    } else {
-      const glow = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.18, 1.32),
-        new THREE.MeshBasicMaterial({ color: 0x0b1833 })
-      );
-      glow.position.z = 0.03;
-      g.add(glow);
-    }
-    const spot = new THREE.SpotLight(0xf4f7ff, 8, 6, 0.45, 0.4, 1);
-    spot.position.set(0, 1.5, 0.8);
+    const pic = crispPhoto(photo, w, h);
+    pic.position.z = 0.04;
+    g.add(pic);
+    const spot = new THREE.SpotLight(0xf7f9ff, 4, 7, 0.5, 0.55, 1);
+    spot.position.set(0, 1.6, 1.1);
     spot.target.position.set(0, 0, 0);
     g.add(spot, spot.target);
-    g.position.set(x, 0.35, -1.7);
+    g.position.set(x, 0.25, -2.4);
     return g;
   }
-  const frames = [frame(-2.35, false), frame(0, false), frame(2.35, true)];
+  const frames = [
+    frame(-2.7, pastMap, 0.95, 1.62),
+    frame(0, transitionMap, 0.78, 1.68),
+    frame(2.7, portraitMap, 1.28, 1.28),
+  ];
   frames.forEach((f) => group.add(f));
   return {
     group,
     update(t) {
       frames.forEach((f, i) => {
         const focus = 1 - Math.abs(t * 2 - i);
-        f.scale.setScalar(0.92 + clamp(focus, 0, 1) * 0.1);
+        f.scale.setScalar(0.94 + clamp(focus, 0, 1) * 0.08);
       });
     },
   };
@@ -647,7 +745,7 @@ function buildBloom(renderer) {
   const brightMat = new THREE.ShaderMaterial({
     uniforms: { tDiffuse: { value: null } },
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }",
-    fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; float l=dot(c,vec3(0.2126,0.7152,0.0722)); gl_FragColor=vec4(c*smoothstep(0.68,1.15,l),1.0); }",
+    fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; float l=dot(c,vec3(0.2126,0.7152,0.0722)); gl_FragColor=vec4(c*smoothstep(1.25,2.1,l),1.0); }",
   });
   const blurMat = new THREE.ShaderMaterial({
     uniforms: { tDiffuse: { value: null }, dir: { value: new THREE.Vector2(1, 0) }, texel: { value: new THREE.Vector2() } },
@@ -664,7 +762,7 @@ function buildBloom(renderer) {
       void main(){
         vec3 base=texture2D(tDiffuse,vUv).rgb;
         vec3 bloom=texture2D(tBloom,vUv).rgb;
-        vec3 col=aces(base*1.02+bloom*0.85);
+        vec3 col=aces(base*1.0+bloom*0.42);
         col=mix(col, col*vec3(0.9,0.95,1.08), 0.35);
         float e=smoothstep(0.35,0.95,length(vUv-0.5));
         col*=1.0-e*0.45;
@@ -713,6 +811,12 @@ function buildBloom(renderer) {
       blurMat.uniforms.tDiffuse.value = blurA.texture;
       blurMat.uniforms.dir.value.set(0, 1);
       pass(blurB, blur);
+      blurMat.uniforms.tDiffuse.value = blurB.texture;
+      blurMat.uniforms.dir.value.set(1, 0);
+      pass(blurA, blur);
+      blurMat.uniforms.tDiffuse.value = blurA.texture;
+      blurMat.uniforms.dir.value.set(0, 1);
+      pass(blurB, blur);
       compMat.uniforms.tDiffuse.value = colorRT.texture;
       compMat.uniforms.tBloom.value = blurB.texture;
       compMat.uniforms.uTime.value = time;
@@ -720,4 +824,110 @@ function buildBloom(renderer) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
     },
   };
+}
+
+let renderingMirror = false;
+
+function glossyFloor(w, h) {
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshStandardMaterial({ color: 0x070b14, metalness: 1, roughness: 0.22, envMapIntensity: 1 })
+  );
+}
+
+function makeMirror(renderer, w, h, opacity) {
+  const rt = new THREE.WebGLRenderTarget(640, 640);
+  const virtualCamera = new THREE.PerspectiveCamera();
+  const textureMatrix = new THREE.Matrix4();
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: rt.texture },
+      textureMatrix: { value: textureMatrix },
+      uOpacity: { value: opacity },
+    },
+    transparent: true,
+    depthWrite: false,
+    vertexShader: `
+      uniform mat4 textureMatrix;
+      varying vec4 vUvR;
+      void main() {
+        vUvR = textureMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform float uOpacity;
+      varying vec4 vUvR;
+      void main() {
+        vec4 c = texture2DProj(tDiffuse, vUvR);
+        gl_FragColor = vec4(c.rgb, uOpacity);
+      }
+    `,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  const reflectorWorldPosition = new THREE.Vector3();
+  const cameraWorldPosition = new THREE.Vector3();
+  const rotationMatrix = new THREE.Matrix4();
+  const normal = new THREE.Vector3();
+  const view = new THREE.Vector3();
+  const lookAtPosition = new THREE.Vector3();
+  const target = new THREE.Vector3();
+  const reflectorPlane = new THREE.Plane();
+  const clipPlane = new THREE.Vector4();
+  const q = new THREE.Vector4();
+  mesh.onBeforeRender = function (r, scene, camera) {
+    if (renderingMirror || !mesh.visible) return;
+    renderingMirror = true;
+    reflectorWorldPosition.setFromMatrixPosition(mesh.matrixWorld);
+    cameraWorldPosition.setFromMatrixPosition(camera.matrixWorld);
+    rotationMatrix.extractRotation(mesh.matrixWorld);
+    normal.set(0, 0, 1).applyMatrix4(rotationMatrix);
+    view.subVectors(reflectorWorldPosition, cameraWorldPosition);
+    if (view.dot(normal) > 0) {
+      renderingMirror = false;
+      return;
+    }
+    view.reflect(normal).negate();
+    view.add(reflectorWorldPosition);
+    rotationMatrix.extractRotation(camera.matrixWorld);
+    lookAtPosition.set(0, 0, -1).applyMatrix4(rotationMatrix).add(cameraWorldPosition);
+    target.subVectors(reflectorWorldPosition, lookAtPosition);
+    target.reflect(normal).negate();
+    target.add(reflectorWorldPosition);
+    virtualCamera.position.copy(view);
+    virtualCamera.up.set(0, 1, 0).applyMatrix4(rotationMatrix);
+    virtualCamera.up.reflect(normal);
+    virtualCamera.lookAt(target);
+    virtualCamera.near = camera.near;
+    virtualCamera.far = camera.far;
+    virtualCamera.updateMatrixWorld();
+    virtualCamera.projectionMatrix.copy(camera.projectionMatrix);
+    textureMatrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+    textureMatrix.multiply(virtualCamera.projectionMatrix);
+    textureMatrix.multiply(virtualCamera.matrixWorldInverse);
+    textureMatrix.multiply(mesh.matrixWorld);
+    reflectorPlane.setFromNormalAndCoplanarPoint(normal, reflectorWorldPosition);
+    reflectorPlane.applyMatrix4(virtualCamera.matrixWorldInverse);
+    clipPlane.set(reflectorPlane.normal.x, reflectorPlane.normal.y, reflectorPlane.normal.z, reflectorPlane.constant);
+    const proj = virtualCamera.projectionMatrix;
+    q.x = (Math.sign(clipPlane.x) + proj.elements[8]) / proj.elements[0];
+    q.y = (Math.sign(clipPlane.y) + proj.elements[9]) / proj.elements[5];
+    q.z = -1;
+    q.w = (1 + proj.elements[10]) / proj.elements[14];
+    clipPlane.multiplyScalar(2 / clipPlane.dot(q));
+    proj.elements[2] = clipPlane.x;
+    proj.elements[6] = clipPlane.y;
+    proj.elements[10] = clipPlane.z + 1;
+    proj.elements[14] = clipPlane.w;
+    mesh.visible = false;
+    const prev = r.getRenderTarget();
+    r.setRenderTarget(rt);
+    r.clear();
+    r.render(scene, virtualCamera);
+    r.setRenderTarget(prev);
+    mesh.visible = true;
+    renderingMirror = false;
+  };
+  return mesh;
 }

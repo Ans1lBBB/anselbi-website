@@ -87,10 +87,15 @@ body.gl .gl-canvas { opacity: 1; transition: opacity 0.8s ease; }
 @keyframes boot { to { width: 100%; } }
 
 main { position: relative; z-index: 2; }
-.copy h1, .copy h2, .copy h3 { font-weight: 520; letter-spacing: -0.035em; }
-.copy h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 0.92; }
-.copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; }
-.copy h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.copy h1, .copy h2, .copy h3 {
+    font-family: "Cormorant Garamond", "Noto Serif TC", "Noto Serif SC", serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+.copy h1 { font-size: clamp(4.4rem, 10vw, 8.2rem); line-height: 0.86; }
+.copy h2 { font-size: clamp(2.8rem, 5.5vw, 4.6rem); line-height: 0.95; margin: 0.15em 0 0.35em; }
+.copy h3 { font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1; margin: 0.2em 0; }
+.role { letter-spacing: 0.06em; }
 .kicker, .cat, .idx {
     color: #9eb6ff;
     font-size: 0.72rem;
@@ -130,7 +135,7 @@ html[lang^="zh"] .watch, html[lang="ja"] .watch, html[lang="ko"] .watch { text-t
 .steps { list-style: none; margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
 .steps li { color: rgba(244, 247, 251, 0.38); font-size: 1.05rem; }
 .steps li.is-on { color: #f4f7fb; }
-#about { display: block; }
+#about { display: block; min-height: 260vh; }
 .frame-line { margin-top: 0.45rem; }
 #contact { align-items: flex-end; }
 .connect-links { display: flex; gap: 22px; margin-top: 1.2rem; flex-wrap: wrap; }
