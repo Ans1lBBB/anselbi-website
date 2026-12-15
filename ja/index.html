@@ -25,396 +25,731 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e2bd5f7ddf3049f3b2d845ae133f7276"}'></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
     <style>* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif;
-    background-color: #121212;
-    color: #e6e2da;
-    scroll-behavior: smooth;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+    background: #0c0b0a;
+    color: #e7e1d6;
     line-height: 1.5;
+    overflow-x: clip;
+    color-scheme: dark;
 }
-/* ── 分層字型：策展區襯線 · 作品區無襯線 · 內文 Inter ── */
-.chinese-name {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-}
-.name-title h1 .name-en {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
-.hero-slogan {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-style: italic;
-}
-html[lang^="zh"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-html[lang="zh-CN"] .hero-slogan {
-    font-family: 'Noto Serif SC', 'Noto Serif TC', serif;
-}
-html[lang="ja"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Sans JP', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-html[lang="ko"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Sans KR', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-.stat-number {
-    font-family: 'Cormorant Garamond', serif;
-}
+img { max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+:focus-visible { outline: 2px solid #c9aa7b; outline-offset: 3px; }
+::selection { background: rgba(201, 170, 123, 0.35); color: #fff; }
+
+.display,
+.name-title h1,
+.hero-slogan,
+.chapter h3,
+.about-head h2,
+.product h2,
+.section-kicker,
 #curator-title h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
 }
-html[lang^="zh"] #curator-title h3,
-html[lang^="zh"] .chinese-name {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-style: normal;
-}
-html[lang="zh-CN"] .chinese-name,
-html[lang="zh-CN"] #curator-title h3 {
-    font-family: 'Noto Serif SC', 'Noto Serif TC', serif;
-}
-#apps-title h2,
-#stickers-title h2 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-html[lang^="zh"] #apps-title h2,
-html[lang^="zh"] #stickers-title h2,
+.chinese-name,
+html[lang^="zh"] .display,
+html[lang^="zh"] .name-title h1,
+html[lang^="zh"] .hero-slogan,
+html[lang^="zh"] .chapter h3,
+html[lang^="zh"] .about-head h2,
+html[lang^="zh"] .product h2,
 html[lang^="zh"] .work-title,
-html[lang^="zh"] .sticker-name-zh {
-    font-family: 'Noto Sans TC', 'Inter', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+html[lang^="zh"] .sticker-name-zh,
+html[lang="zh-TW"] .nav-brand {
+    font-family: "Noto Serif TC", "Noto Serif SC", serif;
     font-style: normal;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: none;
 }
-html[lang="zh-CN"] #apps-title h2,
-html[lang="zh-CN"] #stickers-title h2,
+html[lang="zh-CN"] .display,
+html[lang="zh-CN"] .name-title h1,
+html[lang="zh-CN"] .hero-slogan,
+html[lang="zh-CN"] .chapter h3,
+html[lang="zh-CN"] .about-head h2,
+html[lang="zh-CN"] .product h2,
+html[lang="zh-CN"] .chinese-name,
 html[lang="zh-CN"] .work-title,
-html[lang="zh-CN"] .sticker-name-zh {
-    font-family: 'Noto Sans SC', 'Noto Sans TC', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+html[lang="zh-CN"] .sticker-name-zh,
+html[lang="zh-CN"] .nav-brand {
+    font-family: "Noto Serif SC", "Noto Serif TC", serif;
 }
-.container { max-width: 1400px; margin: 0 auto; padding: 0 72px; }
+html[lang="ja"] body,
+html[lang="ja"] .product h2,
+html[lang="ja"] .chapter h3,
+html[lang="ja"] .about-head h2,
+html[lang="ja"] .work-title,
+html[lang="ja"] .sticker-name-zh {
+    font-family: "Noto Sans JP", "Inter", sans-serif;
+}
+html[lang="ko"] body,
+html[lang="ko"] .product h2,
+html[lang="ko"] .chapter h3,
+html[lang="ko"] .about-head h2,
+html[lang="ko"] .work-title,
+html[lang="ko"] .sticker-name-zh {
+    font-family: "Noto Sans KR", "Inter", sans-serif;
+}
+html[lang^="zh"] .nav-link,
+html[lang^="zh"] .section-label,
+html[lang^="zh"] .product-kicker,
+html[lang^="zh"] .chapter-label {
+    font-family: "Noto Sans TC", "Inter", sans-serif;
+}
+html[lang="zh-CN"] .nav-link,
+html[lang="zh-CN"] .section-label,
+html[lang="zh-CN"] .product-kicker,
+html[lang="zh-CN"] .chapter-label {
+    font-family: "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+html[lang="ja"] .nav-link,
+html[lang="ja"] .section-label,
+html[lang="ja"] .chapter-label { font-family: "Noto Sans JP", sans-serif; }
+html[lang="ko"] .nav-link,
+html[lang="ko"] .section-label,
+html[lang="ko"] .chapter-label { font-family: "Noto Sans KR", sans-serif; }
+
+.container {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
 .navbar {
-    padding: 20px 0;
     position: sticky;
     top: 0;
-    background: rgba(18, 18, 18, 0.92);
-    backdrop-filter: blur(16px);
-    z-index: 100;
-    border-bottom: 1px solid rgba(230, 226, 218, 0.06);
+    z-index: 40;
+    padding: 8px 0;
+    padding-top: max(8px, env(safe-area-inset-top));
+    background: rgba(12, 11, 10, 0.78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(231, 225, 214, 0.08);
 }
 .nav-bar {
     display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 2.5rem;
     flex-wrap: wrap;
-    row-gap: 0.6rem;
-}
-.nav-menu {
-    display: flex;
-    gap: 2rem;
     align-items: center;
+    justify-content: space-between;
+    gap: 4px 20px;
 }
-.nav-link {
+.nav-brand {
+    color: #f3efe6;
     text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #9e9589;
-    transition: 0.2s;
-    position: relative;
-    padding-bottom: 2px;
-}
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #c9aa7b;
-    transition: width 0.25s ease;
-}
-.nav-link:hover { color: #c9aa7b; }
-.nav-link:hover::after { width: 100%; }
-.lang-switch {
-    display: flex;
-    gap: 0.35rem;
-    align-items: center;
-    flex-shrink: 0;
-}
-.lang-divider { color: #4a453f; font-size: 0.65rem; user-select: none; }
-.lang-btn {
-    background: transparent;
-    border: none;
-    font-size: 0.68rem;
-    font-weight: 400;
-    padding: 0;
-    cursor: pointer;
-    color: #6a6258;
-    transition: color 0.2s;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-}
-.lang-btn:hover { color: #9e9589; }
-.lang-btn.active { color: #c9aa7b; font-weight: 500; }
-.hero {
-    padding: 72px 0 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-.hero-photo { margin-bottom: 2.25rem; }
-.portrait-frame {
-    width: 176px;
-    height: 176px;
-    margin: 0 auto;
-    border: 1px solid rgba(201, 170, 123, 0.38);
-    overflow: hidden;
-    background: #1a1a1a;
-}
-.portrait-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.4s ease;
-}
-.portrait-frame:hover img { transform: scale(1.02); }
-.hero-epigraph {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 28rem;
-}
-.hero-slogan {
     font-size: 1rem;
-    letter-spacing: 0.32em;
-    color: #c9aa7b;
-    margin: 0;
-    line-height: 1.6;
-}
-.hero-rule {
-    width: 36px;
-    height: 1px;
-    margin-top: 1.75rem;
-    background: rgba(201, 170, 123, 0.55);
-}
-.name-title { margin-bottom: 1.35rem; }
-.name-title h1 {
-    font-size: clamp(2.5rem, 4.5vw, 3.35rem);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: #e6e2da;
-    margin-bottom: 0;
-}
-.name-title h1 .chinese-name {
-    color: #c9aa7b;
-    margin-right: 0.2em;
-}
-.title-role {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: #8a8074;
-}
-.hero + .section-header {
-    margin-top: 72px;
-}
-.hero-desc {
-    font-size: 1rem;
-    color: #b8b0a2;
-    line-height: 1.7;
-    white-space: pre-line;
-    margin: 2rem 0 1.5rem;
-    max-width: 680px;
-}
-.stat-row {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-}
-.stat-item { font-size: 0.75rem; letter-spacing: 1px; color: #9e9589; }
-.stat-number {
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: #c9aa7b;
-    margin-bottom: 0.25rem;
-}
-.section-header {
-    margin: 80px 0 40px;
-    border-bottom: 1px solid rgba(230,226,218,0.12);
-    padding-bottom: 16px;
-    scroll-margin-top: 90px;
-}
-.section-header h2 {
-    font-size: 1.4rem;
-}
-.curator-head {
-    margin: 80px 0 32px;
-    scroll-margin-top: 90px;
-}
-.curator-head h3 {
-    font-size: 1.8rem;
-    margin-bottom: 8px;
-}
-.curator-head .sub {
-    font-size: 0.7rem;
-    color: #c9aa7b;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.work-card { background: #1a1a1a; border: 1px solid rgba(230,226,218,0.08); transition: all 0.3s ease; }
-.work-card:hover { border-color: rgba(201,170,123,0.4); transform: translateY(-4px); }
-.card-media { background: #1e1e1e; display: flex; justify-content: center; align-items: center; padding: 40px 32px; border-bottom: 1px solid rgba(230,226,218,0.06); }
-.app-icon { width: 110px; height: 110px; border-radius: 24px; object-fit: cover; }
-.card-info { padding: 24px 24px 28px; }
-.work-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
-.work-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 12px; letter-spacing: 0.5px; }
-.work-desc { font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; margin-bottom: 20px; }
-.store-badge img { height: 42px; width: auto; border-radius: 10px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.grid-stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-.sticker-card { background: #1a1a1a; border: 1px solid rgba(230,226,218,0.08); padding: 24px 20px; transition: 0.2s; }
-.sticker-card:hover { border-color: rgba(201,170,123,0.4); }
-.sticker-icon { width: 70px; height: 70px; border-radius: 18px; margin-bottom: 16px; object-fit: cover; }
-.sticker-name-zh { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
-.sticker-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 8px; line-height: 1.4; }
-.sticker-desc { font-size: 0.8rem; color: #b8b0a2; line-height: 1.55; margin-bottom: 16px; }
-.curator-block { background: #161616; border: 1px solid rgba(230,226,218,0.06); padding: 60px 56px; margin: 40px 0 80px; }
-.curator-inner { max-width: 980px; margin: 0 auto; }
-.curator-text { font-size: 1rem; line-height: 1.8; color: #d4cdc0; margin-bottom: 24px; white-space: pre-line; }
-.curator-measure {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: clamp(2.5rem, 7vw, 5rem);
-    margin: 48px 0 0;
-    padding: 40px 0 36px;
-    border-top: 1px solid rgba(201,170,123,0.28);
-    border-bottom: 1px solid rgba(230,226,218,0.08);
-}
-.measure-item {
-    text-align: center;
-    min-width: 5.5rem;
-}
-.measure-item .stat-number {
-    font-size: 1.85rem;
     letter-spacing: 0.04em;
-    margin-bottom: 0.4rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
-.measure-item .stat-item {
-    font-size: 0.68rem;
+.nav-menu { display: flex; align-items: center; gap: 4px 18px; }
+.nav-link {
+    color: #a3988a;
+    text-decoration: none;
+    font-size: 0.78rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #8a8074;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
-.curated-list { margin: 36px 0 0; padding-top: 8px; border-top: none; }
-.list-grid { display: flex; flex-direction: column; gap: 24px; }
-.list-item { display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid rgba(230,226,218,0.06); padding-bottom: 20px; }
-.list-role { width: 210px; font-size: 0.8rem; font-weight: 500; color: #c9aa7b; letter-spacing: 1px; }
-.list-detail { flex: 1; font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; }
-.list-detail span { display: inline-block; margin-right: 10px; }
-.list-note { margin-top: 28px; font-size: 0.7rem; color: #7e6f5e; text-align: right; }
-.contact-area { text-align: center; padding: 48px 0; border-top: 1px solid rgba(230,226,218,0.1); margin: 40px 0 32px; }
-.contact-email-link { display: inline-block; background: transparent; border: 1px solid #c9aa7b; padding: 12px 36px; font-size: 0.8rem; letter-spacing: 2px; color: #c9aa7b; text-decoration: none; transition: 0.2s; border-radius: 40px; }
-.contact-email-link:hover { background: #c9aa7b; color: #121212; }
-.contact-note { margin-top: 16px; font-size: 0.7rem; color: #9e9589; }
-.contact-linkedin {
+html[lang^="zh"] .nav-link,
+html[lang="ja"] .nav-link,
+html[lang="ko"] .nav-link { text-transform: none; letter-spacing: 0.04em; font-size: 0.92rem; }
+.nav-link:hover { color: #c9aa7b; }
+.lang-switch { display: flex; align-items: center; flex-wrap: wrap; }
+.lang-divider { color: #4a453f; font-size: 0.7rem; }
+.lang-btn {
+    color: #8d8478;
+    text-decoration: none;
+    font-size: 0.75rem;
+    min-height: 44px;
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+}
+.lang-btn.active { color: #c9aa7b; }
+
+.hero {
+    position: relative;
+    min-height: calc(100svh - 64px);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(28px, 5vh, 64px);
+    background:
+        radial-gradient(ellipse 70% 48% at 50% 18%, rgba(201, 170, 123, 0.16), transparent 62%),
+        #0c0b0a;
+}
+.hero-stage {
+    position: relative;
+    flex: 1;
+    min-height: 460px;
+    height: clamp(460px, 58vh, 640px);
+}
+.hero-tilt {
+    --rx: 5deg;
+    --ry: -7deg;
+    position: absolute;
+    inset: 4% 4% 2%;
+    transform-style: preserve-3d;
+}
+.stage-glow,
+.stage-floor { position: absolute; pointer-events: none; }
+.stage-glow {
+    left: 12%;
+    top: -8%;
+    width: 76%;
+    height: 78%;
+    background: radial-gradient(ellipse at 42% 40%, rgba(201, 170, 123, 0.28), rgba(201, 170, 123, 0) 68%);
+    transform: translateZ(-180px);
+}
+.stage-floor {
+    left: 16%;
+    right: 12%;
+    bottom: 4%;
+    height: 70px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 72%);
+    transform: translateZ(-40px);
+}
+.rig { margin: 0; }
+.bezel {
+    position: relative;
+    background: linear-gradient(155deg, #3c3c3c 0%, #0a0a0a 42%, #242424 100%);
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.screen { overflow: hidden; background: #111; }
+.screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bezel-phone { border-radius: 2.15rem; padding: 8px; }
+.bezel-phone .screen { border-radius: 1.7rem; aspect-ratio: 900 / 1955; }
+.bezel-pad { border-radius: 1.35rem; padding: 12px; }
+.bezel-pad .screen { border-radius: 0.7rem; }
+.bezel-pad-port .screen { aspect-ratio: 1200 / 1600; }
+.bezel-pad-land .screen { aspect-ratio: 1400 / 1050; }
+.bezel-watch { border-radius: 24%; padding: 7px; }
+.bezel-watch .screen { border-radius: 20%; aspect-ratio: 422 / 514; background: #000; }
+.bezel-watch::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 26%;
+    width: 4px;
+    height: 16%;
+    border-radius: 2px;
+    background: linear-gradient(#2a2a2a, #111);
+    box-shadow: 0 18px 0 #1a1a1a;
+}
+
+@media (min-width: 900px) {
+    .hero-stage { perspective: 1600px; }
+    .hero-tilt {
+        transform: rotateX(var(--rx)) rotateY(var(--ry));
+        transition: transform 0.2s linear;
+    }
+    .rig-hero-pad {
+        position: absolute;
+        width: min(46%, 540px);
+        right: 6%;
+        top: 8%;
+        z-index: 1;
+        transform: translateZ(-70px) rotateY(18deg) rotateX(3deg);
+    }
+    .rig-hero-phone {
+        position: absolute;
+        width: min(23%, 250px);
+        left: 13%;
+        top: 10%;
+        z-index: 3;
+        transform: translateZ(110px) rotateY(-16deg) rotateZ(-2deg);
+        animation: drift 8s ease-in-out infinite;
+    }
+    .rig-hero-watch {
+        position: absolute;
+        width: min(12%, 132px);
+        left: 39%;
+        bottom: 6%;
+        z-index: 4;
+        transform: translateZ(150px) rotateY(-10deg) rotateZ(7deg);
+        animation: drift 9.5s ease-in-out infinite reverse;
+    }
+}
+@keyframes drift {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+.hero-copy { text-align: center; padding-top: 8px; }
+.name-title h1 {
+    font-size: clamp(2.5rem, 6.2vw, 4.8rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #f3efe6;
+}
+.name-title h1 .chinese-name { color: #c9aa7b; margin-right: 0.18em; }
+.hero-slogan {
+    margin-top: 0.85rem;
+    color: #c9aa7b;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    letter-spacing: 0.32em;
+    font-weight: 500;
+}
+html[lang="en"] .hero-slogan { font-style: italic; font-weight: 500; letter-spacing: 0.16em; }
+.hero-rule {
+    width: 42px;
+    height: 1px;
+    margin: 1.1rem auto 0;
+    background: rgba(201, 170, 123, 0.7);
+}
+
+.section-intro {
+    padding: clamp(72px, 10vw, 120px) 0 0;
+    scroll-margin-top: 84px;
+}
+.section-label {
+    color: #c9aa7b;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+html[lang^="zh"] .section-label,
+html[lang="ja"] .section-label,
+html[lang="ko"] .section-label { text-transform: none; letter-spacing: 0.08em; font-size: 0.92rem; }
+.section-intro h2,
+.band-head h2 {
+    margin-top: 0.4rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    color: #f3efe6;
+}
+
+.product {
+    padding: clamp(64px, 9vw, 112px) 0;
+    scroll-margin-top: 84px;
+}
+.product-alt {
+    background:
+        linear-gradient(180deg, rgba(201, 170, 123, 0.04), transparent 28%),
+        #100f0d;
+}
+.product-layout {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+}
+.product-kicker {
+    color: #c9aa7b;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.product h2 {
+    margin: 0.35rem 0 0.85rem;
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    font-weight: 500;
+    line-height: 1.18;
+    color: #f3efe6;
+    letter-spacing: -0.02em;
+}
+.product-sub { color: #c9aa7b; font-size: 0.95rem; margin-bottom: 1rem; }
+.product-kind {
+    color: #f3efe6;
+    font-size: 1.02rem;
+    margin-bottom: 0.85rem;
+}
+.pain {
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+    line-height: 1.35;
+    color: #f3efe6;
+    margin-bottom: 0.8rem;
+}
+.feature, .product-detail {
+    color: #b7b0a4;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: 40rem;
+}
+.feature { margin-bottom: 0.75rem; }
+.disclaimer {
+    margin-top: 0.9rem;
+    color: #c9aa7b;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-width: 40rem;
+}
+.store-badge { margin-top: 1.25rem; }
+.store-badge a { display: inline-flex; min-height: 44px; align-items: center; }
+.store-badge img { height: 44px; width: auto; border-radius: 8px; }
+
+.shot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(14px, 2vw, 28px);
+}
+.rig-phone { width: clamp(132px, 16vw, 196px); }
+.rig-pad-port { width: clamp(168px, 20vw, 250px); }
+.rig-pad-land { width: min(100%, 520px); }
+.rig-watch { width: clamp(84px, 10vw, 118px); }
+.watch-row { margin-top: 22px; }
+.pad-row { margin-top: 28px; justify-content: center; }
+
+.screen-slot {
+    aspect-ratio: 900 / 1955;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 22px 14px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(90, 180, 255, 0.2), transparent 48%),
+        #071018;
+}
+.slot-icon { width: 46%; height: auto; border-radius: 22%; }
+.aios-mark {
+    width: 148px;
+    height: 148px;
+    border-radius: 32px;
+    align-self: center;
+    object-fit: cover;
+}
+.slot-label {
+    color: #e7d7bc;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    border: 1px dashed rgba(201, 170, 123, 0.65);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.video-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: clamp(28px, 4vw, 48px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.video-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 220px)); }
+.video-grid.cols-1 { grid-template-columns: minmax(0, 220px); }
+.video-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    background: #161412;
+    text-align: left;
+}
+.video-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: #f3efe6;
+    background: rgba(12, 11, 10, 0.72);
+    border-radius: 999px;
+    padding: 4px 8px;
+}
+.video-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 10px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+    color: #f3efe6;
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+.video-play {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(243, 239, 230, 0.75);
+    display: grid;
+    place-items: center;
+}
+.video-play::before {
+    content: "";
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent #f3efe6;
+    margin-left: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .video-card { transition: transform 0.25s ease; }
+    .video-card:hover { transform: translateY(-3px); }
+}
+
+.band { padding: clamp(64px, 9vw, 110px) 0; scroll-margin-top: 84px; }
+.sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+.sticker-card {
+    background: #141311;
+    border: 1px solid rgba(231, 225, 214, 0.08);
+    border-radius: 18px;
+    padding: 20px 18px 18px;
+}
+.sticker-icon { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+.sticker-name-zh { margin-top: 14px; font-weight: 600; font-size: 1rem; color: #f3efe6; }
+.sticker-sub { margin-top: 4px; color: #c9aa7b; font-size: 0.78rem; line-height: 1.4; }
+.sticker-desc { margin-top: 8px; color: #b7b0a4; font-size: 0.84rem; line-height: 1.55; }
+
+.about { padding: clamp(72px, 10vw, 130px) 0 40px; scroll-margin-top: 84px; }
+.about-head { margin-bottom: clamp(28px, 4vw, 48px); max-width: 40rem; }
+.about-head h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #f3efe6;
+}
+.about-kicker {
+    margin-top: 0.6rem;
+    color: #c9aa7b;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+html[lang^="zh"] .about-kicker,
+html[lang="ja"] .about-kicker,
+html[lang="ko"] .about-kicker { text-transform: none; letter-spacing: 0.04em; font-size: 0.92rem; }
+.about-layout {
+    display: grid;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+}
+.portrait-plate {
+    background:
+        radial-gradient(circle at 50% 38%, rgba(201, 170, 123, 0.22), #141210 70%);
+    padding: 18px;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+.portrait-plate img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.chapter + .chapter { margin-top: clamp(40px, 6vw, 72px); }
+.chapter-label {
+    color: #c9aa7b;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+html[lang^="zh"] .chapter-label,
+html[lang="ja"] .chapter-label,
+html[lang="ko"] .chapter-label { text-transform: none; letter-spacing: 0.12em; font-size: 0.92rem; }
+.chapter h3 {
+    margin: 0.3rem 0 1rem;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 500;
+    color: #f3efe6;
+    line-height: 1.2;
+}
+.chapter-body {
+    white-space: pre-line;
+    color: #cfc6b8;
+    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    line-height: 1.8;
+    max-width: 40rem;
+}
+.chapter-body + .chapter-body { margin-top: 1.4rem; }
+.measure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin: 2rem 0 0.5rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid rgba(201, 170, 123, 0.35);
+    border-bottom: 1px solid rgba(231, 225, 214, 0.08);
+}
+.stat-number {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #c9aa7b;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1;
+}
+.stat-item {
+    margin-top: 0.35rem;
+    color: #a3988a;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+.expo { margin-top: 1.6rem; display: flex; flex-direction: column; gap: 16px; }
+.expo-item { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(231, 225, 214, 0.08); }
+.expo-role { width: min(100%, 220px); color: #c9aa7b; font-size: 0.82rem; }
+.expo-detail { flex: 1; min-width: min(100%, 240px); color: #b7b0a4; font-size: 0.88rem; line-height: 1.55; }
+.expo-note { margin-top: 14px; color: #8d8478; font-size: 0.8rem; }
+
+.contact-area { text-align: center; padding: 56px 0 28px; }
+.contact-email-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 24px;
-    color: #9e9589;
-    text-decoration: none;
-    transition: color 0.2s, transform 0.2s;
-}
-.contact-linkedin:hover {
+    min-height: 44px;
+    padding: 0 32px;
+    border: 1px solid #c9aa7b;
+    border-radius: 999px;
     color: #c9aa7b;
-    transform: translateY(-1px);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
 }
-.contact-linkedin svg { display: block; }
-.privacy-footer { text-align: center; margin-top: 16px; padding-bottom: 32px; }
-.privacy-link { color: #9e9589; text-decoration: none; font-size: 0.7rem; border-bottom: 1px dashed rgba(201,170,123,0.4); }
-footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a6258; border-top: 1px solid rgba(230,226,218,0.08); }
-@media (max-width: 1024px) {
-    .container { padding: 0 32px; }
-    .grid-3 { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .grid-4, .grid-stickers { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .portrait-frame { width: 152px; height: 152px; }
-    .name-title h1 { font-size: 2.45rem; }
+.contact-email-link:hover { background: #c9aa7b; color: #0c0b0a; }
+.contact-note { margin-top: 14px; color: #a3988a; font-size: 0.8rem; }
+.privacy-footer { text-align: center; padding-bottom: 28px; }
+.privacy-link { color: #a3988a; font-size: 0.78rem; }
+footer {
+    text-align: center;
+    padding: 22px 0 36px;
+    color: #6f675d;
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(231, 225, 214, 0.08);
 }
-@media (max-width: 780px) {
-    .container { padding: 0 24px; }
-    .nav-bar { gap: 1.25rem; justify-content: flex-end; }
-    .nav-menu { gap: 1.25rem; }
-    .nav-link { font-size: 0.7rem; letter-spacing: 1.5px; }
-    .lang-btn { font-size: 0.62rem; }
-    .lang-divider { font-size: 0.58rem; }
-    .hero { padding: 56px 0 40px; }
-    .hero-photo { text-align: center; margin-bottom: 1.85rem; }
-    .portrait-frame { width: 132px; height: 132px; margin: 0 auto; }
-    .hero-slogan { font-size: 0.88rem; letter-spacing: 0.24em; }
-    .hero-rule { margin-top: 1.35rem; }
-    .name-title { text-align: center; margin-bottom: 1.1rem; }
-    .title-role { text-align: center; font-size: 0.7rem; }
-    .hero-desc { text-align: left; font-size: 0.9rem; margin-top: 1.5rem; }
-    .stat-row { justify-content: center; gap: 2rem; }
-    .stat-number { font-size: 1.3rem; }
-    .section-header { margin: 50px 0 28px; scroll-margin-top: 80px; }
-    .hero + .section-header { margin-top: 56px; }
-    .section-header h2 { font-size: 1.2rem; }
-    .curator-head { margin: 50px 0 24px; scroll-margin-top: 80px; }
-    .curator-head h3 { font-size: 1.4rem; text-align: center; }
-    .curator-head .sub { text-align: center; font-size: 0.65rem; }
-    .grid-3, .grid-4, .grid-stickers { grid-template-columns: 1fr; }
-    .curator-block { padding: 32px 24px; }
-    .curator-text { font-size: 0.9rem; }
-    .curator-measure { gap: 1.75rem; padding: 32px 0 28px; margin-top: 36px; }
-    .measure-item .stat-number { font-size: 1.45rem; }
-    .measure-item .stat-item { font-size: 0.6rem; letter-spacing: 0.1em; }
-    .list-role { width: 100%; font-size: 0.75rem; }
-    .list-detail { font-size: 0.8rem; }
-    .list-item { gap: 12px; }
-    .work-title { font-size: 1.15rem; }
-    .work-desc { font-size: 0.8rem; }
-    .sticker-name-zh { font-size: 0.9rem; }
-    .sticker-sub { font-size: 0.65rem; }
-    .sticker-desc { font-size: 0.75rem; }
-    .contact-email-link { font-size: 0.75rem; padding: 10px 28px; }
-    .privacy-link { font-size: 0.65rem; }
-    footer { font-size: 0.65rem; }
+
+.player[hidden] { display: none; }
+.player {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+.player-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 7, 6, 0.84);
+    cursor: pointer;
+}
+.player-dialog { position: relative; z-index: 1; width: min(420px, 100%); }
+.player-dialog video {
+    width: 100%;
+    max-height: 78svh;
+    background: #000;
+    border-radius: 16px;
+    display: block;
+}
+.player-caption { margin-top: 10px; text-align: center; color: #e7e1d6; font-size: 0.8rem; }
+.player-close {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1a1814;
+    color: #f3efe6;
+    border: 1px solid rgba(231, 225, 214, 0.2);
+    cursor: pointer;
+    z-index: 2;
+}
+.player-close span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 21px;
+    height: 1px;
+    background: #f3efe6;
+}
+.player-close span:first-child { transform: rotate(45deg); }
+.player-close span:last-child { transform: rotate(-45deg); }
+body.player-open { overflow: hidden; }
+
+@media (min-width: 900px) {
+    .container { width: min(1180px, calc(100% - 80px)); }
+    .product-layout { grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); }
+    .about-layout { grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); }
+    .portrait-plate { position: sticky; top: 92px; }
+    .shot-row { flex-wrap: nowrap; }
+    .product-stage .rig-phone { width: 140px; }
+    .product-stage .rig-pad-port { width: 156px; }
+    .pad-row { flex-wrap: wrap; margin-top: 36px; }
+    .pad-row .rig-pad-land { width: min(48%, 520px); }
+    .shot-row .rig-phone:nth-child(odd) { transform: rotate(-2.5deg); }
+    .shot-row .rig-phone:nth-child(even) { transform: rotate(2deg); }
+}
+@media (max-width: 899px) {
+    .hero { min-height: 0; }
+    .hero-stage { height: 500px; min-height: 500px; }
+    .hero-tilt { inset: 0 12px; transform: none; }
+    .stage-glow { transform: none; }
+    .rig-hero-pad {
+        position: absolute;
+        width: 46%;
+        max-width: 220px;
+        right: 0;
+        top: 16px;
+        z-index: 1;
+    }
+    .rig-hero-phone {
+        position: absolute;
+        width: 40%;
+        max-width: 156px;
+        left: 2px;
+        top: 92px;
+        z-index: 3;
+    }
+    .rig-hero-watch {
+        position: absolute;
+        width: 23%;
+        max-width: 92px;
+        left: 34%;
+        bottom: 18px;
+        z-index: 4;
+    }
+    .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .video-grid.cols-2,
+    .video-grid.cols-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .video-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 240px; }
+    .rig-phone { width: calc(50% - 10px); max-width: 190px; }
+    .rig-pad-port { width: min(78%, 280px); }
+    .hero-slogan { letter-spacing: 0.18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rig-hero-phone,
+    .rig-hero-watch,
+    .hero-tilt,
+    .video-card { animation: none !important; transition: none !important; }
+    .shot-row .rig-phone { transform: none; }
 }
 </style>
 </head>
 <body>
 <nav class="navbar">
     <div class="container nav-bar">
+        <a class="nav-brand" href="/ja/">Ansel Bi</a>
         <div class="nav-menu">
-            <a href="#apps-title" class="nav-link">作品</a>
-            <a href="#stickers-title" class="nav-link">ステッカー</a>
-            <a href="#curator-title" class="nav-link">キュレーション</a>
+            <a href="#apps" class="nav-link">作品</a>
+            <a href="#stickers" class="nav-link">ステッカー</a>
+            <a href="#about" class="nav-link">キュレーション</a>
         </div>
         <div class="lang-switch">
             <a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
@@ -427,49 +762,176 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
 </nav>
 
 <main>
-    <div class="container">
-        <div class="hero">
-            <div class="hero-photo">
-                <div class="portrait-frame">
-                    <img src="/images/ansel_portrait.png?v=9d7f0741" alt="Ansel Bi">
+    <section class="hero">
+        <div class="hero-stage" data-tilt>
+            <div class="hero-tilt">
+                <div class="stage-glow" aria-hidden="true"></div>
+                <div class="stage-floor" aria-hidden="true"></div>
+                <figure class="rig rig-pad-land rig-hero-pad"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-today.jpg?v=98767329" alt="小主日記：老中医の月事養生手札" width="1400" height="1050" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
+                <figure class="rig rig-phone rig-hero-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
+                <figure class="rig rig-watch rig-hero-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-home.jpg?v=d069cc93" alt="小主日記：老中医の月事養生手札" width="422" height="514" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
+            </div>
+        </div>
+        <div class="container hero-copy">
+            <div class="name-title"><h1>Ansel Bi</h1></div>
+            <p class="hero-slogan">聴いて、つくる</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <div id="apps">
+        <section class="product" id="profitfairy">
+            <div class="container product-layout">
+                <div class="product-copy">
+                    <p class="product-kicker">ProfitFairy</p>
+                    <h2>ProfitFairy 粗利率と価格設定計算機</h2>
+                    <p class="product-sub">原価、販売価格、割引、手数料、純利益を計算</p>
+                    <p class="pain">見積もる前は、本当の粗利がまだ見えにくい。</p>
+                    <p class="feature">原価、販売価格、割引、手数料、送料、税金を一つの全景図へ。3項目が連動し、順算と逆算に対応。</p>
+                    <p class="product-detail">ひとり起業や少人数チームのための定価意思決定ツール。見積前に本当の粗利を確認し、原価、販売価格、割引、手数料、送料、税金を一つの全景図にまとめます。3項目連動で順方向と逆算に対応。原価分析と高精細な縦長画像の書き出し、履歴保存も可能。端末の地域設定に合わせた数字表記に対応し、例えば 12,345.67。5言語対応。屋台、店舗、フリーランス、小規模チーム向け。</p>
+                    <div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
+                </div>
+                <div class="product-stage">
+                    <div class="shot-row">
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-fee.jpg?v=4c0eb1de" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-pad-port"><div class="bezel bezel-pad bezel-pad-port"><div class="screen"><img src="/images/screens/pf-ipad-basic.jpg?v=ab2fd244" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-pad-port"><div class="bezel bezel-pad bezel-pad-port"><div class="screen"><img src="/images/screens/pf-ipad-fee.jpg?v=9eb5a9da" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div></div></figure>
+                    </div>
                 </div>
             </div>
-            <div class="name-title">
-                <h1>Ansel Bi</h1>
+            <div class="container">
+                <div class="video-grid"><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-zh-1.mp4" data-poster="/assets/video/posters/profitfairy-zh-1.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/profitfairy-zh-1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-zh-2.mp4" data-poster="/assets/video/posters/profitfairy-zh-2.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/profitfairy-zh-2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-en-haggle.mp4" data-poster="/assets/video/posters/profitfairy-en-haggle.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/profitfairy-en-haggle.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-en-holiday.mp4" data-poster="/assets/video/posters/profitfairy-en-holiday.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/profitfairy-en-holiday.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button></div>
             </div>
-            <div class="hero-epigraph">
-                <p class="hero-slogan">聴いて、つくる</p>
-                <div class="hero-rule" aria-hidden="true"></div>
+        </section>
+
+        <section class="product product-alt" id="rubydays">
+            <div class="container product-layout">
+                <div class="product-copy">
+                    <p class="product-kicker">RubyDays</p>
+                    <h2>小主日記：老中医の月事養生手札</h2>
+                    <p class="product-sub">古籍を読み、リズムを知り、すべての女性が自在でありますように</p>
+                    <p class="pain">周期は残したい。手札は、自分だけの場所に置きたい。</p>
+                    <p class="feature">周期と妊活のカレンダー、ロックできる手札、段階ごとの養生閣。</p>
+                    <p class="product-detail">周期と妊活カレンダー、ロック可能な手札、周期段階に合わせた養生閣の典蔵。生理記録、排卵と安全期の推定、グラフとリマインダーで計画をサポート。養生閣は『黄帝内経』『本草綱目』『傅青主女科』『鍼灸甲乙経』の精要を融合し、起居、典籍的な食事、気持ちの読み物を段階ごとに整理。データは端末内保存、iCloud プライベート同期に対応。文字と「瞬間」写真、Face ID で保護。古籍の摘録は日常の参考用。広告なし。</p>
+                    <p class="disclaimer">古籍の抜粋は参照のためです。医療上の助言ではありません。</p>
+                    <div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
+                </div>
+                <div class="product-stage">
+                    <div class="shot-row">
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="小主日記：老中医の月事養生手札" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-wellness.jpg?v=c71ba283" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-journal.jpg?v=900fdcc4" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
+                    </div>
+                    <div class="shot-row watch-row">
+                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-home.jpg?v=d069cc93" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-care.jpg?v=d4777cd0" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
+                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-next.jpg?v=fa8e7446" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="shot-row pad-row">
+                    <figure class="rig rig-pad-land"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-today.jpg?v=98767329" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div></div></figure>
+                    <figure class="rig rig-pad-land"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-wellness.jpg?v=ed84223c" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div></div></figure>
+                </div>
+                <div class="video-grid cols-2"><button type="button" class="video-card" data-video data-src="/assets/video/rubydays-zh-1.mp4" data-poster="/assets/video/posters/rubydays-zh-1.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/rubydays-zh-1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/rubydays-zh-2.mp4" data-poster="/assets/video/posters/rubydays-zh-2.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/rubydays-zh-2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button></div>
+            </div>
+        </section>
+
+        <section class="product" id="aios">
+            <div class="container product-layout">
+                <div class="product-copy">
+                    <p class="product-kicker">AIOS Sea</p>
+                    <h2>AIOS Sea</h2>
+                    <p class="product-sub">潮を合わせ女神を醒めよう</p>
+                    <p class="product-kind">AIOS Sea はマージゲームです。オペレーティングシステムではありません。</p>
+                    <p class="pain">すきま時間に、ゆっくり合わせる海で遊びたい。</p>
+                    <p class="feature">潮印をスライドして合わせ、37柱の女神を醒まし、深淵の記憶を取り戻す。クラシックなマージ、深淵の記憶ミニゲーム、女神法典。</p>
+                    <p class="product-detail">AIOS Sea を渡り、潮印を合わせ、37 柱の女神を醒め、深淵の記憶を取り戻せ。クラシックなマージ、深淵の記憶ミニゲーム、女神法典の図鑑収集の3つの入口。海をテーマにした癒しのビジュアルでスキマ時間に最適。Game Center 実績とデイリークエスト、5言語対応で継続的に更新。</p>
+                    <div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
+                </div>
+                <div class="product-stage">
+                    <div class="shot-row">
+                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen screen-slot"><img class="slot-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="" width="512" height="512" loading="lazy" decoding="async"><p class="slot-label">ゲーム画面は準備中</p></div></div></figure>
+                        <img class="aios-mark" src="/images/AIOS_icon.png?v=9cfe6de2" alt="AIOS Sea" width="180" height="180" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="video-grid cols-1"><button type="button" class="video-card" data-video data-src="/assets/video/aiossea-en-merge.mp4" data-poster="/assets/video/posters/aiossea-en-merge.jpg" data-caption="AI生成のシナリオ" aria-label="動画を再生"><img src="/assets/video/posters/aiossea-en-merge.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI生成のシナリオ</span></span></button></div>
+            </div>
+        </section>
+    </div>
+
+    <section class="band" id="stickers">
+        <div class="container">
+            <p class="section-label">iMessage ステッカー</p>
+            <div class="sticker-grid">
+                <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_icon.png" alt="Taiwan Shiba" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">Taiwan Shiba: Gangster Life</div><div class="sticker-sub">青白ビーチサンダル＋レトロヘルメット＋超派な決め台詞。見た目は強面、実はポンコツ級にゆるい</div><div class="sticker-desc">話題に困った？Taiwan Shiba がいないだけかも！台湾スラングの名セリフと爆笑スタンプで、既読スルーや辛口チャットに最適。ビーチサンダルからレトロヘルメットまで、台湾のノリ満載。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
+                <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_daily_icon.png" alt="Taiwan Shiba Daily" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">Taiwan Shiba: Daily</div><div class="sticker-sub">青ビーチサンダル復古ヘルメット無字純図40枚</div><div class="sticker-desc">グループトークに強い味方が欲しいなら。Taiwan Shiba: Daily。文字なしピュア表情40枚。青ビーチサンダルとレトロヘルメットの柴犬が、既読スルーから日常のツッコミまで一発で伝わる。セリフなしだから言語も世代も選ばない。ライトもダークも見やすい。柴犬好きは毎日使いたくなる。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6783024876" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
+                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-1_icon.png" alt="MeowCAT-1" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-1: オフィスネコ</div><div class="sticker-sub">あなたの毎日の可愛さの摂取量</div><div class="sticker-desc">オフィスライフを再解釈！雨の通勤、KPIとの戦い—すべての瞬間がもっとかわいく、共感できるように。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
+                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-2_icon.png" alt="MeowCAT-2" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-2: 社畜のメンタル爆破</div><div class="sticker-sub">ツンデレ&amp;脳筋破裂</div><div class="sticker-desc">受信箱の九頭龍、上司の緊急依頼—生意気なオフィス猫が、崩壊寸前の日常を支える。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
+                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-3_icon.png" alt="MeowCAT-3" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-3: 業務にゃん</div><div class="sticker-sub">鳴き声で、伝えよう</div><div class="sticker-desc">終わらない会議、キーボード横の眠そうな猫、成功を祝う肉球ハイタッチ—ふわふわの相棒が日常を癒す。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
             </div>
         </div>
+    </section>
 
-        <div id="apps-title" class="section-header">
-            <h2>オリジナルアプリ</h2>
-        </div>
-        <div class="grid-3">
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">ProfitFairy 粗利率と価格設定計算機</div><div class="work-sub">原価、販売価格、割引、手数料、純利益を計算</div><div class="work-desc">ひとり起業や少人数チームのための定価意思決定ツール。見積前に本当の粗利を確認し、原価、販売価格、割引、手数料、送料、税金を一つの全景図にまとめます。3項目連動で順方向と逆算に対応。原価分析と高精細な縦長画像の書き出し、履歴保存も可能。端末の地域設定に合わせた数字表記に対応し、例えば 12,345.67。5言語対応。屋台、店舗、フリーランス、小規模チーム向け。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/RubyDays_icon.png?v=834c3040" alt="小主日記：老中医の月事養生手札"></div><div class="card-info"><div class="work-title">小主日記：老中医の月事養生手札</div><div class="work-sub">古籍を読み、リズムを知り、すべての女性が自在でありますように</div><div class="work-desc">周期と妊活カレンダー、ロック可能な手札、周期段階に合わせた養生閣の典蔵。生理記録、排卵と安全期の推定、グラフとリマインダーで計画をサポート。養生閣は『黄帝内経』『本草綱目』『傅青主女科』『鍼灸甲乙経』の精要を融合し、起居、典籍的な食事、気持ちの読み物を段階ごとに整理。データは端末内保存、iCloud プライベート同期に対応。文字と「瞬間」写真、Face ID で保護。古籍の摘録は日常の参考用。広告なし。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="AIOS Sea"></div><div class="card-info"><div class="work-title">AIOS Sea</div><div class="work-sub">潮を合わせ女神を醒めよう</div><div class="work-desc">AIOS Sea を渡り、潮印を合わせ、37 柱の女神を醒め、深淵の記憶を取り戻せ。クラシックなマージ、深淵の記憶ミニゲーム、女神法典の図鑑収集の3つの入口。海をテーマにした癒しのビジュアルでスキマ時間に最適。Game Center 実績とデイリークエスト、5言語対応で継続的に更新。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-        </div>
+    <section class="about" id="about">
+        <div class="container">
+            <header class="about-head">
+                <h2>聴き、そして共鳴する</h2>
+                <p class="about-kicker">キュレーションノート · ギャラリーからスクリーンへ</p>
+            </header>
+            <div class="about-layout">
+                <div class="portrait-plate">
+                    <img src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886" loading="lazy" decoding="async">
+                </div>
+                <div>
+                    <article class="chapter">
+                        <p class="chapter-label">かつて</p>
+                        <h3>展覧会を編む</h3>
+                        <div class="chapter-body">ある倉庫の中で
 
-        <div id="stickers-title" class="section-header">
-            <h2>iMessage ステッカー</h2>
-        </div>
-        <div class="grid-stickers">
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_icon.png" alt="Taiwan Shiba"><div class="sticker-name-zh">Taiwan Shiba: Gangster Life</div><div class="sticker-sub">青白ビーチサンダル＋レトロヘルメット＋超派な決め台詞。見た目は強面、実はポンコツ級にゆるい</div><div class="sticker-desc">話題に困った？Taiwan Shiba がいないだけかも！台湾スラングの名セリフと爆笑スタンプで、既読スルーや辛口チャットに最適。ビーチサンダルからレトロヘルメットまで、台湾のノリ満載。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_daily_icon.png" alt="Taiwan Shiba Daily"><div class="sticker-name-zh">Taiwan Shiba: Daily</div><div class="sticker-sub">青ビーチサンダル復古ヘルメット無字純図40枚</div><div class="sticker-desc">グループトークに強い味方が欲しいなら。Taiwan Shiba: Daily。文字なしピュア表情40枚。青ビーチサンダルとレトロヘルメットの柴犬が、既読スルーから日常のツッコミまで一発で伝わる。セリフなしだから言語も世代も選ばない。ライトもダークも見やすい。柴犬好きは毎日使いたくなる。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6783024876" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-1_icon.png" alt="MeowCAT-1"><div class="sticker-name-zh">MeowCAT-1: オフィスネコ</div><div class="sticker-sub">あなたの毎日の可愛さの摂取量</div><div class="sticker-desc">オフィスライフを再解釈！雨の通勤、KPIとの戦い—すべての瞬間がもっとかわいく、共感できるように。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-2_icon.png" alt="MeowCAT-2"><div class="sticker-name-zh">MeowCAT-2: 社畜のメンタル爆破</div><div class="sticker-sub">ツンデレ&amp;脳筋破裂</div><div class="sticker-desc">受信箱の九頭龍、上司の緊急依頼—生意気なオフィス猫が、崩壊寸前の日常を支える。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-3_icon.png" alt="MeowCAT-3"><div class="sticker-name-zh">MeowCAT-3: 業務にゃん</div><div class="sticker-sub">鳴き声で、伝えよう</div><div class="sticker-desc">終わらない会議、キーボード横の眠そうな猫、成功を祝う肉球ハイタッチ—ふわふわの相棒が日常を癒す。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-        </div>
+倉庫いっぱいの画が
+目の前で静まり返っていた
 
-        <div id="curator-title" class="curator-head">
-            <h3>聴き、そして共鳴する</h3>
-            <div class="sub">キュレーションノート · ギャラリーからスクリーンへ</div>
-        </div>
-        <div class="curator-block">
-            <div class="curator-inner">
-                <div class="curator-text">キュレーションは長い川のようなもの
+鑑賞するためではない
+梱包するためだ
+
+パレットに載せ 木箱を釘付け ラベルを貼り テープを巻く
+
+そして
+この大きな塊たちが
+台北より十二時間遅いマンハッタンに降り立った
+
+それはリーマンショックのあと
+灯がともるのを待っていた2009年
+
+キュレーターは息子
+アーティストは父
+
+記憶に最も深く残るキュレーションだった
+
+父の作品から私は「聴く」ことを学んだ
+拍手を聴くのではない
+木箱から作品が取り出されるとき
+かすかで ほとんど聞こえない息づかいを聴くのだ
+
+そして灯がともると
+誰かが入ってきて
+作品の前に静かに立つ
+その沈黙は
+どんな言葉よりも誠実だった
+
+二十年近くが過ぎた
+
+私は約六十の展覧会を企画し
+アジア ヨーロッパ 南北アメリカ オーストラリアを歩いてきた
+私立美術館のアドバイザーを務め
+アーティストの個展やグループ展を企画し
+コレクターや機関へのコンサルティングも行ってきた</div>
+                        <div class="chapter-body">キュレーションは長い川のようなもの
 
 学んだのは展示の仕方ではない
 聴くことだ
@@ -479,7 +941,47 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
 
 本当の展覧会とは
 この三者が共鳴の周波数を見つける場所だ</div>
-                <div class="curator-text">やがて
+                        <div class="measure">
+                            <div><div class="stat-number">15+</div><div class="stat-item">年のキュレーション</div></div>
+                            <div><div class="stat-number">≈60</div><div class="stat-item">展覧会企画</div></div>
+                            <div><div class="stat-number">4</div><div class="stat-item">大陸の足跡</div></div>
+                        </div>
+                        <div class="expo">
+                            <div class="expo-item"><div class="expo-role">個展企画 / Solo Exhibitions</div><div class="expo-detail">アジア・ヨーロッパ・南北アメリカ・オーストラリアで複数のアーティストの個展を企画</div></div>
+                            <div class="expo-item"><div class="expo-role">グループ展統括 / Group Shows</div><div class="expo-detail">テーマ性のあるグループ展を統括し、集合的創作の中の対話を紡ぐ</div></div>
+                            <div class="expo-item"><div class="expo-role">アートフェア / Art Fairs</div><div class="expo-detail">例：ArtExpo New York Art Shopping – Carrousel du Louvre Art Taipei AArt Shanghai  など</div></div>
+                            <div class="expo-item"><div class="expo-role">アートアドバイザー / Art Advisor</div><div class="expo-detail">私立美術館、コレクター、美術機関へのキュレーションコンサルティング</div></div>
+                        </div>
+                        <p class="expo-note">15年以上のキュレーション、約六十の展覧会、四大陸の足跡</p>
+                    </article>
+                    <article class="chapter">
+                        <p class="chapter-label">転機</p>
+                        <h3>体験を編むことから、体験をつくることへ</h3>
+                        <div class="chapter-body">しかし私は決して忘れていない
+倉庫で木箱を釘付け パレットを組んだ汗の記憶を忘れていない
+
+今
+その聴き方 その繊細なリズムを
+アプリとステッカーに持ち込んでいる</div>
+                    </article>
+                    <article class="chapter">
+                        <p class="chapter-label">いま</p>
+                        <h3>デジタルプロダクトをつくる</h3>
+                        <div class="chapter-body">それらは私とユーザーとの間の
+何度も重なる無声の共鳴だ
+
+あの頃の灯のように
+父の作品にそっと降り注ぐように
+
+そして
+誰かが立ち止まり
+
+静かに
+長いあいだ見つめた
+
+もしかしたら
+その人はあなたかもしれない</div>
+                        <div class="chapter-body">やがて
 その聴き方はデジタルの世界へと入っていった
 
 すべてのアプリ すべてのステッカーは
@@ -505,36 +1007,17 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
 デジタルプロダクトも
 
 終わることはない</div>
-                <div class="curator-measure">
-                    <div class="measure-item">
-                        <div class="stat-number">15+</div>
-                        <div class="stat-item">年のキュレーション</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">≈60</div>
-                        <div class="stat-item">展覧会企画</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">4</div>
-                        <div class="stat-item">大陸の足跡</div>
-                    </div>
-                </div>
-                <div class="curated-list">
-                    <div class="list-grid">
-                        <div class="list-item"><div class="list-role">個展企画 / Solo Exhibitions</div><div class="list-detail">アジア・ヨーロッパ・南北アメリカ・オーストラリアで複数のアーティストの個展を企画</div></div>
-                        <div class="list-item"><div class="list-role">グループ展統括 / Group Shows</div><div class="list-detail">テーマ性のあるグループ展を統括し、集合的創作の中の対話を紡ぐ</div></div>
-                        <div class="list-item"><div class="list-role">アートフェア / Art Fairs</div><div class="list-detail"><span>例：</span><span>ArtExpo New York </span><span>Art Shopping – Carrousel du Louvre </span><span>Art Taipei </span><span>AArt Shanghai </span><span> など</span></div></div>
-                        <div class="list-item"><div class="list-role">アートアドバイザー / Art Advisor</div><div class="list-detail">私立美術館、コレクター、美術機関へのキュレーションコンサルティング</div></div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
+    </section>
 
+    <div class="container">
         <div class="contact-area">
             <a href="mailto:hi@anselbi.com" class="contact-email-link">話そう</a>
             <div class="contact-note">何でも話せる / フィードバック / 言いたいことを言おう</div>
         </div>
-
         <div class="privacy-footer">
             <a href="/ja/privacy/" class="privacy-link">プライバシーポリシー</a>
         </div>
@@ -546,5 +1029,114 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
         <p>© 2026 Ansel Bi</p>
     </div>
 </footer>
+
+<div id="player" class="player" hidden>
+    <button type="button" class="player-backdrop" data-close tabindex="-1" aria-label="閉じる"></button>
+    <div class="player-dialog" role="dialog" aria-modal="true" aria-label="動画を再生">
+        <button type="button" class="player-close" data-close aria-label="閉じる"><span></span><span></span></button>
+        <video controls playsinline preload="none"></video>
+        <p class="player-caption"></p>
+    </div>
+</div>
+<script>(function () {
+  var stage = document.querySelector("[data-tilt]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var wide = window.matchMedia("(min-width: 900px)");
+
+  if (stage && fine && !reduce) {
+    var restX = 5;
+    var restY = -7;
+    var curX = restX;
+    var curY = restY;
+    var targetX = restX;
+    var targetY = restY;
+    var running = false;
+
+    function paint() {
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      stage.style.setProperty("--rx", curX.toFixed(2) + "deg");
+      stage.style.setProperty("--ry", curY.toFixed(2) + "deg");
+      if (Math.abs(targetX - curX) > 0.03 || Math.abs(targetY - curY) > 0.03) {
+        requestAnimationFrame(paint);
+      } else {
+        running = false;
+      }
+    }
+
+    function kick() {
+      if (!wide.matches) return;
+      if (!running) {
+        running = true;
+        requestAnimationFrame(paint);
+      }
+    }
+
+    stage.addEventListener("pointermove", function (e) {
+      if (!wide.matches || e.pointerType === "touch") return;
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      targetY = restY + x * 14;
+      targetX = restX - y * 9;
+      kick();
+    });
+
+    stage.addEventListener("pointerleave", function () {
+      targetX = restX;
+      targetY = restY;
+      kick();
+    });
+  }
+
+  var player = document.getElementById("player");
+  if (!player) return;
+  var video = player.querySelector("video");
+  var caption = player.querySelector(".player-caption");
+  var closeBtn = player.querySelector(".player-close");
+  var lastFocus = null;
+
+  function closePlayer() {
+    if (player.hidden) return;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    player.hidden = true;
+    document.body.classList.remove("player-open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function openPlayer(btn) {
+    lastFocus = btn;
+    caption.textContent = btn.getAttribute("data-caption") || "";
+    video.poster = btn.getAttribute("data-poster") || "";
+    video.preload = "none";
+    video.src = btn.getAttribute("data-src");
+    player.hidden = false;
+    document.body.classList.add("player-open");
+    closeBtn.focus();
+    var playAttempt = video.play();
+    if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+  }
+
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-video]");
+    if (card) {
+      openPlayer(card);
+      return;
+    }
+    if (e.target.closest("[data-close]")) closePlayer();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (player.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePlayer();
+    }
+  });
+})();
+</script>
 </body>
 </html>
