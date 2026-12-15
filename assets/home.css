@@ -92,7 +92,7 @@ h1, h2, h3 {
     line-height: 1.02;
     color: #fff;
 }
-h1 { font-size: clamp(3.4rem, 6.4vw, 4.6rem); }
+h1 { font-size: clamp(4.2rem, 8vw, 6.5rem); }
 h2 { font-size: clamp(2.35rem, 4.2vw, 3.2rem); margin: 0.15em 0 0.45em; }
 h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin: 0.1em 0 0.35em; }
 .kicker {
@@ -105,10 +105,28 @@ h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin: 0.1em 0 0.35em; }
 html[lang^="zh"] .kicker,
 html[lang="ja"] .kicker,
 html[lang="ko"] .kicker { text-transform: none; letter-spacing: 0.04em; font-size: 0.86rem; }
-.lead { font-size: 1.15rem; color: rgba(237, 237, 238, 0.78); max-width: 28rem; margin-top: 1rem; }
+.lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: rgba(237, 237, 238, 0.86); max-width: 32rem; margin-top: 1rem; }
+.sub { margin-top: 0.75rem; max-width: 28rem; color: rgba(237, 237, 238, 0.58); font-size: 0.98rem; }
+.idx {
+    position: absolute;
+    left: 7vw;
+    top: 12vh;
+    z-index: 1;
+    margin: 0;
+    font-family: "Inter Tight", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Inter, sans-serif;
+    font-weight: 300;
+    font-size: clamp(4.5rem, 10vw, 8rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(237, 237, 238, 0.28);
+    pointer-events: none;
+}
+#hero .copy { width: min(520px, 48vw); padding-top: 22vh; }
 .pain { color: rgba(237, 237, 238, 0.5); max-width: 26rem; margin-bottom: 0.7rem; }
 .line { max-width: 28rem; margin-bottom: 0.6rem; }
-.note, .disclaimer { color: rgba(237, 237, 238, 0.5); font-size: 0.88rem; max-width: 28rem; margin: 0.4rem 0 0.8rem; }
+.note { color: rgba(237, 237, 238, 0.62); font-size: 0.95rem; max-width: 28rem; margin: 0.35rem 0 0.2rem; }
+.fine { color: rgba(237, 237, 238, 0.38); font-size: 0.72rem; max-width: 26rem; margin-top: 0.8rem; }
 .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 1.4rem; }
 .cta {
     display: inline-flex;
@@ -156,8 +174,49 @@ html[lang="ko"] .kicker { text-transform: none; letter-spacing: 0.04em; font-siz
 .connect-links a { text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid rgba(237, 237, 238, 0.35); }
 .privacy-link { display: inline-block; margin-top: 1.6rem; color: rgba(237, 237, 238, 0.4); font-size: 0.75rem; }
 
-.portrait { width: 112px; margin: 1.3rem 0 0; }
-.portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.hero-visual {
+    position: absolute;
+    right: 6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(40vh, 420px);
+    z-index: 2;
+    margin: 0;
+    padding: 14px;
+    background: linear-gradient(165deg, rgba(226, 234, 248, 0.72), rgba(16, 20, 32, 0.15) 42%, rgba(8, 10, 16, 0.55));
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 90px rgba(70, 120, 255, 0.38), 0 36px 80px rgba(0, 0, 0, 0.55);
+}
+.hero-visual img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.offers {
+    width: min(1080px, 88vw);
+    margin-left: 6vw;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+}
+.offer {
+    min-height: 320px;
+    padding: 28px 22px 22px;
+    border: 1px solid rgba(237, 237, 238, 0.16);
+    background: linear-gradient(180deg, rgba(18, 28, 52, 0.72), rgba(6, 8, 14, 0.78));
+    box-shadow: inset 0 1px 0 rgba(180, 200, 255, 0.28), 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+}
+.offer h3 { margin-top: 0.2rem; }
+.offer .line, .offer .pain { max-width: none; }
+.offer .more {
+    margin-top: auto;
+    padding-top: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
 .fallback-visual { margin-top: 1.6rem; }
 .fallback-phone {
     width: min(200px, 52vw);
@@ -206,8 +265,29 @@ footer { padding: 0 7vw 28px; color: rgba(237, 237, 238, 0.35); font-size: 0.75r
         padding: 0 22px 32px;
         background: linear-gradient(transparent, #000 36%);
     }
-    .portrait { width: 88px; margin: 1rem 0 0.2rem; }
-    h1 { font-size: 2.7rem; }
+    h1 { font-size: 3.1rem; }
     h2 { font-size: 2.15rem; }
+    #hero .copy { width: 100%; padding-top: 0; }
+    .hero-visual {
+        width: min(70vw, 42vh);
+        left: 22px;
+        right: auto;
+        top: 14vh;
+        transform: none;
+        padding: 8px;
+    }
+    .offers {
+        width: 100%;
+        margin: 0;
+        padding: 18vh 16px 24px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .offer { min-height: 0; padding: 14px 14px 10px; }
+    .offer h3 { font-size: 1.35rem; margin: 0.1rem 0; }
+    .offer .pain, .offer .line { font-size: 0.88rem; margin-bottom: 0.25rem; }
+    .offer .kicker { margin-bottom: 0.3rem; }
+    .offer .more { padding-top: 0.4rem; min-height: 36px; }
+    .idx { top: 11vh; font-size: 3.2rem; }
 }
 html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
