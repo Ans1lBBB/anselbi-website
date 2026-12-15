@@ -224,7 +224,7 @@ ${analyticsHead}
                 <p class="fine">${esc(c.ruby_fine)}</p>
                 <div class="fallback-visual">
                     <div class="fallback-phone"><img src="${assetSrc("images/screens/ruby-iphone-today.jpg")}" alt="${esc(c.ruby_name)}" width="900" height="1955"></div>
-                    <div class="fallback-watch"><img src="${assetSrc("images/screens/ruby-watch-home.jpg")}" alt="Apple Watch" width="422" height="514"></div>
+                    <div class="fallback-watch"><img src="${assetSrc("images/screens/ruby-watch-02.webp")}" alt="Apple Watch" width="276" height="329"></div>
                 </div>
             </div>
         </article>
@@ -245,7 +245,7 @@ ${analyticsHead}
                 <p class="note">${esc(c.aios_extra)}</p>
                 <p class="fine">${esc(c.aios_detail)}</p>
                 <div class="actions">${storeLink("6745821288")}${aiosWatch}</div>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("assets/video/posters/aiossea-en-merge.jpg")}" alt="${esc(c.aios_title)}" width="540" height="960" loading="lazy"></div></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("images/screens/aios-merge.webp")}" alt="${esc(c.aios_title)}" width="840" height="1825" loading="lazy"></div></div>
             </div>
         </article>
     </section>

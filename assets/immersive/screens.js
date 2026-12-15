@@ -1,5 +1,5 @@
-// Swap screens here. Paths are served from the site root.
-// AIOS cards are a slot until the goddess-card stills arrive.
+// Swap a screen by replacing the file this path points at.
+// AIOS cards: index 0 is the front card.
 export const SCREENS = {
   ruby: {
     phone: [
@@ -7,8 +7,11 @@ export const SCREENS = {
       "/images/screens/ruby-iphone-wellness.jpg",
     ],
     watch: [
-      "/images/screens/ruby-watch-home.jpg",
-      "/images/screens/ruby-watch-care.jpg",
+      "/images/screens/ruby-watch-02.webp",
+      "/images/screens/ruby-watch-04.webp",
+      "/images/screens/ruby-watch-01.webp",
+      "/images/screens/ruby-watch-05.webp",
+      "/images/screens/ruby-watch-03.webp",
     ],
     cards: [],
   },
@@ -21,8 +24,18 @@ export const SCREENS = {
     cards: [],
   },
   aios: {
-    phone: ["/assets/video/posters/aiossea-en-merge.jpg"],
+    phone: ["/images/screens/aios-merge.webp"],
+    orbit: [
+      "/images/screens/aios-hub.webp",
+      "/images/screens/aios-slide.webp",
+      "/images/screens/aios-jigsaw.webp",
+      "/images/screens/aios-tide.webp",
+    ],
     watch: [],
-    cards: ["/images/AIOS_icon.png", "/images/AIOS_icon.png", "/images/AIOS_icon.png"],
+    cards: [
+      "/images/screens/aios-card-elena.webp",
+      "/images/screens/aios-card-divinity.webp",
+      "/images/screens/aios-card-album.webp",
+    ],
   },
 };

@@ -1,6 +1,6 @@
 // One camera path through a dark room. Screens come from ./screens.js.
 import * as THREE from "three";
-import { SCREENS } from "./screens.js";
+import { SCREENS } from "./screens.js?v=3";
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -333,7 +333,7 @@ function buildWatch(map) {
   const metal = new THREE.MeshPhysicalMaterial({ color: 0xd5d2c8, metalness: 1, roughness: 0.22, envMapIntensity: 1.2 });
   const body = new THREE.Mesh(roundedGeo(0.52, 0.64, 0.06, 0.12), metal);
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.4, 0.48),
+    new THREE.PlaneGeometry(0.4, 0.477),
     new THREE.MeshBasicMaterial({ map, toneMapped: false })
   );
   screen.position.z = 0.05;
@@ -358,9 +358,9 @@ function buildCard(map, i) {
   face.position.z = 0.012;
   g.add(frame, face);
   const spots = [
-    [0.95, 0.15, 0.35],
-    [1.15, 0.72, -0.15],
-    [1.2, -0.55, -0.05],
+    [0.92, -0.02, 0.48],
+    [1.38, 0.58, -0.02],
+    [1.32, -0.62, 0.08],
   ];
   const spot = spots[i] || spots[0];
   g.position.set(spot[0], spot[1], spot[2]);
@@ -383,10 +383,11 @@ function buildCluster(key, loadTex, quality) {
   }
   const orbit = spec.orbit || [];
   orbit.forEach((url, i) => {
-    const mini = buildPhone(loadTex(url), 0.38);
-    const a = -0.5 + i * 0.55;
-    mini.position.set(1.05 + Math.sin(a) * 0.15, 0.85 - i * 0.42, -0.35 - i * 0.08);
-    mini.rotation.y = -0.35;
+    const mini = buildPhone(loadTex(url), 0.34);
+    const n = Math.max(1, orbit.length - 1);
+    const a = -0.85 + (i / n) * 1.7;
+    mini.position.set(Math.sin(a) * 0.85, 1.05, -0.62 + Math.cos(a) * 0.12);
+    mini.rotation.y = -0.2 - a * 0.15;
     group.add(mini);
   });
   let watchScreen = null;
