@@ -27,719 +27,71 @@
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e2bd5f7ddf3049f3b2d845ae133f7276"}'></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
     <style>* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
-    background: #0c0b0a;
-    color: #e7e1d6;
-    line-height: 1.5;
-    overflow-x: clip;
+    font-family: Inter, "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif;
+    background: #05070d;
+    color: #f4f7fb;
+    line-height: 1.45;
+    overflow-x: hidden;
     color-scheme: dark;
 }
-img { max-width: 100%; }
-button { font: inherit; color: inherit; background: none; border: 0; }
-:focus-visible { outline: 2px solid #c9aa7b; outline-offset: 3px; }
-::selection { background: rgba(201, 170, 123, 0.35); color: #fff; }
+img { max-width: 100%; display: block; }
+button, a { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #7eb6ff; outline-offset: 3px; }
+::selection { background: rgba(90, 140, 255, 0.35); }
 
-.display,
-.name-title h1,
-.hero-slogan,
-.chapter h3,
-.about-head h2,
-.product h2,
-.section-kicker,
-#curator-title h3 {
-    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
-}
-.chinese-name,
-html[lang^="zh"] .display,
-html[lang^="zh"] .name-title h1,
-html[lang^="zh"] .hero-slogan,
-html[lang^="zh"] .chapter h3,
-html[lang^="zh"] .about-head h2,
-html[lang^="zh"] .product h2,
-html[lang^="zh"] .work-title,
-html[lang^="zh"] .sticker-name-zh,
-html[lang="zh-TW"] .nav-brand {
-    font-family: "Noto Serif TC", "Noto Serif SC", serif;
-    font-style: normal;
-}
-html[lang="zh-CN"] .display,
-html[lang="zh-CN"] .name-title h1,
-html[lang="zh-CN"] .hero-slogan,
-html[lang="zh-CN"] .chapter h3,
-html[lang="zh-CN"] .about-head h2,
-html[lang="zh-CN"] .product h2,
-html[lang="zh-CN"] .chinese-name,
-html[lang="zh-CN"] .work-title,
-html[lang="zh-CN"] .sticker-name-zh,
-html[lang="zh-CN"] .nav-brand {
-    font-family: "Noto Serif SC", "Noto Serif TC", serif;
-}
-html[lang="ja"] body,
-html[lang="ja"] .product h2,
-html[lang="ja"] .chapter h3,
-html[lang="ja"] .about-head h2,
-html[lang="ja"] .work-title,
-html[lang="ja"] .sticker-name-zh {
-    font-family: "Noto Sans JP", "Inter", sans-serif;
-}
-html[lang="ko"] body,
-html[lang="ko"] .product h2,
-html[lang="ko"] .chapter h3,
-html[lang="ko"] .about-head h2,
-html[lang="ko"] .work-title,
-html[lang="ko"] .sticker-name-zh {
-    font-family: "Noto Sans KR", "Inter", sans-serif;
-}
-html[lang^="zh"] .nav-link,
-html[lang^="zh"] .section-label,
-html[lang^="zh"] .product-kicker,
-html[lang^="zh"] .chapter-label {
-    font-family: "Noto Sans TC", "Inter", sans-serif;
-}
-html[lang="zh-CN"] .nav-link,
-html[lang="zh-CN"] .section-label,
-html[lang="zh-CN"] .product-kicker,
-html[lang="zh-CN"] .chapter-label {
-    font-family: "Noto Sans SC", "Noto Sans TC", sans-serif;
-}
-html[lang="ja"] .nav-link,
-html[lang="ja"] .section-label,
-html[lang="ja"] .chapter-label { font-family: "Noto Sans JP", sans-serif; }
-html[lang="ko"] .nav-link,
-html[lang="ko"] .section-label,
-html[lang="ko"] .chapter-label { font-family: "Noto Sans KR", sans-serif; }
-
-.container {
-    width: min(1180px, calc(100% - 32px));
-    margin: 0 auto;
-}
-.navbar {
-    position: sticky;
+.topnav {
+    position: fixed;
     top: 0;
-    z-index: 40;
-    padding: 8px 0;
-    padding-top: max(8px, env(safe-area-inset-top));
-    background: rgba(12, 11, 10, 0.78);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(231, 225, 214, 0.08);
-}
-.nav-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 20px;
-}
-.nav-brand {
-    color: #f3efe6;
-    text-decoration: none;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-}
-.nav-menu { display: flex; align-items: center; gap: 4px 18px; }
-.nav-link {
-    color: #a3988a;
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-}
-html[lang^="zh"] .nav-link,
-html[lang="ja"] .nav-link,
-html[lang="ko"] .nav-link { text-transform: none; letter-spacing: 0.04em; font-size: 0.92rem; }
-.nav-link:hover { color: #c9aa7b; }
-.lang-switch { display: flex; align-items: center; flex-wrap: wrap; }
-.lang-divider { color: #4a453f; font-size: 0.7rem; }
-.lang-btn {
-    color: #8d8478;
-    text-decoration: none;
-    font-size: 0.75rem;
-    min-height: 44px;
-    padding: 0 7px;
-    display: inline-flex;
-    align-items: center;
-}
-.lang-btn.active { color: #c9aa7b; }
-
-.hero {
-    position: relative;
-    min-height: calc(100svh - 64px);
-    display: flex;
-    flex-direction: column;
-    padding-bottom: clamp(28px, 5vh, 64px);
-    background:
-        radial-gradient(ellipse 70% 48% at 50% 18%, rgba(201, 170, 123, 0.16), transparent 62%),
-        #0c0b0a;
-}
-.hero-stage {
-    position: relative;
-    flex: 1;
-    min-height: 460px;
-    height: clamp(460px, 58vh, 640px);
-}
-.hero-tilt {
-    --rx: 5deg;
-    --ry: -7deg;
-    position: absolute;
-    inset: 4% 4% 2%;
-    transform-style: preserve-3d;
-}
-.stage-glow,
-.stage-floor { position: absolute; pointer-events: none; }
-.stage-glow {
-    left: 12%;
-    top: -8%;
-    width: 76%;
-    height: 78%;
-    background: radial-gradient(ellipse at 42% 40%, rgba(201, 170, 123, 0.28), rgba(201, 170, 123, 0) 68%);
-    transform: translateZ(-180px);
-}
-.stage-floor {
-    left: 16%;
-    right: 12%;
-    bottom: 4%;
-    height: 70px;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 72%);
-    transform: translateZ(-40px);
-}
-.rig { margin: 0; }
-.bezel {
-    position: relative;
-    background: linear-gradient(155deg, #3c3c3c 0%, #0a0a0a 42%, #242424 100%);
-    box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.48),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-}
-.screen { overflow: hidden; background: #111; }
-.screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bezel-phone { border-radius: 2.15rem; padding: 8px; }
-.bezel-phone .screen { border-radius: 1.7rem; aspect-ratio: 900 / 1955; }
-.bezel-pad { border-radius: 1.35rem; padding: 12px; }
-.bezel-pad .screen { border-radius: 0.7rem; }
-.bezel-pad-port .screen { aspect-ratio: 1200 / 1600; }
-.bezel-pad-land .screen { aspect-ratio: 1400 / 1050; }
-.bezel-watch { border-radius: 24%; padding: 7px; }
-.bezel-watch .screen { border-radius: 20%; aspect-ratio: 422 / 514; background: #000; }
-.bezel-watch::after {
-    content: "";
-    position: absolute;
-    right: -4px;
-    top: 26%;
-    width: 4px;
-    height: 16%;
-    border-radius: 2px;
-    background: linear-gradient(#2a2a2a, #111);
-    box-shadow: 0 18px 0 #1a1a1a;
-}
-
-@media (min-width: 900px) {
-    .hero-stage { perspective: 1600px; }
-    .hero-tilt {
-        transform: rotateX(var(--rx)) rotateY(var(--ry));
-        transition: transform 0.2s linear;
-    }
-    .rig-hero-pad {
-        position: absolute;
-        width: min(46%, 540px);
-        right: 6%;
-        top: 8%;
-        z-index: 1;
-        transform: translateZ(-70px) rotateY(18deg) rotateX(3deg);
-    }
-    .rig-hero-phone {
-        position: absolute;
-        width: min(23%, 250px);
-        left: 13%;
-        top: 10%;
-        z-index: 3;
-        transform: translateZ(110px) rotateY(-16deg) rotateZ(-2deg);
-        animation: drift 8s ease-in-out infinite;
-    }
-    .rig-hero-watch {
-        position: absolute;
-        width: min(12%, 132px);
-        left: 39%;
-        bottom: 6%;
-        z-index: 4;
-        transform: translateZ(150px) rotateY(-10deg) rotateZ(7deg);
-        animation: drift 9.5s ease-in-out infinite reverse;
-    }
-}
-@keyframes drift {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -12px; }
-}
-
-.hero-copy { text-align: center; padding-top: 8px; }
-.name-title h1 {
-    font-size: clamp(2.5rem, 6.2vw, 4.8rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: #f3efe6;
-}
-.name-title h1 .chinese-name { color: #c9aa7b; margin-right: 0.18em; }
-.hero-slogan {
-    margin-top: 0.85rem;
-    color: #c9aa7b;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-    letter-spacing: 0.32em;
-    font-weight: 500;
-}
-html[lang="en"] .hero-slogan { font-style: italic; font-weight: 500; letter-spacing: 0.16em; }
-.hero-rule {
-    width: 42px;
-    height: 1px;
-    margin: 1.1rem auto 0;
-    background: rgba(201, 170, 123, 0.7);
-}
-
-.section-intro {
-    padding: clamp(72px, 10vw, 120px) 0 0;
-    scroll-margin-top: 84px;
-}
-.section-label {
-    color: #c9aa7b;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-}
-html[lang^="zh"] .section-label,
-html[lang="ja"] .section-label,
-html[lang="ko"] .section-label { text-transform: none; letter-spacing: 0.08em; font-size: 0.92rem; }
-.section-intro h2,
-.band-head h2 {
-    margin-top: 0.4rem;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 500;
-    color: #f3efe6;
-}
-
-.product {
-    padding: clamp(64px, 9vw, 112px) 0;
-    scroll-margin-top: 84px;
-}
-.product-alt {
-    background:
-        linear-gradient(180deg, rgba(201, 170, 123, 0.04), transparent 28%),
-        #100f0d;
-}
-.product-layout {
-    display: grid;
-    gap: clamp(28px, 4vw, 56px);
-    align-items: center;
-}
-.product-kicker {
-    color: #c9aa7b;
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-.product h2 {
-    margin: 0.35rem 0 0.85rem;
-    font-size: clamp(1.7rem, 3vw, 2.7rem);
-    font-weight: 500;
-    line-height: 1.18;
-    color: #f3efe6;
-    letter-spacing: -0.02em;
-}
-.product-sub { color: #c9aa7b; font-size: 0.95rem; margin-bottom: 1rem; }
-.product-kind {
-    color: #f3efe6;
-    font-size: 1.02rem;
-    margin-bottom: 0.85rem;
-}
-.pain {
-    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
-    line-height: 1.35;
-    color: #f3efe6;
-    margin-bottom: 0.8rem;
-}
-.feature, .product-detail {
-    color: #b7b0a4;
-    font-size: 0.98rem;
-    line-height: 1.65;
-    max-width: 40rem;
-}
-.feature { margin-bottom: 0.75rem; }
-.disclaimer {
-    margin-top: 0.9rem;
-    color: #c9aa7b;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    max-width: 40rem;
-}
-.store-badge { margin-top: 1.25rem; }
-.store-badge a { display: inline-flex; min-height: 44px; align-items: center; }
-.store-badge img { height: 44px; width: auto; border-radius: 8px; }
-
-.shot-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: center;
-    gap: clamp(14px, 2vw, 28px);
-}
-.rig-phone { width: clamp(132px, 16vw, 196px); }
-.rig-pad-port { width: clamp(168px, 20vw, 250px); }
-.rig-pad-land { width: min(100%, 520px); }
-.rig-watch { width: clamp(84px, 10vw, 118px); }
-.watch-row { margin-top: 22px; }
-.pad-row { margin-top: 28px; justify-content: center; }
-
-.screen-slot {
-    aspect-ratio: 900 / 1955;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 22px 14px;
-    text-align: center;
-    background:
-        radial-gradient(circle at 50% 40%, rgba(90, 180, 255, 0.2), transparent 48%),
-        #071018;
-}
-.slot-icon { width: 46%; height: auto; border-radius: 22%; }
-.aios-mark {
-    width: 148px;
-    height: 148px;
-    border-radius: 32px;
-    align-self: center;
-    object-fit: cover;
-}
-.slot-label {
-    color: #e7d7bc;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    border: 1px dashed rgba(201, 170, 123, 0.65);
-    border-radius: 10px;
-    padding: 8px 10px;
-}
-
-.video-grid {
-    display: grid;
-    gap: 12px;
-    margin-top: clamp(28px, 4vw, 48px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.video-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 220px)); }
-.video-grid.cols-1 { grid-template-columns: minmax(0, 220px); }
-.video-card {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    border-radius: 16px;
-    overflow: hidden;
-    cursor: pointer;
-    padding: 0;
-    background: #161412;
-    text-align: left;
-}
-.video-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.video-tag {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 1;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: #f3efe6;
-    background: rgba(12, 11, 10, 0.72);
-    border-radius: 999px;
-    padding: 4px 8px;
-}
-.video-meta {
-    position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    z-index: 1;
+    z-index: 8;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 28px 10px 10px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
-    color: #f3efe6;
-    font-size: 0.72rem;
-    line-height: 1.3;
-}
-.video-play {
-    flex: 0 0 auto;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid rgba(243, 239, 230, 0.75);
-    display: grid;
-    place-items: center;
-}
-.video-play::before {
-    content: "";
-    border-style: solid;
-    border-width: 5px 0 5px 8px;
-    border-color: transparent transparent transparent #f3efe6;
-    margin-left: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-    .video-card { transition: transform 0.25s ease; }
-    .video-card:hover { transform: translateY(-3px); }
-}
-
-.band { padding: clamp(64px, 9vw, 110px) 0; scroll-margin-top: 84px; }
-.sticker-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    justify-content: space-between;
     gap: 16px;
-    margin-top: 28px;
+    padding: max(14px, env(safe-area-inset-top)) 6vw 14px;
+    background: linear-gradient(#05070d, rgba(5, 7, 13, 0));
 }
-.sticker-card {
-    background: #141311;
-    border: 1px solid rgba(231, 225, 214, 0.08);
-    border-radius: 18px;
-    padding: 20px 18px 18px;
-}
-.sticker-icon { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
-.sticker-name-zh { margin-top: 14px; font-weight: 600; font-size: 1rem; color: #f3efe6; }
-.sticker-sub { margin-top: 4px; color: #c9aa7b; font-size: 0.78rem; line-height: 1.4; }
-.sticker-desc { margin-top: 8px; color: #b7b0a4; font-size: 0.84rem; line-height: 1.55; }
-
-.about { padding: clamp(72px, 10vw, 130px) 0 40px; scroll-margin-top: 84px; }
-.about-head { margin-bottom: clamp(28px, 4vw, 48px); max-width: 40rem; }
-.about-head h2 {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.15;
-    color: #f3efe6;
-}
-.about-kicker {
-    margin-top: 0.6rem;
-    color: #c9aa7b;
-    letter-spacing: 0.12em;
+.brand {
+    text-decoration: none;
+    letter-spacing: 0.22em;
     font-size: 0.78rem;
-    text-transform: uppercase;
-}
-html[lang^="zh"] .about-kicker,
-html[lang="ja"] .about-kicker,
-html[lang="ko"] .about-kicker { text-transform: none; letter-spacing: 0.04em; font-size: 0.92rem; }
-.about-layout {
-    display: grid;
-    gap: clamp(28px, 5vw, 72px);
-    align-items: start;
-}
-.portrait-plate {
-    background:
-        radial-gradient(circle at 50% 38%, rgba(201, 170, 123, 0.22), #141210 70%);
-    padding: 18px;
-    border-radius: 22px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
-}
-.portrait-plate img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 42%;
-    display: block;
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-}
-.chapter + .chapter { margin-top: clamp(40px, 6vw, 72px); }
-.chapter-label {
-    color: #c9aa7b;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-html[lang^="zh"] .chapter-label,
-html[lang="ja"] .chapter-label,
-html[lang="ko"] .chapter-label { text-transform: none; letter-spacing: 0.12em; font-size: 0.92rem; }
-.chapter h3 {
-    margin: 0.3rem 0 1rem;
-    font-size: clamp(1.7rem, 3vw, 2.5rem);
-    font-weight: 500;
-    color: #f3efe6;
-    line-height: 1.2;
-}
-.chapter-body {
-    white-space: pre-line;
-    color: #cfc6b8;
-    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-    line-height: 1.8;
-    max-width: 40rem;
-}
-.chapter-body + .chapter-body { margin-top: 1.4rem; }
-.measure {
-    display: flex;
-    flex-wrap: wrap;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    margin: 2rem 0 0.5rem;
-    padding: 1.4rem 0;
-    border-top: 1px solid rgba(201, 170, 123, 0.35);
-    border-bottom: 1px solid rgba(231, 225, 214, 0.08);
-}
-.stat-number {
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    color: #c9aa7b;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    line-height: 1;
-}
-.stat-item {
-    margin-top: 0.35rem;
-    color: #a3988a;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-}
-.expo { margin-top: 1.6rem; display: flex; flex-direction: column; gap: 16px; }
-.expo-item { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(231, 225, 214, 0.08); }
-.expo-role { width: min(100%, 220px); color: #c9aa7b; font-size: 0.82rem; }
-.expo-detail { flex: 1; min-width: min(100%, 240px); color: #b7b0a4; font-size: 0.88rem; line-height: 1.55; }
-.expo-note { margin-top: 14px; color: #8d8478; font-size: 0.8rem; }
-
-.contact-area { text-align: center; padding: 56px 0 28px; }
-.contact-email-link {
+    font-weight: 560;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 32px;
-    border: 1px solid #c9aa7b;
-    border-radius: 999px;
-    color: #c9aa7b;
+}
+.top-links { display: flex; gap: 22px; }
+.top-links a {
     text-decoration: none;
-    letter-spacing: 0.12em;
-    font-size: 0.85rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244, 247, 251, 0.72);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
-.contact-email-link:hover { background: #c9aa7b; color: #0c0b0a; }
-.contact-note { margin-top: 14px; color: #a3988a; font-size: 0.8rem; }
-.privacy-footer { text-align: center; padding-bottom: 28px; }
-.privacy-link { color: #a3988a; font-size: 0.78rem; }
-footer {
-    text-align: center;
-    padding: 22px 0 36px;
-    color: #6f675d;
-    font-size: 0.75rem;
-    border-top: 1px solid rgba(231, 225, 214, 0.08);
+html[lang^="zh"] .top-links a,
+html[lang="ja"] .top-links a,
+html[lang="ko"] .top-links a { text-transform: none; letter-spacing: 0.04em; font-size: 0.86rem; }
+.top-links a:hover { color: #fff; }
+.lang-switch { display: flex; align-items: center; }
+.lang-divider { color: rgba(244, 247, 251, 0.28); font-size: 0.7rem; }
+.lang-btn {
+    text-decoration: none;
+    color: rgba(244, 247, 251, 0.45);
+    font-size: 0.72rem;
+    min-height: 44px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
 }
-
-.player[hidden] { display: none; }
-.player {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-}
-.player-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 7, 6, 0.84);
-    cursor: pointer;
-}
-.player-dialog { position: relative; z-index: 1; width: min(420px, 100%); }
-.player-dialog video {
-    width: 100%;
-    max-height: 78svh;
-    background: #000;
-    border-radius: 16px;
-    display: block;
-}
-.player-caption { margin-top: 10px; text-align: center; color: #e7e1d6; font-size: 0.8rem; }
-.player-close {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #1a1814;
-    color: #f3efe6;
-    border: 1px solid rgba(231, 225, 214, 0.2);
-    cursor: pointer;
-    z-index: 2;
-}
-.player-close span {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    top: 21px;
-    height: 1px;
-    background: #f3efe6;
-}
-.player-close span:first-child { transform: rotate(45deg); }
-.player-close span:last-child { transform: rotate(-45deg); }
-body.player-open { overflow: hidden; }
-
-@media (min-width: 900px) {
-    .container { width: min(1180px, calc(100% - 80px)); }
-    .product-layout { grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); }
-    .about-layout { grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); }
-    .portrait-plate { position: sticky; top: 92px; }
-    .shot-row { flex-wrap: nowrap; }
-    .product-stage .rig-phone { width: 140px; }
-    .product-stage .rig-pad-port { width: 156px; }
-    .pad-row { flex-wrap: wrap; margin-top: 36px; }
-    .pad-row .rig-pad-land { width: min(48%, 520px); }
-    .shot-row .rig-phone:nth-child(odd) { transform: rotate(-2.5deg); }
-    .shot-row .rig-phone:nth-child(even) { transform: rotate(2deg); }
-}
-@media (max-width: 899px) {
-    .hero { min-height: 0; }
-    .hero-stage { height: 500px; min-height: 500px; }
-    .hero-tilt { inset: 0 12px; transform: none; }
-    .stage-glow { transform: none; }
-    .rig-hero-pad {
-        position: absolute;
-        width: 46%;
-        max-width: 220px;
-        right: 0;
-        top: 16px;
-        z-index: 1;
-    }
-    .rig-hero-phone {
-        position: absolute;
-        width: 40%;
-        max-width: 156px;
-        left: 2px;
-        top: 92px;
-        z-index: 3;
-    }
-    .rig-hero-watch {
-        position: absolute;
-        width: 23%;
-        max-width: 92px;
-        left: 34%;
-        bottom: 18px;
-        z-index: 4;
-    }
-    .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .video-grid.cols-2,
-    .video-grid.cols-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .video-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 240px; }
-    .rig-phone { width: calc(50% - 10px); max-width: 190px; }
-    .rig-pad-port { width: min(78%, 280px); }
-    .hero-slogan { letter-spacing: 0.18em; }
-}
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .rig-hero-phone,
-    .rig-hero-watch,
-    .hero-tilt,
-    .video-card { animation: none !important; transition: none !important; }
-    .shot-row .rig-phone { transform: none; }
-}
+.lang-btn.active { color: #f4f7fb; }
 
 .gl-canvas {
     position: fixed;
@@ -747,488 +99,278 @@ body.player-open { overflow: hidden; }
     width: 100%;
     height: 100%;
     z-index: 0;
-    pointer-events: none;
     display: block;
+    pointer-events: none;
     opacity: 0;
 }
-body.gl .gl-canvas { opacity: 1; transition: opacity 0.7s ease; }
+body.gl .gl-canvas { opacity: 1; transition: opacity 0.8s ease; }
 .boot {
     position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 18px;
-    padding: max(24px, env(safe-area-inset-bottom)) 7vw 10vh;
-    background:
-        radial-gradient(ellipse at 50% 30%, rgba(201, 170, 123, 0.16), transparent 55%),
-        #070605;
-    transition: opacity 0.6s ease;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    z-index: 20;
+    background: rgba(126, 182, 255, 0.15);
 }
 .boot[hidden] { display: none; }
-.boot.is-done { opacity: 0; pointer-events: none; }
-.boot-mark {
-    margin: 0;
-    color: #c9aa7b;
-    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    letter-spacing: 0.28em;
+.boot span { display: block; height: 100%; width: 0; background: #7eb6ff; animation: boot 1s ease forwards; }
+.boot.is-done { opacity: 0; transition: opacity 0.4s ease; }
+@keyframes boot { to { width: 100%; } }
+
+main { position: relative; z-index: 2; }
+.copy h1, .copy h2, .copy h3 { font-weight: 520; letter-spacing: -0.035em; }
+.copy h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 0.92; }
+.copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; }
+.copy h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.kicker, .cat, .idx {
+    color: #9eb6ff;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
-.boot-line { width: min(46vw, 320px); height: 1px; background: rgba(201, 170, 123, 0.28); }
-.boot-line span { display: block; height: 100%; width: 0; background: #c9aa7b; animation: bootbar 1.05s ease forwards; }
-@keyframes bootbar { to { width: 100%; } }
-.rail {
-    position: fixed;
-    z-index: 6;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: none;
-    flex-direction: column;
+html[lang^="zh"] .kicker, html[lang="ja"] .kicker, html[lang="ko"] .kicker,
+html[lang^="zh"] .cat, html[lang="ja"] .cat, html[lang="ko"] .cat { text-transform: none; letter-spacing: 0.06em; font-size: 0.84rem; }
+.role, .line, .frame-line { color: rgba(244, 247, 251, 0.78); max-width: 28rem; }
+.role { margin-top: 0.8rem; font-size: 1.05rem; }
+.line { margin: 0.7rem 0 1rem; font-size: 1.02rem; }
+.disclaimer { color: rgba(158, 182, 255, 0.9); font-size: 0.82rem; max-width: 28rem; margin-bottom: 0.8rem; }
+.actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.store-badge a { display: inline-flex; min-height: 44px; align-items: center; }
+.store-badge img { height: 40px; width: auto; }
+.watch {
+    background: transparent;
+    border: 1px solid rgba(244, 247, 251, 0.45);
+    color: #f4f7fb;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
 }
-.rail a {
-    width: 44px;
-    height: 22px;
-    display: grid;
-    place-items: center;
+html[lang^="zh"] .watch, html[lang="ja"] .watch, html[lang="ko"] .watch { text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; }
+.watch:hover { background: #f4f7fb; color: #05070d; }
+
+.panel, .beat { min-height: 100vh; display: flex; align-items: flex-end; }
+.copy { width: min(440px, 100%); padding: 0 6vw 12vh; }
+#works { display: block; }
+#works > .section-intro { padding: 18vh 6vw 0; }
+#process { min-height: 170vh; align-items: center; }
+#process .copy { position: sticky; top: 22vh; }
+.steps { list-style: none; margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.steps li { color: rgba(244, 247, 251, 0.38); font-size: 1.05rem; }
+.steps li.is-on { color: #f4f7fb; }
+#about { display: block; }
+.frame-line { margin-top: 0.45rem; }
+#contact { align-items: flex-end; }
+.connect-links { display: flex; gap: 22px; margin-top: 1.2rem; flex-wrap: wrap; }
+.connect-links a { text-decoration: none; color: #d5e2ff; min-height: 44px; display: inline-flex; align-items: center; }
+.privacy-link { display: inline-block; margin-top: 1.4rem; color: rgba(244, 247, 251, 0.45); font-size: 0.75rem; }
+footer { padding: 0 6vw 28px; color: rgba(244, 247, 251, 0.35); font-size: 0.75rem; position: relative; z-index: 2; }
+
+.fallback-visual { margin-top: 1.4rem; }
+.fallback-phone {
+    width: min(220px, 62vw);
+    border-radius: 28px;
+    padding: 8px;
+    background: linear-gradient(160deg, #d5dbe6, #6d7380 40%, #1c1f27);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(80, 140, 255, 0.18);
 }
-.rail a span {
-    width: 5px;
-    height: 5px;
-    border-radius: 99px;
-    background: rgba(243, 239, 230, 0.38);
-    display: block;
-}
-.rail a.is-on span { height: 16px; background: #c9aa7b; }
-body.gl { background: #070605; }
-body.gl .navbar {
-    background: linear-gradient(rgba(7, 6, 5, 0.72), rgba(7, 6, 5, 0));
-    border-bottom-color: transparent;
-    z-index: 6;
-}
-body.gl .rail { display: flex; }
-body.gl main { position: relative; z-index: 2; }
-body.gl main::before {
-    content: "";
+.fallback-phone img { border-radius: 22px; width: 100%; height: auto; }
+.fallback-portrait { width: min(280px, 70vw); border-radius: 4px; margin-top: 1rem; }
+
+body.gl .fallback-visual { display: none; }
+body.gl main { pointer-events: none; }
+body.gl .topnav, body.gl a, body.gl button { pointer-events: auto; }
+body.gl .copy { text-shadow: 0 10px 30px rgba(5, 7, 13, 0.45); }
+
+.player[hidden] { display: none; }
+.player {
     position: fixed;
     inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg, rgba(7, 6, 5, 0.78) 0%, rgba(7, 6, 5, 0.28) 46%, rgba(7, 6, 5, 0) 70%);
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 24px;
 }
-body.gl main > * { position: relative; z-index: 1; }
-body.gl .hero,
-body.gl .product,
-body.gl .band,
-body.gl .about,
-body.gl #contact {
-    background: transparent;
-    border: 0;
+.player-backdrop { position: absolute; inset: 0; background: rgba(5, 7, 13, 0.82); border: 0; cursor: pointer; }
+.player-dialog { position: relative; z-index: 1; width: min(420px, 100%); }
+.player-dialog video { width: 100%; max-height: 78svh; background: #000; border-radius: 16px; display: block; }
+.player-caption { margin-top: 10px; text-align: center; font-size: 0.8rem; color: rgba(244, 247, 251, 0.8); }
+.player-tag { display: inline-block; margin-right: 8px; color: #9eb6ff; }
+.player-close, .player-next {
+    position: absolute;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 247, 251, 0.25);
+    background: #12151c;
+    color: #fff;
+    cursor: pointer;
 }
-body.gl .hero { min-height: 175vh; }
-body.gl .hero-stage,
-body.gl .product-stage,
-body.gl .pad-row,
-body.gl .portrait-plate,
-body.gl .aios-mark { display: none; }
-body.gl .hero-copy,
-body.gl .product-copy,
-body.gl .about-head {
-    position: sticky;
-    top: 16vh;
-    max-width: min(34rem, 44vw);
-    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+.player-close { top: -8px; right: -8px; }
+.player-next { bottom: 52px; right: 8px; }
+body.player-open { overflow: hidden; }
+
+@media (max-width: 860px) {
+    .top-links { display: none; }
+    .copy { padding: 0 22px 28px; width: 100%; background: linear-gradient(transparent, rgba(5, 7, 13, 0.94) 30%); }
+    .panel, .beat { align-items: flex-end; }
+    #process .copy { position: relative; top: auto; }
+    body.gl .steps li { display: none; }
+    body.gl .steps li.is-on { display: block; font-size: 1.25rem; }
 }
-body.gl .chapter { max-width: min(36rem, 46vw); text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
-body.gl .hero-copy { padding-top: 4vh; }
-body.gl .name-title h1 { font-size: clamp(3.2rem, 8vw, 7.2rem); }
-body.gl .is-live h2,
-body.gl .is-live .name-title h1 {
-    transform: translate3d(0, calc((0.5 - var(--k, 0.5)) * 36px), 0);
+@media (min-width: 861px) {
+    .panel, .beat { align-items: center; }
+    .copy { padding-bottom: 0; }
+    #hero .copy { align-self: end; padding-bottom: 14vh; }
 }
-body.gl #profitfairy,
-body.gl #rubydays { min-height: 210vh; }
-body.gl #aios { min-height: 180vh; }
-body.gl #stickers { min-height: 120vh; }
-body.gl .about { min-height: 230vh; }
-body.gl #contact { min-height: 90vh; display: block; }
-body.gl .product h2 { font-size: clamp(2.4rem, 6vw, 5.6rem); line-height: 0.98; max-width: 14ch; }
-body.gl .product-detail { max-width: 34rem; }
-body.gl .chapter h3 { font-size: clamp(2rem, 4vw, 3.4rem); }
-@media (max-width: 800px) {
-    body.gl main::before {
-        background: linear-gradient(180deg, rgba(7, 6, 5, 0.35), rgba(7, 6, 5, 0.62) 22%, rgba(7, 6, 5, 0.12) 62%, rgba(7, 6, 5, 0.72));
-    }
-    body.gl .hero-copy,
-    body.gl .product-copy,
-    body.gl .about-head,
-    body.gl .chapter { position: relative; top: auto; max-width: none; padding-top: 8vh; }
-    body.gl .hero { min-height: 145vh; }
-    body.gl #profitfairy,
-    body.gl #rubydays,
-    body.gl #aios { min-height: 160vh; }
-    body.gl .name-title h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
-    body.gl .product h2 { font-size: clamp(2rem, 9vw, 3.2rem); }
-}
-html.reduce .boot,
-html.reduce .gl-canvas,
-html.reduce .rail { display: none !important; }
+html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
 </style>
     <script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
     <script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reduce");}catch(e){}</script>
 </head>
 <body>
 <canvas id="gl" class="gl-canvas" aria-hidden="true"></canvas>
-<div id="boot" class="boot" hidden>
-    <p class="boot-mark"></p>
-    <div class="boot-line" aria-hidden="true"><span></span></div>
-</div>
-<nav id="rail" class="rail" aria-label="Works"></nav>
-<nav class="navbar">
-    <div class="container nav-bar">
-        <a class="nav-brand" href="/en/">Ansel Bi</a>
-        <div class="nav-menu">
-            <a href="#apps" class="nav-link">Works</a>
-            <a href="#stickers" class="nav-link">Stickers</a>
-            <a href="#about" class="nav-link">Curating</a>
-        </div>
-        <div class="lang-switch">
-            <a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
+<div id="boot" class="boot" hidden><span></span></div>
+<header class="topnav">
+    <a class="brand" href="/en/">ANSEL BI</a>
+    <nav class="top-links">
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang-switch"><a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
             <a href="/zh-cn/" class="lang-btn" hreflang="zh-Hans">簡中</a><span class="lang-divider">/</span>
             <a href="/en/" class="lang-btn active" hreflang="en">EN</a><span class="lang-divider">/</span>
             <a href="/ja/" class="lang-btn" hreflang="ja">日本語</a><span class="lang-divider">/</span>
-            <a href="/ko/" class="lang-btn" hreflang="ko">한국어</a>
-        </div>
-    </div>
-</nav>
-
+            <a href="/ko/" class="lang-btn" hreflang="ko">한국어</a></div>
+</header>
 <main>
-    <section class="hero" id="hero" data-scene="hero">
-        <div class="hero-stage" data-tilt>
-            <div class="hero-tilt">
-                <div class="stage-glow" aria-hidden="true"></div>
-                <div class="stage-floor" aria-hidden="true"></div>
-                <figure class="rig rig-pad-land rig-hero-pad"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-today.jpg?v=98767329" alt="RubyDays: Classical TCM Menstrual Wellness Journal" width="1400" height="1050" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
-                <figure class="rig rig-phone rig-hero-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
-                <figure class="rig rig-watch rig-hero-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-home.jpg?v=d069cc93" alt="RubyDays: Classical TCM Menstrual Wellness Journal" width="422" height="514" loading="eager" fetchpriority="high" decoding="async"></div></div></figure>
-            </div>
-        </div>
-        <div class="container hero-copy">
-            <div class="name-title"><h1>Ansel Bi</h1></div>
-            <p class="hero-slogan">Hear, then make</p>
-            <div class="hero-rule" aria-hidden="true"></div>
+    <section class="panel" id="hero">
+        <div class="copy">
+            <h1>ANSEL BI</h1>
+            <p class="role">Independent Digital Creator.</p>
         </div>
     </section>
-
-    <div id="apps">
-        <section class="product" id="profitfairy" data-scene="profitfairy">
-            <div class="container product-layout">
-                <div class="product-copy">
-                    <p class="product-kicker">ProfitFairy</p>
-                    <h2>ProfitFairy Margin Calculator</h2>
-                    <p class="product-sub">Cost, Price, Fees and Profit</p>
-                    <p class="pain">Before you quote, the real margin is still hard to see.</p>
-                    <p class="feature">Cost, price, discounts, platform fees, shipping, and tax in one picture. Three linked fields, for forward and reverse pricing.</p>
-                    <p class="product-detail">A pricing decision tool for one person or a tiny team of two or three. See real margin before you quote, with cost, price, discounts, platform fees, shipping, and tax in one picture. Three linked fields support forward and reverse pricing. Cost analysis exports shareable long images, with full history saved. Follows your device region for formats such as 12,345.67. Five languages. Built for stalls, storefronts, freelancers, and small teams.</p>
-                    <div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
-                </div>
-                <div class="product-stage">
-                    <div class="shot-row">
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/pf-iphone-fee.jpg?v=4c0eb1de" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-pad-port"><div class="bezel bezel-pad bezel-pad-port"><div class="screen"><img src="/images/screens/pf-ipad-basic.jpg?v=ab2fd244" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-pad-port"><div class="bezel bezel-pad bezel-pad-port"><div class="screen"><img src="/images/screens/pf-ipad-fee.jpg?v=9eb5a9da" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div></div></figure>
-                    </div>
-                </div>
+    <section id="works">
+        <article class="beat" id="profitfairy" data-product="pf">
+            <div class="copy">
+                <p class="kicker">Selected works</p>
+                <h2>Things I've built.</h2>
+                <p class="idx">01</p>
+                <h3>ProfitFairy</h3>
+                <p class="cat">Business, finance, productivity</p>
+                <p class="line">See the real margin before you quote.</p>
+                <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/profitfairy-zh-1.mp4|/assets/video/profitfairy-zh-2.mp4|/assets/video/profitfairy-en-haggle.mp4|/assets/video/profitfairy-en-holiday.mp4" data-posters="/assets/video/posters/profitfairy-zh-1.jpg|/assets/video/posters/profitfairy-zh-2.jpg|/assets/video/posters/profitfairy-en-haggle.jpg|/assets/video/posters/profitfairy-en-holiday.jpg" data-tags="繁中|繁中|EN|EN" data-caption="AI-generated scenario">Watch</button></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955"></div></div>
             </div>
-            <div class="container">
-                <div class="video-grid"><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-zh-1.mp4" data-poster="/assets/video/posters/profitfairy-zh-1.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/profitfairy-zh-1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-zh-2.mp4" data-poster="/assets/video/posters/profitfairy-zh-2.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/profitfairy-zh-2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-en-haggle.mp4" data-poster="/assets/video/posters/profitfairy-en-haggle.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/profitfairy-en-haggle.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/profitfairy-en-holiday.mp4" data-poster="/assets/video/posters/profitfairy-en-holiday.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/profitfairy-en-holiday.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button></div>
+        </article>
+        <article class="beat" id="rubydays" data-product="ruby">
+            <div class="copy">
+                <p class="idx">02</p>
+                <h3>RubyDays</h3>
+                <p class="cat">Cycle, journal, wellness</p>
+                <p class="line">A private journal for the rhythm of a cycle.</p>
+                <p class="disclaimer">Classical excerpts are for reference only. They are not medical advice.</p>
+                <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/rubydays-zh-1.mp4|/assets/video/rubydays-zh-2.mp4" data-posters="/assets/video/posters/rubydays-zh-1.jpg|/assets/video/posters/rubydays-zh-2.jpg" data-tags="繁中|繁中" data-caption="AI-generated scenario">Watch</button></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="RubyDays: Classical TCM Menstrual Wellness Journal" width="900" height="1955" loading="lazy"></div></div>
             </div>
-        </section>
-
-        <section class="product product-alt" id="rubydays" data-scene="rubydays">
-            <div class="container product-layout">
-                <div class="product-copy">
-                    <p class="product-kicker">RubyDays</p>
-                    <h2>RubyDays: Classical TCM Menstrual Wellness Journal</h2>
-                    <p class="product-sub">Read the classics. Know your rhythm. May every woman find ease.</p>
-                    <p class="pain">A cycle worth remembering, and a journal that stays yours.</p>
-                    <p class="feature">A cycle and fertility calendar, a lockable diary, and the Wellness Pavilion arranged by phase.</p>
-                    <p class="product-detail">Cycle and fertility calendar, lockable diary, and the Wellness Pavilion with curated excerpts for each phase. Track periods, estimate ovulation, and plan with charts and reminders. The Pavilion draws on four classical texts, including seasonal living rhythms, herbal dietary notes, women's classical readings, and meridian literature. Data stays on device with optional private iCloud sync. Words with Moment photos, protected by Face ID. Excerpts are for daily reading reference only. Completely ad free.</p>
-                    <p class="disclaimer">Classical excerpts are for reference only. They are not medical advice.</p>
-                    <div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
-                </div>
-                <div class="product-stage">
-                    <div class="shot-row">
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="RubyDays: Classical TCM Menstrual Wellness Journal" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-wellness.jpg?v=c71ba283" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen"><img src="/images/screens/ruby-iphone-journal.jpg?v=900fdcc4" alt="" width="900" height="1955" loading="lazy" decoding="async"></div></div></figure>
-                    </div>
-                    <div class="shot-row watch-row">
-                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-home.jpg?v=d069cc93" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-care.jpg?v=d4777cd0" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
-                        <figure class="rig rig-watch"><div class="bezel bezel-watch"><div class="screen"><img src="/images/screens/ruby-watch-next.jpg?v=fa8e7446" alt="" width="422" height="514" loading="lazy" decoding="async"></div></div></figure>
-                    </div>
-                </div>
+        </article>
+        <article class="beat" id="aios" data-product="aios">
+            <div class="copy">
+                <p class="idx">03</p>
+                <h3>AIOS Sea</h3>
+                <p class="cat">Merge game</p>
+                <p class="line">Merge tide marks and awaken 37 goddesses.</p>
+                <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/aiossea-en-merge.mp4" data-posters="/assets/video/posters/aiossea-en-merge.jpg" data-tags="EN" data-caption="AI-generated scenario">Watch</button></div>
+                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/AIOS_icon.png?v=9cfe6de2" alt="AIOS Sea" width="512" height="512" loading="lazy"></div></div>
             </div>
-            <div class="container">
-                <div class="shot-row pad-row">
-                    <figure class="rig rig-pad-land"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-today.jpg?v=98767329" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div></div></figure>
-                    <figure class="rig rig-pad-land"><div class="bezel bezel-pad bezel-pad-land"><div class="screen"><img src="/images/screens/ruby-ipad-wellness.jpg?v=ed84223c" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div></div></figure>
-                </div>
-                <div class="video-grid cols-2"><button type="button" class="video-card" data-video data-src="/assets/video/rubydays-zh-1.mp4" data-poster="/assets/video/posters/rubydays-zh-1.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/rubydays-zh-1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button><button type="button" class="video-card" data-video data-src="/assets/video/rubydays-zh-2.mp4" data-poster="/assets/video/posters/rubydays-zh-2.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/rubydays-zh-2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">繁中</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button></div>
-            </div>
-        </section>
-
-        <section class="product" id="aios" data-scene="aios">
-            <div class="container product-layout">
-                <div class="product-copy">
-                    <p class="product-kicker">AIOS Sea</p>
-                    <h2>AIOS Sea</h2>
-                    <p class="product-sub">Merge tides, awaken goddesses</p>
-                    <p class="product-kind">AIOS Sea is a merge game. It is not an operating system.</p>
-                    <p class="pain">A quiet merge, for the minutes in between.</p>
-                    <p class="feature">Slide to merge tide marks, awaken 37 goddesses, and recover memories from the abyss. Classic merge stages, Abyss Memories minigames, and the Goddess Codex.</p>
-                    <p class="product-detail">Set sail on AIOS Sea. Merge tide-marks, awaken thirty-seven goddesses, and recover memories from the abyss. Three gateways cover classic merge stages, Abyss Memories minigames, and the Goddess Codex collection. Ocean themed visuals with a calm mood for short sessions. Game Center achievements, daily trials, and five-language support with ongoing updates.</p>
-                    <div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="135" height="44"></a></div>
-                </div>
-                <div class="product-stage">
-                    <div class="shot-row">
-                        <figure class="rig rig-phone"><div class="bezel bezel-phone"><div class="screen screen-slot"><img class="slot-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="" width="512" height="512" loading="lazy" decoding="async"><p class="slot-label">Game screenshot coming</p></div></div></figure>
-                        <img class="aios-mark" src="/images/AIOS_icon.png?v=9cfe6de2" alt="AIOS Sea" width="180" height="180" loading="lazy" decoding="async">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="video-grid cols-1"><button type="button" class="video-card" data-video data-src="/assets/video/aiossea-en-merge.mp4" data-poster="/assets/video/posters/aiossea-en-merge.jpg" data-caption="AI-generated scenario" aria-label="Play video"><img src="/assets/video/posters/aiossea-en-merge.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="video-tag">EN</span><span class="video-meta"><span class="video-play" aria-hidden="true"></span><span>AI-generated scenario</span></span></button></div>
-            </div>
-        </section>
-    </div>
-
-    <section class="band" id="stickers" data-scene="stickers">
-        <div class="container">
-            <p class="section-label">iMessage Stickers</p>
-            <div class="sticker-grid">
-                <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_icon.png" alt="Taiwan Shiba" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">Taiwan Shiba: Gangster Life</div><div class="sticker-sub">Blue slippers + retro helmet + gangster phrases. Looks fierce but hilariously silly</div><div class="sticker-desc">No chat topics? You're missing Taiwan Shiba! Gangster one-liners and hilarious expressions for ghosting friends and spicy group chats. Blue slippers, retro helmet, Taiwan swagger. Collect them all.</div><div class="store-badge"><a href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
-                <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_daily_icon.png" alt="Taiwan Shiba Daily" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">Taiwan Shiba: Daily</div><div class="sticker-sub">Blue slippers retro helmet text free 40 stickers</div><div class="sticker-desc">Your group chat needs a louder voice. Taiwan Shiba: Daily brings forty text free stickers with blue slippers and a retro helmet. No slogans on the art. Just bold poses for ghosting friends, chaotic groups, and everyday meltdowns. Crisp on light and dark backgrounds. Collect it if you live in memes.</div><div class="store-badge"><a href="https://apps.apple.com/app/id6783024876" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
-                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-1_icon.png" alt="MeowCAT-1" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-1: Office Paws</div><div class="sticker-sub">Your Daily Dose of Cuteness</div><div class="sticker-desc">Office life reimagined! Rainy commutes, KPI battles—every moment cuter and more relatable.</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
-                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-2_icon.png" alt="MeowCAT-2" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-2: Corporate Meltdown</div><div class="sticker-sub">Sassy &amp; Stressed-out</div><div class="sticker-desc">Inbox hydra, boss emergencies—sassy office cat attitude for your meltdown days.</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
-                <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-3_icon.png" alt="MeowCAT-3" width="128" height="128" loading="lazy" decoding="async"><div class="sticker-name-zh">MeowCAT-3: Cubicle Tails</div><div class="sticker-sub">Say It with a Meow</div><div class="sticker-desc">Endless meetings, sleepy keyboard cat, paw-high-fives for wins—a fluffy cubicle companion.</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div></div>
-            </div>
+        </article>
+    </section>
+    <section class="panel" id="process">
+        <div class="copy">
+            <p class="kicker">Creative process</p>
+            <h2>From idea to reality.</h2>
+            <ol class="steps">
+                <li>AI exploration</li>
+                <li>Product thinking</li>
+                <li>Design</li>
+                <li>Building</li>
+                <li>Launch</li>
+            </ol>
         </div>
     </section>
-
-    <section class="about" id="about" data-scene="about">
-        <div class="container">
-            <header class="about-head">
-                <h2>Listen, Then Resonate</h2>
-                <p class="about-kicker">Curatorial Notes · From Galleries to Screens</p>
-            </header>
-            <div class="about-layout">
-                <div class="portrait-plate">
-                    <img src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886" loading="lazy" decoding="async">
-                </div>
-                <div>
-                    <article class="chapter">
-                        <p class="chapter-label">The past</p>
-                        <h3>Curating art</h3>
-                        <div class="chapter-body">Inside a certain warehouse
-
-Paintings filled the room
-Still before me
-
-Not to admire them
-To pack them
-
-Palletizing nailing crates labeling wrapping tape
-
-Then
-These heavy giants
-Landed in Manhattan twelve hours behind Taipei
-
-The year after the Lehman storm
-Waiting for the lights to rise in 2009
-
-The curator was a son
-The artist was his father
-
-It was the curatorial work I remember most vividly
-
-From my father's work I learned to listen
-Not to applause
-But to the faint almost inaudible breath
-Of a piece being lifted from its crate
-
-And after the lights came up
-Someone would walk in
-And stand quietly in front of the work
-That silence
-Was more honest than any words
-
-Nearly twenty years have passed
-
-I have curated nearly sixty exhibitions
-Traveling across Asia Europe the Americas and Australia
-Served as a private museum advisor
-Curated solo and group shows for artists
-And offered consultation to collectors and institutions</div>
-                        <div class="chapter-body">Curating is a long river
-
-What I learned was not how to display
-But how to listen
-To listen to the language of the work
-The breath of the space
-The silent gaze of the viewer
-
-A true exhibition
-Is where these three find a frequency of resonance</div>
-                        <div class="measure">
-                            <div><div class="stat-number">15+</div><div class="stat-item">Years</div></div>
-                            <div><div class="stat-number">≈60</div><div class="stat-item">Exhibitions</div></div>
-                            <div><div class="stat-number">4</div><div class="stat-item">Continents</div></div>
-                        </div>
-                        <div class="expo">
-                            <div class="expo-item"><div class="expo-role">Solo Exhibitions</div><div class="expo-detail">Spanning Asia Europe Americas Australia curated solo shows for multiple artists</div></div>
-                            <div class="expo-item"><div class="expo-role">Group Shows</div><div class="expo-detail">Organized thematic group exhibitions articulating dialogues within collective creations</div></div>
-                            <div class="expo-item"><div class="expo-role">Art Fairs</div><div class="expo-detail">Including ArtExpo New York Art Shopping – Carrousel du Louvre Art Taipei AArt Shanghai  among others</div></div>
-                            <div class="expo-item"><div class="expo-role">Art Advisor</div><div class="expo-detail">Consulting for private museums collectors and art institutions</div></div>
-                        </div>
-                        <p class="expo-note">Over 15 years. Nearly sixty exhibitions across four continents.</p>
-                    </article>
-                    <article class="chapter">
-                        <p class="chapter-label">The transition</p>
-                        <h3>From curating experiences to creating experiences</h3>
-                        <div class="chapter-body">But I have never forgotten
-Never forgotten the sweaty memory of nailing crates and palletizing in the warehouse
-
-Now
-I bring that same listening that same delicate rhythm
-Into apps and stickers</div>
-                    </article>
-                    <article class="chapter">
-                        <p class="chapter-label">The present</p>
-                        <h3>Creating digital products</h3>
-                        <div class="chapter-body">They are the silent resonance
-Between me and every user
-
-Like that light
-Softly falling on my father's work
-
-Then
-Someone stopped
-
-Quietly
-Looked for a long long time
-
-Perhaps
-That someone is you</div>
-                        <div class="chapter-body">Later
-That listening entered the digital world
-
-Every app every sticker
-Is no longer a one-sided design
-Just as I once listened to artworks
-I now listen to every user's voice
-Their thoughts confusions hopes
-Seeping into the code drop by drop
-
-All of these are shapes completed together
-By users and by me as an indie developer
-I was never the one who shapes the atmosphere alone
-I only try to stand in different places
-To feel to sense to resonate
-It is precisely this unknown
-That gives creation its gentle possibility
-
-They are not sealed finished products
-They wait to be heard to be resonated with to be completed together
-
-Curating is like this
-So are digital goods
-
-It never ends</div>
-                    </article>
-                </div>
+    <section id="about">
+        <article class="beat">
+            <div class="copy">
+                <p class="kicker">Background</p>
+                <h2>A different perspective.</h2>
+                <p class="idx">The past</p>
+                <p class="frame-line">Fifteen years curating. Nearly sixty exhibitions. Four continents.</p>
             </div>
+        </article>
+        <article class="beat">
+            <div class="copy">
+                <p class="idx">The transition</p>
+                <p class="frame-line">From curating experiences to creating experiences.</p>
+            </div>
+        </article>
+        <article class="beat">
+            <div class="copy">
+                <p class="idx">The present</p>
+                <p class="frame-line">Digital products, shaped with the people who use them.</p>
+                <img class="fallback-portrait fallback-visual" src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886" loading="lazy">
+            </div>
+        </article>
+    </section>
+    <section class="panel" id="contact">
+        <div class="copy">
+            <h2>Let's build something.</h2>
+            <div class="connect-links">
+                <a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">@Ans1LBi</a>
+                <a href="mailto:hi@anselbi.com">hi@anselbi.com</a>
+            </div>
+            <a class="privacy-link" href="/en/privacy/">Privacy Policy</a>
         </div>
     </section>
-
-    <div class="container" id="contact" data-scene="contact">
-        <div class="contact-area">
-            <a href="mailto:hi@anselbi.com" class="contact-email-link">Let's chat</a>
-            <div class="contact-note">Anything goes / Feedback / Just say it</div>
-        </div>
-        <div class="privacy-footer">
-            <a href="/en/privacy/" class="privacy-link">Privacy Policy</a>
-        </div>
-    </div>
 </main>
-
-<footer>
-    <div class="container">
-        <p>© 2026 Ansel Bi</p>
-    </div>
-</footer>
-
+<footer><p>© 2026 Ansel Bi</p></footer>
 <div id="player" class="player" hidden>
     <button type="button" class="player-backdrop" data-close tabindex="-1" aria-label="Close"></button>
     <div class="player-dialog" role="dialog" aria-modal="true" aria-label="Play video">
-        <button type="button" class="player-close" data-close aria-label="Close"><span></span><span></span></button>
+        <button type="button" class="player-close" data-close aria-label="Close">×</button>
         <video controls playsinline preload="none"></video>
-        <p class="player-caption"></p>
+        <p class="player-caption"><span class="player-tag"></span> <span class="cap-text"></span></p>
+        <button type="button" class="player-next" data-next hidden>Next</button>
     </div>
 </div>
 <script>(function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var wide = window.matchMedia("(min-width: 900px)");
-  var stage = document.querySelector("[data-tilt]");
-
-  if (stage && fine && !reduce && !document.body.classList.contains("gl")) {
-    var restX = 5;
-    var restY = -7;
-    var curX = restX;
-    var curY = restY;
-    var targetX = restX;
-    var targetY = restY;
-    var running = false;
-    function paint() {
-      curX += (targetX - curX) * 0.12;
-      curY += (targetY - curY) * 0.12;
-      stage.style.setProperty("--rx", curX.toFixed(2) + "deg");
-      stage.style.setProperty("--ry", curY.toFixed(2) + "deg");
-      if (Math.abs(targetX - curX) > 0.03 || Math.abs(targetY - curY) > 0.03) requestAnimationFrame(paint);
-      else running = false;
-    }
-    stage.addEventListener("pointermove", function (e) {
-      if (!wide.matches || e.pointerType === "touch" || document.body.classList.contains("gl")) return;
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      targetY = restY + x * 14;
-      targetX = restX - y * 9;
-      if (!running) {
-        running = true;
-        requestAnimationFrame(paint);
-      }
-    });
-    stage.addEventListener("pointerleave", function () {
-      targetX = restX;
-      targetY = restY;
-      if (!running) {
-        running = true;
-        requestAnimationFrame(paint);
-      }
-    });
-  }
+  var wide = window.matchMedia("(min-width: 860px)");
+  var capture = new URLSearchParams(location.search).has("capture");
 
   var player = document.getElementById("player");
   if (player) {
     var video = player.querySelector("video");
     var caption = player.querySelector(".player-caption");
+    var tagEl = player.querySelector(".player-tag");
     var closeBtn = player.querySelector(".player-close");
+    var nextBtn = player.querySelector(".player-next");
     var lastFocus = null;
+    var list = [];
+    var index = 0;
+
+    function show(i) {
+      index = (i + list.length) % list.length;
+      var item = list[index];
+      video.poster = item.poster || "";
+      video.src = item.src;
+      if (tagEl) tagEl.textContent = item.tag || "";
+      nextBtn.hidden = list.length < 2;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    }
     function closePlayer() {
       if (player.hidden) return;
       video.pause();
@@ -1240,83 +382,88 @@ It never ends</div>
     }
     function openPlayer(btn) {
       lastFocus = btn;
-      caption.textContent = btn.getAttribute("data-caption") || "";
-      video.poster = btn.getAttribute("data-poster") || "";
-      video.preload = "none";
-      video.src = btn.getAttribute("data-src");
+      var srcs = (btn.getAttribute("data-videos") || "").split("|").filter(Boolean);
+      var posters = (btn.getAttribute("data-posters") || "").split("|");
+      var tags = (btn.getAttribute("data-tags") || "").split("|");
+      var cap = btn.getAttribute("data-caption") || "";
+      var text = caption.querySelector(".cap-text");
+      if (text) text.textContent = cap;
+      list = srcs.map(function (src, i) { return { src: src, poster: posters[i] || "", tag: tags[i] || "" }; });
       player.hidden = false;
       document.body.classList.add("player-open");
       closeBtn.focus();
-      var attempt = video.play();
-      if (attempt && attempt.catch) attempt.catch(function () {});
+      show(0);
     }
     document.addEventListener("click", function (e) {
-      var card = e.target.closest("[data-video]");
-      if (card) {
-        openPlayer(card);
-        return;
-      }
+      var card = e.target.closest("[data-videos]");
+      if (card) { openPlayer(card); return; }
+      if (e.target.closest("[data-next]")) { show(index + 1); return; }
       if (e.target.closest("[data-close]")) closePlayer();
     });
     document.addEventListener("keydown", function (e) {
       if (player.hidden) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closePlayer();
-      }
+      if (e.key === "Escape") { e.preventDefault(); closePlayer(); }
+      if (e.key === "ArrowRight") show(index + 1);
     });
   }
 
-  var canvas = document.getElementById("gl");
-  var boot = document.getElementById("boot");
-  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) return;
+  if (fine && wide.matches && !reduce && !capture) {
+    var target = window.scrollY;
+    var current = window.scrollY;
+    var locking = false;
+    function maxScroll() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+    window.addEventListener("wheel", function (e) {
+      if (document.body.classList.contains("player-open")) return;
+      e.preventDefault();
+      target = Math.max(0, Math.min(maxScroll(), target + e.deltaY));
+    }, { passive: false });
+    window.addEventListener("scroll", function () {
+      if (locking) return;
+      current = window.scrollY;
+      target = window.scrollY;
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href^='#']");
+      if (!a) return;
+      var el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      e.preventDefault();
+      target = Math.max(0, Math.min(maxScroll(), el.getBoundingClientRect().top + window.scrollY));
+    });
+    (function loop() {
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.4) current = target;
+      locking = true;
+      window.scrollTo(0, current);
+      locking = false;
+      requestAnimationFrame(loop);
+    })();
+  }
 
+  var canvas = document.getElementById("gl");
+  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) return;
   function hasGL() {
     try {
       var test = document.createElement("canvas");
-      return !!(window.WebGL2RenderingContext && (test.getContext("webgl2") || test.getContext("webgl")));
-    } catch (err) {
-      return false;
-    }
+      return !!(test.getContext("webgl2") || test.getContext("webgl"));
+    } catch (err) { return false; }
   }
   if (!hasGL()) return;
-
-  function showBoot() {
-    if (!boot) return;
-    var slogan = document.querySelector(".hero-slogan");
-    var mark = boot.querySelector(".boot-mark");
-    if (slogan && mark) mark.textContent = slogan.textContent;
-    boot.hidden = false;
-  }
-
+  var boot = document.getElementById("boot");
+  if (boot) boot.hidden = false;
   function hideBoot() {
     if (!boot) return;
     boot.classList.add("is-done");
-    setTimeout(function () {
-      boot.hidden = true;
-    }, 700);
+    setTimeout(function () { boot.hidden = true; }, 500);
   }
-
-  function bootWorld() {
-    showBoot();
-    var params = new URLSearchParams(location.search);
-    var started = performance.now();
-    import("/assets/immersive/world.js?v=3")
-      .then(function (mod) {
-        return mod.start(canvas, { capture: params.has("capture") });
-      })
-      .then(function () {
-        document.body.classList.add("gl");
-        var wait = Math.max(0, 900 - (performance.now() - started));
-        setTimeout(hideBoot, Math.min(wait, 700));
-      })
-      .catch(function () {
-        hideBoot();
-      });
-  }
-
-  if ("requestIdleCallback" in window) requestIdleCallback(bootWorld, { timeout: 400 });
-  else requestAnimationFrame(function () { requestAnimationFrame(bootWorld); });
+  var started = performance.now();
+  import("/assets/immersive/world.js?v=4")
+    .then(function (mod) { return mod.start(canvas, { capture: capture }); })
+    .then(function () {
+      document.body.classList.add("gl");
+      setTimeout(hideBoot, Math.max(0, 700 - (performance.now() - started)));
+    })
+    .catch(function () { hideBoot(); });
 })();
 </script>
 </body>
