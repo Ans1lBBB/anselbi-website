@@ -190,8 +190,16 @@ ${analyticsHead}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
     <style>${homeCss}</style>
+    <script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+    <script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reduce");}catch(e){}</script>
 </head>
 <body>
+<canvas id="gl" class="gl-canvas" aria-hidden="true"></canvas>
+<div id="boot" class="boot" hidden>
+    <p class="boot-mark"></p>
+    <div class="boot-line" aria-hidden="true"><span></span></div>
+</div>
+<nav id="rail" class="rail" aria-label="${esc(c.nav_works)}"></nav>
 <nav class="navbar">
     <div class="container nav-bar">
         <a class="nav-brand" href="${c.path}">${esc(c.nav_brand)}</a>
@@ -207,7 +215,7 @@ ${analyticsHead}
 </nav>
 
 <main>
-    <section class="hero">
+    <section class="hero" id="hero" data-scene="hero">
         <div class="hero-stage" data-tilt>
             <div class="hero-tilt">
                 <div class="stage-glow" aria-hidden="true"></div>
@@ -225,7 +233,7 @@ ${analyticsHead}
     </section>
 
     <div id="apps">
-        <section class="product" id="profitfairy">
+        <section class="product" id="profitfairy" data-scene="profitfairy">
             <div class="container product-layout">
                 <div class="product-copy">
                     <p class="product-kicker">ProfitFairy</p>
@@ -250,7 +258,7 @@ ${analyticsHead}
             </div>
         </section>
 
-        <section class="product product-alt" id="rubydays">
+        <section class="product product-alt" id="rubydays" data-scene="rubydays">
             <div class="container product-layout">
                 <div class="product-copy">
                     <p class="product-kicker">RubyDays</p>
@@ -284,7 +292,7 @@ ${analyticsHead}
             </div>
         </section>
 
-        <section class="product" id="aios">
+        <section class="product" id="aios" data-scene="aios">
             <div class="container product-layout">
                 <div class="product-copy">
                     <p class="product-kicker">AIOS Sea</p>
@@ -309,7 +317,7 @@ ${analyticsHead}
         </section>
     </div>
 
-    <section class="band" id="stickers">
+    <section class="band" id="stickers" data-scene="stickers">
         <div class="container">
             <p class="section-label">${esc(c.sticker_title)}</p>
             <div class="sticker-grid">
@@ -322,7 +330,7 @@ ${analyticsHead}
         </div>
     </section>
 
-    <section class="about" id="about">
+    <section class="about" id="about" data-scene="about">
         <div class="container">
             <header class="about-head">
                 <h2>${esc(c.curator_title)}</h2>
@@ -367,7 +375,7 @@ ${analyticsHead}
         </div>
     </section>
 
-    <div class="container">
+    <div class="container" id="contact" data-scene="contact">
         <div class="contact-area">
             <a href="mailto:hi@anselbi.com" class="contact-email-link">${esc(c.contact_btn)}</a>
             <div class="contact-note">${esc(c.contact_note)}</div>

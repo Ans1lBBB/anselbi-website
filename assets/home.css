@@ -710,3 +710,137 @@ body.player-open { overflow: hidden; }
     .video-card { animation: none !important; transition: none !important; }
     .shot-row .rig-phone { transform: none; }
 }
+
+.gl-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    opacity: 0;
+}
+body.gl .gl-canvas { opacity: 1; transition: opacity 0.7s ease; }
+.boot {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: max(24px, env(safe-area-inset-bottom)) 7vw 10vh;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(201, 170, 123, 0.16), transparent 55%),
+        #070605;
+    transition: opacity 0.6s ease;
+}
+.boot[hidden] { display: none; }
+.boot.is-done { opacity: 0; pointer-events: none; }
+.boot-mark {
+    margin: 0;
+    color: #c9aa7b;
+    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: 0.28em;
+}
+.boot-line { width: min(46vw, 320px); height: 1px; background: rgba(201, 170, 123, 0.28); }
+.boot-line span { display: block; height: 100%; width: 0; background: #c9aa7b; animation: bootbar 1.05s ease forwards; }
+@keyframes bootbar { to { width: 100%; } }
+.rail {
+    position: fixed;
+    z-index: 6;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    flex-direction: column;
+}
+.rail a {
+    width: 44px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+}
+.rail a span {
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(243, 239, 230, 0.38);
+    display: block;
+}
+.rail a.is-on span { height: 16px; background: #c9aa7b; }
+body.gl { background: #070605; }
+body.gl .navbar {
+    background: linear-gradient(rgba(7, 6, 5, 0.72), rgba(7, 6, 5, 0));
+    border-bottom-color: transparent;
+    z-index: 6;
+}
+body.gl .rail { display: flex; }
+body.gl main { position: relative; z-index: 2; }
+body.gl main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(7, 6, 5, 0.78) 0%, rgba(7, 6, 5, 0.28) 46%, rgba(7, 6, 5, 0) 70%);
+}
+body.gl main > * { position: relative; z-index: 1; }
+body.gl .hero,
+body.gl .product,
+body.gl .band,
+body.gl .about,
+body.gl #contact {
+    background: transparent;
+    border: 0;
+}
+body.gl .hero { min-height: 175vh; }
+body.gl .hero-stage,
+body.gl .product-stage,
+body.gl .pad-row,
+body.gl .portrait-plate,
+body.gl .aios-mark { display: none; }
+body.gl .hero-copy,
+body.gl .product-copy,
+body.gl .about-head {
+    position: sticky;
+    top: 16vh;
+    max-width: min(34rem, 44vw);
+    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+body.gl .chapter { max-width: min(36rem, 46vw); text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
+body.gl .hero-copy { padding-top: 4vh; }
+body.gl .name-title h1 { font-size: clamp(3.2rem, 8vw, 7.2rem); }
+body.gl .is-live h2,
+body.gl .is-live .name-title h1 {
+    transform: translate3d(0, calc((0.5 - var(--k, 0.5)) * 36px), 0);
+}
+body.gl #profitfairy,
+body.gl #rubydays { min-height: 210vh; }
+body.gl #aios { min-height: 180vh; }
+body.gl #stickers { min-height: 120vh; }
+body.gl .about { min-height: 230vh; }
+body.gl #contact { min-height: 90vh; display: block; }
+body.gl .product h2 { font-size: clamp(2.4rem, 6vw, 5.6rem); line-height: 0.98; max-width: 14ch; }
+body.gl .product-detail { max-width: 34rem; }
+body.gl .chapter h3 { font-size: clamp(2rem, 4vw, 3.4rem); }
+@media (max-width: 800px) {
+    body.gl main::before {
+        background: linear-gradient(180deg, rgba(7, 6, 5, 0.35), rgba(7, 6, 5, 0.62) 22%, rgba(7, 6, 5, 0.12) 62%, rgba(7, 6, 5, 0.72));
+    }
+    body.gl .hero-copy,
+    body.gl .product-copy,
+    body.gl .about-head,
+    body.gl .chapter { position: relative; top: auto; max-width: none; padding-top: 8vh; }
+    body.gl .hero { min-height: 145vh; }
+    body.gl #profitfairy,
+    body.gl #rubydays,
+    body.gl #aios { min-height: 160vh; }
+    body.gl .name-title h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+    body.gl .product h2 { font-size: clamp(2rem, 9vw, 3.2rem); }
+}
+html.reduce .boot,
+html.reduce .gl-canvas,
+html.reduce .rail { display: none !important; }
