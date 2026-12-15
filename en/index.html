@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ansel Bi</title>
-    <meta name="description" content="Ansel Bi. I build apps, websites and short-form videos that ship.">
+    <meta name="description" content="Ansel Bi. Curating the future of digital products.">
     <meta name="keywords" content="Ansel Bi, curator, indie developer, ProfitFairy, RubyDays, AIOS Sea, Taiwan Shiba, MeowCAT">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.anselbi.com/zh-tw/">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.anselbi.com/zh-cn/">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.anselbi.com/en/">
     <meta property="og:title" content="Ansel Bi">
-    <meta property="og:description" content="Ansel Bi. I build apps, websites and short-form videos that ship.">
+    <meta property="og:description" content="Ansel Bi. Curating the future of digital products.">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://www.anselbi.com/apple-touch-icon.png">
     <meta name="twitter:card" content="summary">
@@ -27,21 +27,21 @@
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e2bd5f7ddf3049f3b2d845ae133f7276"}'></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Unbounded:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
     <style>* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: auto; background: #000; }
+html { background: #070708; }
 body {
-    font-family: Inter, "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, sans-serif;
-    background: #000;
-    color: #ededee;
+    font-family: Inter, "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+    background: #070708;
+    color: #f3efe6;
     line-height: 1.5;
     overflow-x: hidden;
     color-scheme: dark;
 }
 img { max-width: 100%; display: block; }
 button, a { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid #ededee; outline-offset: 3px; }
-::selection { background: rgba(237, 237, 238, 0.22); }
+:focus-visible { outline: 1px solid #f3efe6; outline-offset: 3px; }
+::selection { background: rgba(243, 239, 230, 0.22); }
 
 .topnav {
     position: fixed;
@@ -50,17 +50,17 @@ button, a { font: inherit; color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: max(12px, env(safe-area-inset-top)) 7vw 12px;
-    background: rgba(0, 0, 0, 0.42);
+    gap: 18px;
+    padding: max(14px, env(safe-area-inset-top)) 6vw 14px;
+    background: rgba(7, 7, 8, 0.55);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(237, 237, 238, 0.08);
+    border-bottom: 1px solid rgba(243, 239, 230, 0.08);
 }
 .brand {
     text-decoration: none;
-    letter-spacing: 0.18em;
-    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    font-size: 0.72rem;
     font-weight: 500;
     min-height: 44px;
     display: inline-flex;
@@ -69,25 +69,26 @@ button, a { font: inherit; color: inherit; }
 .top-links { display: flex; gap: 28px; }
 .top-links a {
     text-decoration: none;
-    font-size: 0.84rem;
-    color: rgba(237, 237, 238, 0.72);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: rgba(243, 239, 230, 0.62);
     min-height: 44px;
     display: inline-flex;
     align-items: center;
 }
-.top-links a:hover { color: #fff; }
+.top-links a:hover { color: #f3efe6; }
 .lang-switch { display: flex; align-items: center; }
-.lang-divider { color: rgba(237, 237, 238, 0.28); font-size: 0.72rem; }
+.lang-divider { color: rgba(243, 239, 230, 0.25); font-size: 0.7rem; }
 .lang-btn {
     text-decoration: none;
-    color: rgba(237, 237, 238, 0.45);
-    font-size: 0.72rem;
+    color: rgba(243, 239, 230, 0.4);
+    font-size: 0.7rem;
     min-height: 44px;
     padding: 0 6px;
     display: inline-flex;
     align-items: center;
 }
-.lang-btn.active { color: #fff; }
+.lang-btn.active { color: #f3efe6; }
 
 .gl-canvas {
     position: fixed;
@@ -99,241 +100,254 @@ button, a { font: inherit; color: inherit; }
     pointer-events: none;
     opacity: 0;
 }
-body.gl .gl-canvas { opacity: 1; transition: opacity 0.6s ease; }
-.boot {
+body.gl .gl-canvas { opacity: 1; transition: opacity 1s ease; }
+
+.intro {
     position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    z-index: 20;
-    background: rgba(237, 237, 238, 0.12);
+    inset: 0;
+    z-index: 25;
+    background: #070708;
+    display: grid;
+    place-items: center;
+    transition: opacity 0.7s ease;
 }
-.boot[hidden] { display: none; }
-.boot span { display: block; height: 100%; width: 0; background: #ededee; animation: boot 0.8s ease forwards; }
-.boot.is-done { opacity: 0; transition: opacity 0.3s ease; }
-@keyframes boot { to { width: 100%; } }
+.intro.is-done { opacity: 0; pointer-events: none; }
+.intro[hidden] { display: none; }
+.intro-name {
+    font-family: "Inter Tight", "Noto Sans TC", sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.42em;
+    font-size: 0.78rem;
+}
+.intro-line {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: rgba(243, 239, 230, 0.12);
+}
+.intro-line span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #f3efe6;
+    animation: load 1.1s ease forwards;
+}
+@keyframes load { to { width: 100%; } }
+
+.cursor {
+    position: fixed;
+    z-index: 40;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 1px solid rgba(243, 239, 230, 0.85);
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    display: none;
+}
+body.fine .cursor { display: block; }
+body.fine.gl, body.fine.gl a, body.fine.gl button { cursor: none; }
 
 main { position: relative; z-index: 2; }
-.screen { min-height: 100vh; display: flex; align-items: center; position: relative; }
-.copy { width: min(640px, 100%); padding: 14vh 0 12vh 7vw; }
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.copy { width: min(560px, 92vw); padding: 16vh 0 12vh 7vw; }
 h1, h2, h3 {
     font-family: "Inter Tight", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Inter, sans-serif;
     font-weight: 300;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
-    color: #fff;
-}
-h1 { font-size: clamp(4.2rem, 8vw, 6.5rem); }
-h2 { font-size: clamp(2.35rem, 4.2vw, 3.2rem); margin: 0.15em 0 0.45em; }
-h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin: 0.1em 0 0.35em; }
-.kicker {
-    color: rgba(237, 237, 238, 0.45);
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 1.1rem;
-}
-html[lang^="zh"] .kicker,
-html[lang="ja"] .kicker,
-html[lang="ko"] .kicker { text-transform: none; letter-spacing: 0.04em; font-size: 0.86rem; }
-.lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: rgba(237, 237, 238, 0.86); max-width: 32rem; margin-top: 1rem; }
-.sub { margin-top: 0.75rem; max-width: 28rem; color: rgba(237, 237, 238, 0.58); font-size: 0.98rem; }
-.idx {
-    position: absolute;
-    left: 7vw;
-    top: 12vh;
-    z-index: 1;
-    margin: 0;
-    font-family: "Inter Tight", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Inter, sans-serif;
-    font-weight: 300;
-    font-size: clamp(4.5rem, 10vw, 8rem);
-    line-height: 0.8;
     letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(237, 237, 238, 0.28);
-    pointer-events: none;
+    line-height: 1.05;
+    color: #f7f4ee;
 }
-#hero .copy { width: min(520px, 48vw); padding-top: 22vh; }
-.pain { color: rgba(237, 237, 238, 0.5); max-width: 26rem; margin-bottom: 0.7rem; }
-.line { max-width: 28rem; margin-bottom: 0.6rem; }
-.note { color: rgba(237, 237, 238, 0.62); font-size: 0.95rem; max-width: 28rem; margin: 0.35rem 0 0.2rem; }
-.fine { color: rgba(237, 237, 238, 0.38); font-size: 0.72rem; max-width: 26rem; margin-top: 0.8rem; }
-.actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 1.4rem; }
+h1 { font-size: clamp(2.8rem, 4.6vw, 4.4rem); max-width: none; white-space: pre-line; }
+#hero .copy { width: min(640px, 52vw); }
+h2 { font-size: clamp(2.4rem, 4.4vw, 3.6rem); margin: 0.2em 0 0.45em; max-width: 12em; }
+h3 { font-size: clamp(1.6rem, 2vw, 2rem); margin: 0.15em 0 0.4em; }
+.kicker {
+    font-family: Unbounded, "Inter Tight", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(243, 239, 230, 0.45);
+    margin-bottom: 1.2rem;
+}
+.lead, .body {
+    max-width: 34rem;
+    color: rgba(243, 239, 230, 0.78);
+    font-size: 1.05rem;
+}
+.lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.meta { margin-top: 1.1rem; color: rgba(243, 239, 230, 0.5); font-size: 0.92rem; }
+.meta span { display: block; }
+.insight { margin-top: 0.8rem; max-width: 28rem; }
+.fine { margin-top: 0.9rem; color: rgba(243, 239, 230, 0.38); font-size: 0.72rem; max-width: 26rem; }
+.note { margin-top: 0.45rem; color: rgba(243, 239, 230, 0.55); font-size: 0.92rem; }
+.actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 1.6rem; }
 .cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     min-height: 44px;
-    padding: 0 16px;
-    background: #ededee;
-    color: #0a0a0b;
+    padding: 0 18px;
+    background: #f3efe6;
+    color: #12110e;
     text-decoration: none;
-    border-radius: 2px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 500;
-    border: 0;
-    cursor: pointer;
+    letter-spacing: 0.04em;
 }
 .cta:hover { background: #fff; }
-.cta .chev { transition: transform 0.2s ease; }
-.cta:hover .chev { transform: translateX(2px); }
 .watch {
-    background: rgba(237, 237, 238, 0.12);
-    border: 0;
-    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(243, 239, 230, 0.35);
+    color: #f3efe6;
     min-height: 44px;
     padding: 0 16px;
-    border-radius: 2px;
     cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 0.88rem;
 }
-.watch:hover { background: rgba(237, 237, 238, 0.2); }
+.watch:hover { background: rgba(243, 239, 230, 0.08); }
 .store-badge a { display: inline-flex; min-height: 44px; align-items: center; }
 .store-badge img { height: 40px; width: auto; }
-.steps { list-style: none; margin-top: 0.4rem; max-width: 22rem; }
-.steps li {
-    padding: 0.85rem 0;
-    border-top: 1px solid rgba(237, 237, 238, 0.12);
-    color: rgba(237, 237, 238, 0.72);
-    font-size: 1.05rem;
-    display: flex;
-    gap: 16px;
-}
-.steps li span { color: rgba(237, 237, 238, 0.35); font-variant-numeric: tabular-nums; width: 1.4rem; }
-.connect-links { display: flex; gap: 22px; margin-top: 0.4rem; flex-wrap: wrap; }
-.connect-links a { text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid rgba(237, 237, 238, 0.35); }
-.privacy-link { display: inline-block; margin-top: 1.6rem; color: rgba(237, 237, 238, 0.4); font-size: 0.75rem; }
 
-.hero-visual {
-    position: absolute;
-    right: 6vw;
-    top: 50%;
-    transform: translateY(-50%);
-    width: min(40vh, 420px);
-    z-index: 2;
-    margin: 0;
-    padding: 14px;
-    background: linear-gradient(165deg, rgba(226, 234, 248, 0.72), rgba(16, 20, 32, 0.15) 42%, rgba(8, 10, 16, 0.55));
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 90px rgba(70, 120, 255, 0.38), 0 36px 80px rgba(0, 0, 0, 0.55);
-}
-.hero-visual img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
-.offers {
+.caps {
     width: min(1080px, 88vw);
-    margin-left: 6vw;
+    margin-left: 7vw;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    position: relative;
-    z-index: 2;
+    gap: 18px;
 }
-.offer {
-    min-height: 320px;
-    padding: 28px 22px 22px;
-    border: 1px solid rgba(237, 237, 238, 0.16);
-    background: linear-gradient(180deg, rgba(18, 28, 52, 0.72), rgba(6, 8, 14, 0.78));
-    box-shadow: inset 0 1px 0 rgba(180, 200, 255, 0.28), 0 24px 60px rgba(0, 0, 0, 0.35);
+.cap {
+    min-height: 280px;
+    padding: 28px 24px;
+    border-top: 1px solid rgba(243, 239, 230, 0.28);
+    background: linear-gradient(180deg, rgba(243, 239, 230, 0.04), transparent 40%);
+}
+.cap p { color: rgba(243, 239, 230, 0.72); }
+
+.steps { list-style: none; max-width: 28rem; margin-top: 0.4rem; }
+.steps li {
     display: flex;
-    flex-direction: column;
+    gap: 18px;
+    padding: 0.85rem 0;
+    border-top: 1px solid rgba(243, 239, 230, 0.12);
+    font-size: 1.15rem;
 }
-.offer h3 { margin-top: 0.2rem; }
-.offer .line, .offer .pain { max-width: none; }
-.offer .more {
-    margin-top: auto;
-    padding-top: 1.2rem;
-    color: #fff;
+.steps b {
+    font-family: Unbounded, sans-serif;
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(243, 239, 230, 0.4);
+    width: 1.6rem;
+}
+
+.about {
+    width: min(1100px, 90vw);
+    margin-left: 7vw;
+    display: grid;
+    grid-template-columns: minmax(220px, 42vh) 1fr;
+    gap: 48px;
+    align-items: center;
+}
+.plaque img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(243, 239, 230, 0.2), 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.plaque figcaption {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(243, 239, 230, 0.5);
+}
+
+.connect-links { display: flex; gap: 22px; margin-top: 0.6rem; flex-wrap: wrap; }
+.connect-links a {
     text-decoration: none;
-    font-size: 0.92rem;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    border-bottom: 1px solid rgba(243, 239, 230, 0.35);
 }
-.fallback-visual { margin-top: 1.6rem; }
-.fallback-phone {
-    width: min(200px, 52vw);
-    border-radius: 22px;
-    padding: 7px;
-    background: #1a1c22;
-}
-.fallback-phone img { border-radius: 16px; width: 100%; height: auto; }
+.privacy-link { display: inline-block; margin-top: 1.6rem; color: rgba(243, 239, 230, 0.38); font-size: 0.75rem; }
+footer { padding: 0 7vw 28px; color: rgba(243, 239, 230, 0.32); font-size: 0.75rem; position: relative; z-index: 2; }
+
+.fallback-visual { margin-top: 1.4rem; display: flex; gap: 12px; align-items: flex-end; }
+.fallback-phone { width: min(160px, 40vw); border-radius: 18px; padding: 6px; background: #1c1c1f; }
+.fallback-phone img, .fallback-watch img { width: 100%; height: auto; border-radius: 12px; }
+.fallback-watch { width: 72px; }
 body.gl .fallback-visual { display: none; }
 body.gl main { pointer-events: none; }
 body.gl .topnav, body.gl a, body.gl button { pointer-events: auto; }
 
 .player[hidden] { display: none; }
-.player {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-}
-.player-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.82); border: 0; cursor: pointer; }
+.player { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; }
+.player-backdrop { position: absolute; inset: 0; background: rgba(7, 7, 8, 0.86); border: 0; cursor: pointer; }
 .player-dialog { position: relative; z-index: 1; width: min(420px, 100%); }
-.player-dialog video { width: 100%; max-height: 78svh; background: #000; border-radius: 4px; display: block; }
-.player-caption { margin-top: 10px; text-align: center; font-size: 0.8rem; color: rgba(237, 237, 238, 0.75); }
-.player-tag { display: inline-block; margin-right: 8px; color: rgba(237, 237, 238, 0.5); }
+.player-dialog video { width: 100%; max-height: 78svh; background: #000; display: block; }
+.player-caption { margin-top: 10px; text-align: center; font-size: 0.8rem; color: rgba(243, 239, 230, 0.75); }
+.player-tag { margin-right: 8px; color: rgba(243, 239, 230, 0.45); }
 .player-close, .player-next {
     position: absolute;
     width: 44px; height: 44px;
-    border-radius: 2px;
-    border: 1px solid rgba(237, 237, 238, 0.2);
-    background: #0a0a0b;
-    color: #fff;
+    border: 1px solid rgba(243, 239, 230, 0.25);
+    background: #12110e;
+    color: #f3efe6;
     cursor: pointer;
 }
 .player-close { top: -8px; right: -8px; }
-.player-next { bottom: 52px; right: 8px; }
+.player-next { bottom: 48px; right: 8px; }
 body.player-open { overflow: hidden; }
-footer { padding: 0 7vw 28px; color: rgba(237, 237, 238, 0.35); font-size: 0.75rem; position: relative; z-index: 2; }
 
 @media (max-width: 860px) {
     .top-links { display: none; }
     .screen { align-items: flex-end; }
-    .copy {
-        width: 100%;
-        padding: 0 22px 32px;
-        background: linear-gradient(transparent, #000 36%);
-    }
-    h1 { font-size: 3.1rem; }
-    h2 { font-size: 2.15rem; }
-    #hero .copy { width: 100%; padding-top: 0; }
-    .hero-visual {
-        width: min(70vw, 42vh);
-        left: 22px;
-        right: auto;
-        top: 14vh;
-        transform: none;
-        padding: 8px;
-    }
-    .offers {
+    .copy { width: 100%; padding: 0 22px 28px; background: linear-gradient(transparent, #070708 28%); }
+    h1 { font-size: 2.35rem; }
+    #hero .copy { width: 100%; }
+    h2 { font-size: 2rem; }
+    .caps {
         width: 100%;
         margin: 0;
-        padding: 18vh 16px 24px;
+        padding: 16vh 18px 24px;
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 0;
     }
-    .offer { min-height: 0; padding: 14px 14px 10px; }
-    .offer h3 { font-size: 1.35rem; margin: 0.1rem 0; }
-    .offer .pain, .offer .line { font-size: 0.88rem; margin-bottom: 0.25rem; }
-    .offer .kicker { margin-bottom: 0.3rem; }
-    .offer .more { padding-top: 0.4rem; min-height: 36px; }
-    .idx { top: 11vh; font-size: 3.2rem; }
+    .cap { min-height: 0; padding: 16px 0; }
+    .about {
+        width: 100%;
+        margin: 0;
+        padding: 14vh 22px 28px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .plaque { width: min(72vw, 46vh); }
+    #hero { align-items: flex-end; }
+    #hero .copy { padding-bottom: 8vh; }
 }
-html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
+html.reduce .gl-canvas, html.reduce .intro { display: none !important; }
 </style>
     <script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
     <script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reduce");}catch(e){}</script>
 </head>
 <body>
 <canvas id="gl" class="gl-canvas" aria-hidden="true"></canvas>
-<div id="boot" class="boot" hidden><span></span></div>
+<div id="intro" class="intro"><p class="intro-name">ANSEL BI</p><div class="intro-line"><span></span></div></div>
+<div class="cursor" aria-hidden="true"></div>
 <header class="topnav">
     <a class="brand" href="/en/">ANSEL BI</a>
     <nav class="top-links">
-        <a href="#services">Services</a>
+        <a href="#capabilities">Capabilities</a>
         <a href="#works">Works</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Commission</a>
     </nav>
     <div class="lang-switch"><a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
             <a href="/zh-cn/" class="lang-btn" hreflang="zh-Hans">簡中</a><span class="lang-divider">/</span>
@@ -343,90 +357,102 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
 </header>
 <main>
     <section class="screen" id="hero">
-        <p class="idx" aria-hidden="true">01</p>
-        <figure class="hero-visual portrait"><img src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886"></figure>
         <div class="copy">
-            <h1>ANSEL BI</h1>
-            <p class="lead">I build apps, websites and short-form videos that ship.</p>
-            <p class="sub">Indie developer. Three shipped iOS apps, websites, and short-form video. Former international art curator.</p>
-            <div class="actions"><a class="cta" href="#contact">Start a project <span class="chev" aria-hidden="true">›</span></a></div>
+            <p class="kicker">Ansel Bi</p>
+            <h1>Curating the future of digital products.</h1>
+            <p class="lead">A former international contemporary art curator. Independent maker of iOS and watchOS apps, immersive websites, and cinematic brand films.</p>
+            <div class="actions"><a class="cta" href="#contact">Write</a></div>
         </div>
     </section>
-    <section class="screen" id="services">
-        <p class="idx" aria-hidden="true">02</p>
-        <div class="offers">
-            <article class="offer">
-                <p class="kicker">What I can build for you</p>
-                <h3>iOS apps</h3>
-                <p class="pain">The idea stays in a deck. Nobody ships it.</p>
-                <p class="line">I take it from the interface to the App Store, on my own.</p>
-                <a class="more" href="#works">See the apps <span aria-hidden="true">›</span></a>
+    <section class="screen" id="manifesto">
+        <div class="copy">
+            <h2>Make them stop.</h2>
+            <p class="body">Curating taught me how to make a person stop in front of a work. Fifteen years. Nearly sixty exhibitions. Four continents. That judgment of light, rhythm, and silence now goes into products.</p>
+        </div>
+    </section>
+    <section class="screen" id="capabilities">
+        <div class="caps">
+            <article class="cap">
+                <p class="kicker">Capabilities</p>
+                <h3>Product</h3>
+                <p>iOS and watchOS. From concept to the App Store, made to be opened every day.</p>
             </article>
-            <article class="offer">
-                <h3>Websites</h3>
-                <p class="pain">The site does not say who you are, or what you can do.</p>
-                <p class="line">I build sites that make the offer clear. This page is the sample.</p>
-                <a class="more" href="#hero">This page is the sample <span aria-hidden="true">›</span></a>
+            <article class="cap">
+                <h3>Experience</h3>
+                <p>Immersive websites. A visitor understands who you are, and why the work should come to you, in a few seconds.</p>
             </article>
-            <article class="offer">
-                <h3>Short-form video</h3>
-                <p class="pain">The product is ready. There is no film to show it.</p>
-                <p class="line">I make short films that explain a product and open a conversation.</p>
-                <a class="more" href="#works">See the films <span aria-hidden="true">›</span></a>
+            <article class="cap">
+                <h3>Narrative</h3>
+                <p>Cinematic short films. A piece that explains the product and opens the conversation.</p>
             </article>
         </div>
     </section>
     <section id="works">
         <article class="screen" id="rubydays" data-product="ruby">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
-                <p class="kicker">Shipped</p>
+                <p class="kicker">Selected works</p>
                 <h2>RubyDays</h2>
-                <p class="line">A private journal for the rhythm of a cycle.</p>
+                <p class="meta"><span>Product design and development</span><span>iOS, watchOS</span></p>
+                <p class="insight">A private journal for a rhythm that belongs only to you.</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/rubydays-zh-1.mp4|/assets/video/rubydays-zh-2.mp4" data-posters="/assets/video/posters/rubydays-zh-1.jpg|/assets/video/posters/rubydays-zh-2.jpg" data-tags="繁中|繁中" data-caption="AI-generated scenario">Watch</button></div>
                 <p class="fine">Classical excerpts are for reference only. They are not medical advice.</p>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="RubyDays: Classical TCM Menstrual Wellness Journal" width="900" height="1955"></div></div>
+                <div class="fallback-visual">
+                    <div class="fallback-phone"><img src="/images/screens/ruby-iphone-today.jpg?v=8fb6154d" alt="RubyDays" width="900" height="1955"></div>
+                    <div class="fallback-watch"><img src="/images/screens/ruby-watch-home.jpg?v=d069cc93" alt="Apple Watch" width="422" height="514"></div>
+                </div>
             </div>
         </article>
         <article class="screen" id="profitfairy" data-product="pf">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
                 <h2>ProfitFairy</h2>
-                <p class="line">See the real margin before you quote.</p>
+                <p class="meta"><span>Product design and development</span><span>iOS</span></p>
+                <p class="insight">See the real margin before you quote.</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/profitfairy-zh-1.mp4|/assets/video/profitfairy-zh-2.mp4|/assets/video/profitfairy-en-haggle.mp4|/assets/video/profitfairy-en-holiday.mp4" data-posters="/assets/video/posters/profitfairy-zh-1.jpg|/assets/video/posters/profitfairy-zh-2.jpg|/assets/video/posters/profitfairy-en-haggle.jpg|/assets/video/posters/profitfairy-en-holiday.jpg" data-tags="繁中|繁中|EN|EN" data-caption="AI-generated scenario">Watch</button></div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="/images/screens/pf-iphone-basic.jpg?v=ddec8971" alt="ProfitFairy" width="900" height="1955" loading="lazy"></div></div>
             </div>
         </article>
         <article class="screen" id="aios" data-product="aios">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
                 <h2>AIOS Sea</h2>
-                <p class="line">AIOS Sea is a merge game. It is not an operating system.</p>
+                <p class="meta"><span>Game design and development</span><span>iOS</span></p>
+                <p class="insight">Merge the tide marks. Awaken the goddesses. This is a game.</p>
                 <p class="note">MeowCAT and Taike Shiba sticker packs are on the store too.</p>
                 <div class="actions"><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store" width="120" height="40"></a></div><button type="button" class="watch" data-videos="/assets/video/aiossea-en-merge.mp4" data-posters="/assets/video/posters/aiossea-en-merge.jpg" data-tags="EN" data-caption="AI-generated scenario">Watch</button></div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="/assets/video/posters/aiossea-en-merge.jpg?v=a105c5e3" alt="AIOS Sea" width="540" height="960" loading="lazy"></div></div>
             </div>
         </article>
     </section>
-    <section class="screen" id="process">
-        <p class="idx" aria-hidden="true">04</p>
+    <section class="screen" id="approach">
         <div class="copy">
-            <p class="kicker">Working together</p>
-            <h2>How a project goes</h2>
+            <p class="kicker">Approach</p>
+            <h2>How a commission proceeds</h2>
             <ol class="steps">
-                <li><span>01</span>Listen</li>
-                <li><span>02</span>Scope</li>
-                <li><span>03</span>Design</li>
-                <li><span>04</span>Build</li>
-                <li><span>05</span>Launch</li>
+                <li><b>01</b>Listen</li>
+                <li><b>02</b>Define</li>
+                <li><b>03</b>Design</li>
+                <li><b>04</b>Make</li>
+                <li><b>05</b>Release</li>
             </ol>
         </div>
     </section>
+    <section class="screen" id="about">
+        <div class="about">
+            <figure class="plaque">
+                <img src="/images/ansel_portrait.jpg?v=6aaed001" alt="Ansel Bi" width="886" height="886">
+                <figcaption>Ansel Bi</figcaption>
+            </figure>
+            <div>
+                <p class="kicker">About</p>
+                <h2>Ansel Bi</h2>
+                <p class="body">Former international contemporary art curator. Solo shows, group exhibitions, art fairs, and advisory work. Fifteen years, nearly sixty exhibitions, four continents. The same judgment now goes into digital products.</p>
+            </div>
+        </div>
+    </section>
     <section class="screen" id="contact">
-        <p class="idx" aria-hidden="true">05</p>
         <div class="copy">
-            <h2>Let's build something</h2>
-            <div class="actions"><a class="cta" href="mailto:hi@anselbi.com">Start a project <span class="chev" aria-hidden="true">›</span></a></div>
+            <h2>Begin a commission</h2>
+            <p class="lead">If you need someone with judgment to make the product.</p>
+            <div class="actions"><a class="cta" href="mailto:hi@anselbi.com">Write</a></div>
             <div class="connect-links">
                 <a href="mailto:hi@anselbi.com">hi@anselbi.com</a>
                 <a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">@Ans1LBi</a>
@@ -450,6 +476,21 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var wide = window.matchMedia("(min-width: 860px)");
   var capture = new URLSearchParams(location.search).has("capture");
+  var cursor = document.querySelector(".cursor");
+  if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.body.classList.add("fine");
+    window.addEventListener("pointermove", function (e) {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    }, { passive: true });
+  }
+  var intro = document.getElementById("intro");
+  function hideIntro() {
+    if (!intro || intro.hidden) return;
+    if (capture) { intro.hidden = true; return; }
+    intro.classList.add("is-done");
+    setTimeout(function () { intro.hidden = true; }, 700);
+  }
 
   var player = document.getElementById("player");
   if (player) {
@@ -542,29 +583,25 @@ html.reduce .gl-canvas, html.reduce .boot { display: none !important; }
   }
 
   var canvas = document.getElementById("gl");
-  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) return;
+  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) {
+    hideIntro();
+    return;
+  }
   function hasGL() {
     try {
       var test = document.createElement("canvas");
       return !!(test.getContext("webgl2") || test.getContext("webgl"));
     } catch (err) { return false; }
   }
-  if (!hasGL()) return;
-  var boot = document.getElementById("boot");
-  if (boot) boot.hidden = false;
-  function hideBoot() {
-    if (!boot) return;
-    boot.classList.add("is-done");
-    setTimeout(function () { boot.hidden = true; }, 500);
-  }
+  if (!hasGL()) { hideIntro(); return; }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=6")
+  import("/assets/immersive/world.js?v=7")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");
-      setTimeout(hideBoot, Math.max(0, 700 - (performance.now() - started)));
+      setTimeout(hideIntro, Math.max(0, 900 - (performance.now() - started)));
     })
-    .catch(function () { hideBoot(); });
+    .catch(function () { hideIntro(); });
 })();
 </script>
 </body>

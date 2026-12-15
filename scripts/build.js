@@ -163,109 +163,122 @@ ${faviconHead}
 ${analyticsHead}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Unbounded:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
     <style>${homeCss}</style>
     <script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
     <script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reduce");}catch(e){}</script>
 </head>
 <body>
 <canvas id="gl" class="gl-canvas" aria-hidden="true"></canvas>
-<div id="boot" class="boot" hidden><span></span></div>
+<div id="intro" class="intro"><p class="intro-name">ANSEL BI</p><div class="intro-line"><span></span></div></div>
+<div class="cursor" aria-hidden="true"></div>
 <header class="topnav">
     <a class="brand" href="${c.path}">ANSEL BI</a>
     <nav class="top-links">
-        <a href="#services">${esc(c.nav_services)}</a>
+        <a href="#capabilities">${esc(c.nav_cap)}</a>
         <a href="#works">${esc(c.nav_works)}</a>
-        <a href="#contact">${esc(c.nav_contact)}</a>
+        <a href="#contact">${esc(c.nav_commission)}</a>
     </nav>
     <div class="lang-switch">${langSwitch(lang, "home")}</div>
 </header>
 <main>
     <section class="screen" id="hero">
-        <p class="idx" aria-hidden="true">01</p>
-        <figure class="hero-visual portrait"><img src="${portraitSrc}" alt="Ansel Bi" width="886" height="886"></figure>
         <div class="copy">
-            <h1>ANSEL BI</h1>
-            <p class="lead">${esc(c.hero_line)}</p>
-            <p class="sub">${esc(c.hero_sub)}</p>
-            <div class="actions"><a class="cta" href="#contact">${esc(c.cta)} <span class="chev" aria-hidden="true">›</span></a></div>
+            <p class="kicker">Ansel Bi</p>
+            <h1>${esc(c.hero_title)}</h1>
+            <p class="lead">${esc(c.hero_lead)}</p>
+            <div class="actions"><a class="cta" href="#contact">${esc(c.cta)}</a></div>
         </div>
     </section>
-    <section class="screen" id="services">
-        <p class="idx" aria-hidden="true">02</p>
-        <div class="offers">
-            <article class="offer">
-                <p class="kicker">${esc(c.svc_kicker)}</p>
-                <h3>${esc(c.svc_ios_title)}</h3>
-                <p class="pain">${esc(c.svc_ios_pain)}</p>
-                <p class="line">${esc(c.svc_ios_line)}</p>
-                <a class="more" href="#works">${esc(c.svc_ios_link)} <span aria-hidden="true">›</span></a>
+    <section class="screen" id="manifesto">
+        <div class="copy">
+            <h2>${esc(c.manifesto_title)}</h2>
+            <p class="body">${esc(c.manifesto_body)}</p>
+        </div>
+    </section>
+    <section class="screen" id="capabilities">
+        <div class="caps">
+            <article class="cap">
+                <p class="kicker">${esc(c.cap_kicker)}</p>
+                <h3>${esc(c.cap_product_title)}</h3>
+                <p>${esc(c.cap_product_body)}</p>
             </article>
-            <article class="offer">
-                <h3>${esc(c.svc_web_title)}</h3>
-                <p class="pain">${esc(c.svc_web_pain)}</p>
-                <p class="line">${esc(c.svc_web_line)}</p>
-                <a class="more" href="#hero">${esc(c.svc_web_link)} <span aria-hidden="true">›</span></a>
+            <article class="cap">
+                <h3>${esc(c.cap_exp_title)}</h3>
+                <p>${esc(c.cap_exp_body)}</p>
             </article>
-            <article class="offer">
-                <h3>${esc(c.svc_video_title)}</h3>
-                <p class="pain">${esc(c.svc_video_pain)}</p>
-                <p class="line">${esc(c.svc_video_line)}</p>
-                <a class="more" href="#works">${esc(c.svc_video_link)} <span aria-hidden="true">›</span></a>
+            <article class="cap">
+                <h3>${esc(c.cap_nar_title)}</h3>
+                <p>${esc(c.cap_nar_body)}</p>
             </article>
         </div>
     </section>
     <section id="works">
         <article class="screen" id="rubydays" data-product="ruby">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
-                <p class="kicker">${esc(c.proof_kicker)}</p>
+                <p class="kicker">${esc(c.works_kicker)}</p>
                 <h2>${esc(c.ruby_name)}</h2>
-                <p class="line">${esc(c.ruby_line)}</p>
+                <p class="meta"><span>${esc(c.ruby_role)}</span><span>${esc(c.ruby_platform)}</span></p>
+                <p class="insight">${esc(c.ruby_insight)}</p>
                 <div class="actions">${storeLink("6752606069")}${rubyWatch}</div>
-                <p class="fine">${esc(c.ruby_disclaimer)}</p>
-                <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("images/screens/ruby-iphone-today.jpg")}" alt="${esc(c.ruby_title)}" width="900" height="1955"></div></div>
+                <p class="fine">${esc(c.ruby_fine)}</p>
+                <div class="fallback-visual">
+                    <div class="fallback-phone"><img src="${assetSrc("images/screens/ruby-iphone-today.jpg")}" alt="${esc(c.ruby_name)}" width="900" height="1955"></div>
+                    <div class="fallback-watch"><img src="${assetSrc("images/screens/ruby-watch-home.jpg")}" alt="Apple Watch" width="422" height="514"></div>
+                </div>
             </div>
         </article>
         <article class="screen" id="profitfairy" data-product="pf">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
                 <h2>ProfitFairy</h2>
-                <p class="line">${esc(c.pf_line)}</p>
+                <p class="meta"><span>${esc(c.pf_role)}</span><span>${esc(c.pf_platform)}</span></p>
+                <p class="insight">${esc(c.pf_insight)}</p>
                 <div class="actions">${storeLink("6740332215")}${pfWatch}</div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("images/screens/pf-iphone-basic.jpg")}" alt="ProfitFairy" width="900" height="1955" loading="lazy"></div></div>
             </div>
         </article>
         <article class="screen" id="aios" data-product="aios">
-            <p class="idx" aria-hidden="true">03</p>
             <div class="copy">
                 <h2>${esc(c.aios_title)}</h2>
-                <p class="line">${esc(c.aios_kind)}</p>
+                <p class="meta"><span>${esc(c.aios_role)}</span><span>${esc(c.aios_platform)}</span></p>
+                <p class="insight">${esc(c.aios_insight)}</p>
                 <p class="note">${esc(c.aios_extra)}</p>
                 <div class="actions">${storeLink("6745821288")}${aiosWatch}</div>
                 <div class="fallback-visual"><div class="fallback-phone"><img src="${assetSrc("assets/video/posters/aiossea-en-merge.jpg")}" alt="${esc(c.aios_title)}" width="540" height="960" loading="lazy"></div></div>
             </div>
         </article>
     </section>
-    <section class="screen" id="process">
-        <p class="idx" aria-hidden="true">04</p>
+    <section class="screen" id="approach">
         <div class="copy">
-            <p class="kicker">${esc(c.process_label)}</p>
-            <h2>${esc(c.process_title)}</h2>
+            <p class="kicker">${esc(c.approach_kicker)}</p>
+            <h2>${esc(c.approach_title)}</h2>
             <ol class="steps">
-                <li><span>01</span>${esc(c.step1)}</li>
-                <li><span>02</span>${esc(c.step2)}</li>
-                <li><span>03</span>${esc(c.step3)}</li>
-                <li><span>04</span>${esc(c.step4)}</li>
-                <li><span>05</span>${esc(c.step5)}</li>
+                <li><b>01</b>${esc(c.step1)}</li>
+                <li><b>02</b>${esc(c.step2)}</li>
+                <li><b>03</b>${esc(c.step3)}</li>
+                <li><b>04</b>${esc(c.step4)}</li>
+                <li><b>05</b>${esc(c.step5)}</li>
             </ol>
         </div>
     </section>
+    <section class="screen" id="about">
+        <div class="about">
+            <figure class="plaque">
+                <img src="${portraitSrc}" alt="Ansel Bi" width="886" height="886">
+                <figcaption>Ansel Bi</figcaption>
+            </figure>
+            <div>
+                <p class="kicker">${esc(c.about_kicker)}</p>
+                <h2>${esc(c.about_title)}</h2>
+                <p class="body">${esc(c.about_body)}</p>
+            </div>
+        </div>
+    </section>
     <section class="screen" id="contact">
-        <p class="idx" aria-hidden="true">05</p>
         <div class="copy">
-            <h2>${esc(c.connect_title)}</h2>
-            <div class="actions"><a class="cta" href="mailto:hi@anselbi.com">${esc(c.cta)} <span class="chev" aria-hidden="true">›</span></a></div>
+            <h2>${esc(c.cta_title)}</h2>
+            <p class="lead">${esc(c.cta_body)}</p>
+            <div class="actions"><a class="cta" href="mailto:hi@anselbi.com">${esc(c.cta)}</a></div>
             <div class="connect-links">
                 <a href="mailto:hi@anselbi.com">hi@anselbi.com</a>
                 <a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">@Ans1LBi</a>

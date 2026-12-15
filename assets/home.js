@@ -3,6 +3,21 @@
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var wide = window.matchMedia("(min-width: 860px)");
   var capture = new URLSearchParams(location.search).has("capture");
+  var cursor = document.querySelector(".cursor");
+  if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.body.classList.add("fine");
+    window.addEventListener("pointermove", function (e) {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    }, { passive: true });
+  }
+  var intro = document.getElementById("intro");
+  function hideIntro() {
+    if (!intro || intro.hidden) return;
+    if (capture) { intro.hidden = true; return; }
+    intro.classList.add("is-done");
+    setTimeout(function () { intro.hidden = true; }, 700);
+  }
 
   var player = document.getElementById("player");
   if (player) {
@@ -95,27 +110,23 @@
   }
 
   var canvas = document.getElementById("gl");
-  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) return;
+  if (!canvas || reduce || document.documentElement.classList.contains("reduce")) {
+    hideIntro();
+    return;
+  }
   function hasGL() {
     try {
       var test = document.createElement("canvas");
       return !!(test.getContext("webgl2") || test.getContext("webgl"));
     } catch (err) { return false; }
   }
-  if (!hasGL()) return;
-  var boot = document.getElementById("boot");
-  if (boot) boot.hidden = false;
-  function hideBoot() {
-    if (!boot) return;
-    boot.classList.add("is-done");
-    setTimeout(function () { boot.hidden = true; }, 500);
-  }
+  if (!hasGL()) { hideIntro(); return; }
   var started = performance.now();
-  import("/assets/immersive/world.js?v=6")
+  import("/assets/immersive/world.js?v=7")
     .then(function (mod) { return mod.start(canvas, { capture: capture }); })
     .then(function () {
       document.body.classList.add("gl");
-      setTimeout(hideBoot, Math.max(0, 700 - (performance.now() - started)));
+      setTimeout(hideIntro, Math.max(0, 900 - (performance.now() - started)));
     })
-    .catch(function () { hideBoot(); });
+    .catch(function () { hideIntro(); });
 })();
