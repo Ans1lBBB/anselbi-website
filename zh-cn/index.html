@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>毕弘伟 Ansel Bi</title>
-    <meta name="description" content="策展人 Ansel Bi，超过十五年策展经历，策划近六十场展览，足迹遍及亚洲、欧洲、美洲、澳洲。将策展美学注入独立开发的 APP 与贴图。">
+    <meta name="description" content="我是毕弘伟 Ansel，独立 iOS 开发者与数字产品设计者。从产品定位、界面体验到上架部署，我以 AI 协作工作流打造能持续运行的产品。">
     <meta name="keywords" content="毕弘伟, Ansel Bi, 策展人, 独立开发者, ProfitFairy, 小主日记, 艾奥斯海, 台客柴, MeowCAT">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.anselbi.com/zh-tw/">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.anselbi.com/zh-cn/">
@@ -16,9 +16,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.anselbi.com/zh-cn/">
     <meta property="og:title" content="毕弘伟 Ansel Bi">
-    <meta property="og:description" content="策展人 Ansel Bi，超过十五年策展经历，策划近六十场展览，足迹遍及亚洲、欧洲、美洲、澳洲。将策展美学注入独立开发的 APP 与贴图。">
+    <meta property="og:description" content="我是毕弘伟 Ansel，独立 iOS 开发者与数字产品设计者。从产品定位、界面体验到上架部署，我以 AI 协作工作流打造能持续运行的产品。">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:image" content="https://www.anselbi.com/apple-touch-icon.png">
+    <meta property="og:image" content="https://www.anselbi.com/images/ansel_portrait.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -26,528 +26,318 @@
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e2bd5f7ddf3049f3b2d845ae133f7276"}'></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif;
-    background-color: #121212;
-    color: #e6e2da;
-    scroll-behavior: smooth;
-    line-height: 1.5;
+    <style>* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; color: #20211e; background: #f2efe8; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.container { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+.skip-link { position: absolute; left: 16px; top: -64px; z-index: 500; padding: 12px 16px; background: #20211e; color: #fff; }
+.skip-link:focus { top: 12px; }
+.navbar { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(32,33,30,.1); background: rgba(242,239,232,.92); backdrop-filter: blur(18px); }
+.nav-bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.nav-monogram { flex: 0 0 auto; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 600; letter-spacing: -.06em; text-decoration: none; }
+.nav-monogram span, .footer-brand span { color: #bd593f; }
+.nav-menu { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); margin-left: auto; }
+.nav-link { color: #595a54; text-decoration: none; font-size: .78rem; letter-spacing: .04em; transition: color .2s ease; }
+.nav-link:hover { color: #bd593f; }
+.nav-link span { color: #bd593f; }
+.nav-contact { color: #20211e; }
+.lang-switch { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.lang-btn { color: #92918a; font-size: .63rem; text-decoration: none; }
+.lang-btn.active, .lang-btn:hover { color: #bd593f; }
+.hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 7%; padding: 88px 0 96px; }
+.hero-copy { max-width: 670px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: #9a503e; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #bd593f; box-shadow: 0 0 0 5px rgba(189,89,63,.12); }
+.hero h1 { max-width: 690px; margin: 0; font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; font-size: clamp(3.25rem, 6.3vw, 6.1rem); font-weight: 500; letter-spacing: -.055em; line-height: .99; text-wrap: balance; }
+html[lang^="zh"] .hero h1, html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-family: 'Noto Serif TC', 'Noto Serif SC', 'Noto Sans JP', 'Noto Sans KR', serif; font-size: clamp(2.7rem, 5.3vw, 5.15rem); line-height: 1.16; letter-spacing: -.045em; }
+html[lang="zh-CN"] .hero h1 { font-family: 'Noto Serif SC', 'Noto Sans SC', serif; }
+.hero-intro { max-width: 580px; margin: 27px 0 0; color: #62625c; font-size: 1rem; line-height: 1.85; }
+.hero-actions, .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+.button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 0 22px; border: 1px solid transparent; border-radius: 3px; font-size: .76rem; font-weight: 500; text-decoration: none; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { color: #fffaf1; background: #20211e; }
+.button-primary:hover { background: #bd593f; }
+.button-quiet { color: #292a26; border-color: rgba(32,33,30,.2); }
+.button-quiet:hover, .button-outline:hover { color: #fffaf1; background: #20211e; }
+.hero-proof { display: flex; gap: 0; flex-wrap: wrap; margin-top: 53px; border-top: 1px solid rgba(32,33,30,.15); padding-top: 18px; }
+.hero-proof span { padding: 0 19px; color: #6d6c65; font-size: .67rem; }
+.hero-proof span:first-child { padding-left: 0; }
+.hero-proof span + span { border-left: 1px solid rgba(32,33,30,.18); }
+.hero-visual { position: relative; width: min(100%, 490px); justify-self: end; aspect-ratio: 1 / 1.04; }
+.portrait-frame { position: absolute; inset: 7% 8% 7% 8%; overflow: hidden; border-radius: 45% 45% 8px 8px; background: #e5e0d5; box-shadow: 0 28px 80px rgba(37,33,26,.13); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
+.portrait-note { position: absolute; right: 1%; bottom: 9%; z-index: 2; display: grid; gap: 4px; padding: 14px 17px; border: 1px solid rgba(32,33,30,.12); background: #f8f6f0; box-shadow: 0 12px 35px rgba(37,33,26,.1); }
+.portrait-note span:first-child { font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.portrait-note span:last-child { color: #73726b; font-size: .59rem; }
+.floating-app { position: absolute; z-index: 3; display: flex; align-items: center; gap: 11px; padding: 10px 15px 10px 10px; border: 1px solid rgba(32,33,30,.11); border-radius: 40px; background: #fbfaf6; box-shadow: 0 14px 40px rgba(37,33,26,.13); font-size: .68rem; font-weight: 600; }
+.floating-app img { width: 38px; height: 38px; border-radius: 12px; }
+.floating-app-one { top: 14%; right: -4%; }
+.floating-app-two { bottom: 17%; left: -7%; }
+.visual-orbit { position: absolute; inset: 1% -1% -3% 0; z-index: -1; border: 1px solid rgba(189,89,63,.24); border-radius: 50%; transform: rotate(-12deg); }
+.section-block { margin-top: 116px; }
+.section-heading { display: grid; grid-template-columns: 1.1fr .7fr; align-items: end; gap: 7%; margin-bottom: 38px; }
+.section-heading .eyebrow { margin-bottom: 14px; }
+.section-heading h2, .about-copy h2, .contact-section h2 { max-width: 750px; margin: 0; font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; font-size: clamp(2.35rem, 4vw, 4.2rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.07; text-wrap: balance; }
+html[lang^="zh"] .section-heading h2, html[lang="ja"] .section-heading h2, html[lang="ko"] .section-heading h2, html[lang^="zh"] .about-copy h2, html[lang="ja"] .about-copy h2, html[lang="ko"] .about-copy h2, html[lang^="zh"] .contact-section h2, html[lang="ja"] .contact-section h2, html[lang="ko"] .contact-section h2 { font-family: 'Noto Serif TC', 'Noto Serif SC', 'Noto Sans JP', 'Noto Sans KR', serif; font-size: clamp(1.85rem, 3vw, 3.25rem); line-height: 1.3; letter-spacing: -.035em; }
+html[lang="zh-CN"] .section-heading h2, html[lang="zh-CN"] .about-copy h2, html[lang="zh-CN"] .contact-section h2 { font-family: 'Noto Serif SC', 'Noto Sans SC', serif; }
+.section-heading > p { max-width: 470px; margin: 0 0 3px; color: #74736d; font-size: .88rem; line-height: 1.8; }
+.product-case { margin-top: 26px; padding: 38px 40px 31px; border: 1px solid rgba(32,33,30,.08); border-radius: 8px; background: #e7e3da; }
+.case-topline { display: flex; align-items: center; gap: 12px; color: #77766e; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+.case-topline > span:first-child { color: #bd593f; font-weight: 700; }
+.case-topline-rule { height: 1px; flex: 1; background: rgba(32,33,30,.14); }
+.case-topline img { width: 34px; height: 34px; border-radius: 11px; }
+.case-copy { display: grid; grid-template-columns: 1fr .85fr; align-items: end; gap: 8%; padding: 34px 0 24px; }
+.case-copy .eyebrow { margin-bottom: 11px; font-size: .57rem; }
+.case-copy h3 { max-width: 540px; margin: 0; font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 500; line-height: 1.14; letter-spacing: -.035em; }
+html[lang^="zh"] .case-copy h3, html[lang="ja"] .case-copy h3, html[lang="ko"] .case-copy h3 { font-family: 'Noto Serif TC', 'Noto Serif SC', 'Noto Sans JP', 'Noto Sans KR', serif; font-size: clamp(1.55rem, 2.45vw, 2.45rem); line-height: 1.35; }
+html[lang="zh-CN"] .case-copy h3 { font-family: 'Noto Serif SC', 'Noto Sans SC', serif; }
+.case-summary > p { margin: 0; color: #66665f; font-size: .82rem; line-height: 1.8; }
+.feature-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.feature-list li { padding: 6px 9px; border: 1px solid rgba(32,33,30,.13); border-radius: 2px; color: #5e5d56; font-size: .59rem; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; color: #9e4e3a; font-size: .7rem; font-weight: 600; text-decoration: none; }
+.text-link:hover { color: #20211e; }
+.support-link { color: #6d6c65; }
+.screen-rail { display: flex; align-items: flex-start; gap: 15px; overflow-x: auto; padding: 6px 2px 18px; scrollbar-width: thin; scrollbar-color: rgba(32,33,30,.3) transparent; }
+.screen-frame { flex: 0 0 clamp(150px, 15.5vw, 198px); margin: 0; text-align: center; }
+.screen-frame img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border: 5px solid #242620; border-radius: 26px; background: #fff; box-shadow: 0 14px 28px rgba(23,24,20,.17); }
+.screen-frame figcaption { padding-top: 8px; color: #77766e; font-size: .54rem; letter-spacing: .14em; }
+.film-details { margin-top: 16px; border-top: 1px solid rgba(32,33,30,.15); }
+.film-details summary { width: max-content; padding: 15px 0 4px; color: #77766e; cursor: pointer; font-size: .67rem; list-style-position: inside; }
+.film-gallery { display: flex; gap: 13px; overflow-x: auto; padding: 10px 2px 5px; }
+.film-item { flex: 0 0 145px; margin: 0; }
+.film-item video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #20211e; }
+.film-item figcaption { padding-top: 6px; color: #77766e; font-size: .56rem; }
+.product-case-dark { color: #f1eee5; background: #202621; border-color: #202621; }
+.product-case-dark .case-topline { color: #b9b7ac; }
+.product-case-dark .case-topline-rule, .product-case-dark .film-details { border-color: rgba(242,239,232,.2); }
+.product-case-dark .case-topline-rule { background: rgba(242,239,232,.2); }
+.product-case-dark .case-summary > p, .product-case-dark .screen-frame figcaption, .product-case-dark .film-details summary, .product-case-dark .film-item figcaption { color: #c3c0b5; }
+.product-case-dark .feature-list li { color: #d9d6cb; border-color: rgba(242,239,232,.2); }
+.product-case-dark .screen-frame img { border-color: #121612; }
+.product-case-dark .text-link { color: #e99a78; }
+.product-case-dark .support-link { color: #d0cdc2; }
+.product-case-dark .film-details { border-top: 1px solid rgba(242,239,232,.2); }
+.watch-feature { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: 7%; margin-top: 30px; padding: 44px 40px; border: 1px solid rgba(32,33,30,.1); border-radius: 8px; background: #dedad0; }
+.watch-copy .eyebrow { margin-bottom: 14px; }
+.watch-copy h3 { margin: 0; font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 500; line-height: 1.17; }
+html[lang^="zh"] .watch-copy h3, html[lang="ja"] .watch-copy h3, html[lang="ko"] .watch-copy h3 { font-family: 'Noto Serif TC', 'Noto Serif SC', 'Noto Sans JP', 'Noto Sans KR', serif; font-size: clamp(1.55rem, 2.4vw, 2.4rem); line-height: 1.35; }
+.watch-copy > p:not(.eyebrow) { margin: 18px 0; color: #696962; font-size: .8rem; line-height: 1.8; }
+.watch-rail .screen-rail { justify-content: flex-end; gap: 12px; }
+.watch-rail .screen-frame { flex-basis: clamp(104px, 11vw, 142px); }
+.watch-rail .screen-frame img { aspect-ratio: 416 / 496; border: 5px solid #242620; border-radius: 28px; }
+.services-section { padding-top: 12px; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(32,33,30,.19); border-bottom: 1px solid rgba(32,33,30,.19); }
+.service-card { position: relative; min-height: 285px; padding: 28px 28px 25px 0; }
+.service-card + .service-card { padding-left: 27px; border-left: 1px solid rgba(32,33,30,.15); }
+.service-index { color: #bd593f; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; }
+.service-card h3 { max-width: 300px; margin: 31px 0 11px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+.service-card p { max-width: 350px; margin: 0; color: #6c6b64; font-size: .76rem; line-height: 1.8; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+.service-tags span { padding: 5px 8px; border: 1px solid rgba(32,33,30,.15); color: #73726b; font-size: .56rem; }
+.process-section { padding: 54px 40px 50px; background: #e7e3da; }
+.process-section .section-heading { margin-bottom: 34px; }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.process-step { padding: 0 20px; border-left: 1px solid rgba(32,33,30,.18); }
+.process-step:first-child { padding-left: 0; border-left: 0; }
+.process-step > span { color: #bd593f; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem; }
+.process-step h3 { margin: 20px 0 8px; font-size: .86rem; }
+.process-step p { margin: 0; color: #73726b; font-size: .7rem; line-height: 1.75; }
+.about-section { position: relative; display: grid; grid-template-columns: .5fr 1fr; align-items: center; gap: 8%; overflow: hidden; padding: 72px 8%; color: #f2efe8; background: #202621; }
+.about-mark { color: rgba(242,239,232,.08); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(8rem, 19vw, 17rem); font-weight: 600; letter-spacing: -.11em; line-height: .8; }
+.about-copy { max-width: 680px; }
+.about-copy .eyebrow { color: #e39b79; }
+.about-copy > p:not(.eyebrow) { max-width: 610px; margin: 22px 0 0; color: #c4c4b9; font-size: .84rem; line-height: 1.9; }
+.about-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(242,239,232,.18); }
+.about-stats span { color: #e7c6ac; font-size: .65rem; }
+.more-section { margin-top: 100px; }
+.more-section .section-heading { margin-bottom: 26px; }
+.sticker-list { display: flex; gap: 12px; overflow-x: auto; padding: 5px 2px 14px; }
+.sticker-item { flex: 0 0 238px; display: flex; align-items: center; gap: 13px; min-height: 76px; padding: 12px; border: 1px solid rgba(32,33,30,.13); background: rgba(255,255,255,.25); text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.sticker-item:hover { transform: translateY(-2px); background: #fffdf8; }
+.sticker-item img { width: 47px; height: 47px; border-radius: 13px; }
+.sticker-item > span:nth-child(2) { flex: 1; color: #5b5b54; font-size: .62rem; line-height: 1.4; }
+.sticker-arrow { color: #bd593f; font-size: .75rem; }
+.contact-section { margin: 112px 0 70px; padding: 72px clamp(25px, 9vw, 130px); color: #fffaf1; background: #a94f39; }
+.contact-section .eyebrow { color: #f3d4c2; }
+.contact-section h2 { max-width: 800px; }
+.contact-section > p:not(.eyebrow) { max-width: 600px; margin: 20px 0 0; color: #f4ddd0; font-size: .85rem; line-height: 1.8; }
+.contact-actions { margin-top: 29px; }
+.contact-section .button-primary { color: #20211e; background: #f5eee3; }
+.contact-section .button-primary:hover { background: #fff; }
+.button-outline { color: #fffaf1; border-color: rgba(255,250,241,.45); }
+.privacy-footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(32,33,30,.15); }
+.privacy-footer a { color: #77766e; font-size: .62rem; text-decoration: none; }
+.privacy-footer a:hover { color: #bd593f; }
+footer { padding: 19px 0 29px; border-top: 1px solid rgba(32,33,30,.1); }
+.footer-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: .95rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+.footer-content p, .footer-content > a:last-child { margin: 0; color: #8c8a82; font-size: .6rem; text-decoration: none; }
+.footer-content > a:last-child span { color: #bd593f; }
+@media (max-width: 980px) {
+  .container { width: min(100% - 44px, 800px); }
+  .hero { min-height: 560px; gap: 4%; padding: 65px 0 75px; }
+  .hero-visual { width: min(100%, 390px); }
+  .hero-proof { margin-top: 35px; }
+  .section-block { margin-top: 90px; }
+  .product-case { padding: 30px 25px 24px; }
+  .case-copy { gap: 5%; }
+  .screen-frame { flex-basis: 170px; }
+  .watch-feature { grid-template-columns: 1fr; gap: 22px; padding: 33px 26px; }
+  .watch-rail .screen-rail { justify-content: flex-start; }
+  .watch-rail .screen-frame { flex-basis: 120px; }
+  .about-section { grid-template-columns: .35fr 1fr; gap: 5%; padding: 55px 6%; }
 }
-/* ── 分層字型：策展區襯線 · 作品區無襯線 · 內文 Inter ── */
-.chinese-name {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+@media (max-width: 700px) {
+  html { scroll-padding-top: 76px; }
+  .container { width: calc(100% - 36px); }
+  .nav-bar { min-height: 68px; flex-wrap: wrap; gap: 6px 15px; padding-top: 9px; padding-bottom: 9px; }
+  .nav-monogram { font-size: 1.65rem; }
+  .nav-menu { order: 3; width: 100%; justify-content: space-between; gap: 14px; margin: 0; }
+  .nav-link { font-size: .63rem; }
+  .lang-switch { margin-left: auto; gap: 8px; }
+  .lang-btn { font-size: .57rem; }
+  .hero { min-height: auto; grid-template-columns: 1fr; gap: 34px; padding: 55px 0 42px; }
+  .hero h1 { max-width: 570px; font-size: clamp(2.8rem, 12vw, 4.2rem); }
+  html[lang^="zh"] .hero h1, html[lang="ja"] .hero h1, html[lang="ko"] .hero h1 { font-size: clamp(2.3rem, 9.2vw, 3.5rem); }
+  .hero-intro { margin-top: 19px; font-size: .88rem; }
+  .hero-actions { gap: 8px; margin-top: 24px; }
+  .button { min-height: 46px; padding: 0 15px; gap: 12px; font-size: .69rem; }
+  .hero-proof { gap: 9px 0; margin-top: 27px; padding-top: 14px; }
+  .hero-proof span { padding: 0 9px; font-size: .55rem; }
+  .hero-visual { width: min(85%, 360px); justify-self: center; }
+  .floating-app-one { right: -8%; }
+  .floating-app-two { left: -9%; }
+  .section-block { margin-top: 72px; }
+  .section-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+  .section-heading h2, .about-copy h2, .contact-section h2 { font-size: clamp(2.1rem, 9vw, 3.1rem); }
+  html[lang^="zh"] .section-heading h2, html[lang="ja"] .section-heading h2, html[lang="ko"] .section-heading h2, html[lang^="zh"] .about-copy h2, html[lang="ja"] .about-copy h2, html[lang="ko"] .about-copy h2, html[lang^="zh"] .contact-section h2, html[lang="ja"] .contact-section h2, html[lang="ko"] .contact-section h2 { font-size: clamp(1.8rem, 7.1vw, 2.55rem); }
+  .section-heading > p { font-size: .76rem; }
+  .product-case { margin-top: 16px; padding: 20px 15px 16px; }
+  .case-topline { gap: 8px; font-size: .52rem; }
+  .case-topline img { width: 29px; height: 29px; }
+  .case-copy { grid-template-columns: 1fr; gap: 13px; padding: 23px 0 19px; }
+  .case-copy h3 { font-size: 1.8rem; }
+  html[lang^="zh"] .case-copy h3, html[lang="ja"] .case-copy h3, html[lang="ko"] .case-copy h3 { font-size: 1.55rem; }
+  .case-summary > p { font-size: .74rem; }
+  .feature-list { gap: 6px; margin-top: 11px; }
+  .feature-list li { padding: 5px 7px; font-size: .53rem; }
+  .screen-rail { gap: 10px; margin-right: -15px; padding-right: 15px; }
+  .screen-frame { flex-basis: 43vw; }
+  .screen-frame img { border-width: 4px; border-radius: 21px; }
+  .film-details { margin-top: 10px; }
+  .film-item { flex-basis: 120px; }
+  .watch-feature { gap: 12px; margin-top: 16px; padding: 25px 15px 19px; }
+  .watch-copy h3 { font-size: 1.8rem; }
+  html[lang^="zh"] .watch-copy h3, html[lang="ja"] .watch-copy h3, html[lang="ko"] .watch-copy h3 { font-size: 1.55rem; }
+  .watch-copy > p:not(.eyebrow) { font-size: .73rem; }
+  .watch-rail .screen-rail { margin-right: -15px; }
+  .watch-rail .screen-frame { flex-basis: 29vw; }
+  .watch-rail .screen-frame img { border-radius: 22px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card, .service-card + .service-card { min-height: auto; padding: 20px 0; border-left: 0; }
+  .service-card + .service-card { border-top: 1px solid rgba(32,33,30,.15); }
+  .service-card h3 { margin: 12px 0 7px; font-size: .91rem; }
+  .service-card p { font-size: .72rem; }
+  .service-tags { margin-top: 13px; }
+  .process-section { padding: 28px 18px; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 24px 10px; }
+  .process-step, .process-step:first-child { padding: 0 10px; border-left: 1px solid rgba(32,33,30,.18); }
+  .process-step h3 { margin: 10px 0 5px; }
+  .process-step p { font-size: .65rem; }
+  .about-section { grid-template-columns: 1fr; gap: 8px; padding: 36px 22px; }
+  .about-mark { font-size: 5rem; }
+  .about-copy > p:not(.eyebrow) { font-size: .75rem; }
+  .about-stats { gap: 8px 14px; }
+  .about-stats span { font-size: .56rem; }
+  .more-section { margin-top: 72px; }
+  .sticker-item { flex-basis: 210px; }
+  .contact-section { margin: 76px 0 42px; padding: 39px 21px; }
+  .contact-section > p:not(.eyebrow) { font-size: .75rem; }
+  .contact-actions { gap: 8px; }
+  .privacy-footer { flex-direction: column; gap: 10px; padding: 17px 0; }
+  .footer-content { flex-wrap: wrap; }
 }
-.name-title h1 .name-en {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
-.hero-slogan {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-style: italic;
-}
-html[lang^="zh"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-html[lang="zh-CN"] .hero-slogan {
-    font-family: 'Noto Serif SC', 'Noto Serif TC', serif;
-}
-html[lang="ja"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Sans JP', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-html[lang="ko"] .hero-slogan {
-    font-family: 'Noto Serif TC', 'Noto Sans KR', serif;
-    font-style: normal;
-    font-weight: 500;
-}
-.stat-number {
-    font-family: 'Cormorant Garamond', serif;
-}
-#curator-title h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-}
-html[lang^="zh"] #curator-title h3,
-html[lang^="zh"] .chinese-name {
-    font-family: 'Noto Serif TC', 'Noto Serif SC', serif;
-    font-style: normal;
-}
-html[lang="zh-CN"] .chinese-name,
-html[lang="zh-CN"] #curator-title h3 {
-    font-family: 'Noto Serif SC', 'Noto Serif TC', serif;
-}
-#apps-title h2,
-#stickers-title h2 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-html[lang^="zh"] #apps-title h2,
-html[lang^="zh"] #stickers-title h2,
-html[lang^="zh"] .work-title,
-html[lang^="zh"] .sticker-name-zh {
-    font-family: 'Noto Sans TC', 'Inter', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-    font-style: normal;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: none;
-}
-html[lang="zh-CN"] #apps-title h2,
-html[lang="zh-CN"] #stickers-title h2,
-html[lang="zh-CN"] .work-title,
-html[lang="zh-CN"] .sticker-name-zh {
-    font-family: 'Noto Sans SC', 'Noto Sans TC', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-}
-.container { max-width: 1400px; margin: 0 auto; padding: 0 72px; }
-.navbar {
-    padding: 20px 0;
-    position: sticky;
-    top: 0;
-    background: rgba(18, 18, 18, 0.92);
-    backdrop-filter: blur(16px);
-    z-index: 100;
-    border-bottom: 1px solid rgba(230, 226, 218, 0.06);
-}
-.nav-bar {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    row-gap: 0.6rem;
-}
-.nav-menu {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-}
-.nav-link {
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #9e9589;
-    transition: 0.2s;
-    position: relative;
-    padding-bottom: 2px;
-}
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #c9aa7b;
-    transition: width 0.25s ease;
-}
-.nav-link:hover { color: #c9aa7b; }
-.nav-link:hover::after { width: 100%; }
-.lang-switch {
-    display: flex;
-    gap: 0.35rem;
-    align-items: center;
-    flex-shrink: 0;
-}
-.lang-divider { color: #4a453f; font-size: 0.65rem; user-select: none; }
-.lang-btn {
-    background: transparent;
-    border: none;
-    font-size: 0.68rem;
-    font-weight: 400;
-    padding: 0;
-    cursor: pointer;
-    color: #6a6258;
-    transition: color 0.2s;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-}
-.lang-btn:hover { color: #9e9589; }
-.lang-btn.active { color: #c9aa7b; font-weight: 500; }
-.hero {
-    padding: 72px 0 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-.hero-photo { margin-bottom: 2.25rem; }
-.portrait-frame {
-    width: 176px;
-    height: 176px;
-    margin: 0 auto;
-    border: 1px solid rgba(201, 170, 123, 0.38);
-    overflow: hidden;
-    background: #1a1a1a;
-}
-.portrait-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.4s ease;
-}
-.portrait-frame:hover img { transform: scale(1.02); }
-.hero-epigraph {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 28rem;
-}
-.hero-slogan {
-    font-size: 1rem;
-    letter-spacing: 0.32em;
-    color: #c9aa7b;
-    margin: 0;
-    line-height: 1.6;
-}
-.hero-rule {
-    width: 36px;
-    height: 1px;
-    margin-top: 1.75rem;
-    background: rgba(201, 170, 123, 0.55);
-}
-.name-title { margin-bottom: 1.35rem; }
-.name-title h1 {
-    font-size: clamp(2.5rem, 4.5vw, 3.35rem);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: #e6e2da;
-    margin-bottom: 0;
-}
-.name-title h1 .chinese-name {
-    color: #c9aa7b;
-    margin-right: 0.2em;
-}
-.title-role {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: #8a8074;
-}
-.hero + .section-header {
-    margin-top: 72px;
-}
-.hero-desc {
-    font-size: 1rem;
-    color: #b8b0a2;
-    line-height: 1.7;
-    white-space: pre-line;
-    margin: 2rem 0 1.5rem;
-    max-width: 680px;
-}
-.stat-row {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-}
-.stat-item { font-size: 0.75rem; letter-spacing: 1px; color: #9e9589; }
-.stat-number {
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: #c9aa7b;
-    margin-bottom: 0.25rem;
-}
-.section-header {
-    margin: 80px 0 40px;
-    border-bottom: 1px solid rgba(230,226,218,0.12);
-    padding-bottom: 16px;
-    scroll-margin-top: 90px;
-}
-.section-header h2 {
-    font-size: 1.4rem;
-}
-.curator-head {
-    margin: 80px 0 32px;
-    scroll-margin-top: 90px;
-}
-.curator-head h3 {
-    font-size: 1.8rem;
-    margin-bottom: 8px;
-}
-.curator-head .sub {
-    font-size: 0.7rem;
-    color: #c9aa7b;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.work-card { background: #1a1a1a; border: 1px solid rgba(230,226,218,0.08); transition: all 0.3s ease; }
-.work-card:hover { border-color: rgba(201,170,123,0.4); transform: translateY(-4px); }
-.card-media { background: #1e1e1e; display: flex; justify-content: center; align-items: center; padding: 40px 32px; border-bottom: 1px solid rgba(230,226,218,0.06); }
-.app-icon { width: 110px; height: 110px; border-radius: 24px; object-fit: cover; }
-.card-info { padding: 24px 24px 28px; }
-.work-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
-.work-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 12px; letter-spacing: 0.5px; }
-.work-desc { font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; margin-bottom: 20px; }
-.film-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 20px 22px; }
-.film-item { min-width: 0; margin: 0; }
-.film-item video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: radial-gradient(ellipse at 50% 35%, #38342e, #0d0d0d 72%); border: 1px solid rgba(201,170,123,0.22); border-radius: 10px; }
-.film-item figcaption { padding-top: 8px; color: #9e9589; font-size: 0.65rem; letter-spacing: 0.08em; text-align: center; }
-.store-badge img { height: 42px; width: auto; border-radius: 10px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.grid-stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-.sticker-card { background: #1a1a1a; border: 1px solid rgba(230,226,218,0.08); padding: 24px 20px; transition: 0.2s; }
-.sticker-card:hover { border-color: rgba(201,170,123,0.4); }
-.sticker-icon { width: 70px; height: 70px; border-radius: 18px; margin-bottom: 16px; object-fit: cover; }
-.sticker-name-zh { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
-.sticker-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 8px; line-height: 1.4; }
-.sticker-desc { font-size: 0.8rem; color: #b8b0a2; line-height: 1.55; margin-bottom: 16px; }
-.curator-block { background: #161616; border: 1px solid rgba(230,226,218,0.06); padding: 60px 56px; margin: 40px 0 80px; }
-.curator-inner { max-width: 980px; margin: 0 auto; }
-.curator-text { font-size: 1rem; line-height: 1.8; color: #d4cdc0; margin-bottom: 24px; white-space: pre-line; }
-.curator-measure {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: clamp(2.5rem, 7vw, 5rem);
-    margin: 48px 0 0;
-    padding: 40px 0 36px;
-    border-top: 1px solid rgba(201,170,123,0.28);
-    border-bottom: 1px solid rgba(230,226,218,0.08);
-}
-.measure-item {
-    text-align: center;
-    min-width: 5.5rem;
-}
-.measure-item .stat-number {
-    font-size: 1.85rem;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.4rem;
-}
-.measure-item .stat-item {
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #8a8074;
-}
-.curated-list { margin: 36px 0 0; padding-top: 8px; border-top: none; }
-.list-grid { display: flex; flex-direction: column; gap: 24px; }
-.list-item { display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid rgba(230,226,218,0.06); padding-bottom: 20px; }
-.list-role { width: 210px; font-size: 0.8rem; font-weight: 500; color: #c9aa7b; letter-spacing: 1px; }
-.list-detail { flex: 1; font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; }
-.list-detail span { display: inline-block; margin-right: 10px; }
-.list-note { margin-top: 28px; font-size: 0.7rem; color: #7e6f5e; text-align: right; }
-.contact-area { text-align: center; padding: 48px 0; border-top: 1px solid rgba(230,226,218,0.1); margin: 40px 0 32px; }
-.contact-email-link { display: inline-block; background: transparent; border: 1px solid #c9aa7b; padding: 12px 36px; font-size: 0.8rem; letter-spacing: 2px; color: #c9aa7b; text-decoration: none; transition: 0.2s; border-radius: 40px; }
-.contact-email-link:hover { background: #c9aa7b; color: #121212; }
-.contact-note { margin-top: 16px; font-size: 0.7rem; color: #9e9589; }
-.contact-linkedin {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 24px;
-    color: #9e9589;
-    text-decoration: none;
-    transition: color 0.2s, transform 0.2s;
-}
-.contact-linkedin:hover {
-    color: #c9aa7b;
-    transform: translateY(-1px);
-}
-.contact-linkedin svg { display: block; }
-.privacy-footer { text-align: center; margin-top: 16px; padding-bottom: 32px; }
-.privacy-link { color: #9e9589; text-decoration: none; font-size: 0.7rem; border-bottom: 1px dashed rgba(201,170,123,0.4); }
-footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a6258; border-top: 1px solid rgba(230,226,218,0.08); }
-@media (max-width: 1024px) {
-    .container { padding: 0 32px; }
-    .grid-3 { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .grid-4, .grid-stickers { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .portrait-frame { width: 152px; height: 152px; }
-    .name-title h1 { font-size: 2.45rem; }
-}
-@media (max-width: 780px) {
-    .container { padding: 0 24px; }
-    .nav-bar { gap: 1.25rem; justify-content: flex-end; }
-    .nav-menu { gap: 1.25rem; }
-    .nav-link { font-size: 0.7rem; letter-spacing: 1.5px; }
-    .lang-btn { font-size: 0.62rem; }
-    .lang-divider { font-size: 0.58rem; }
-    .hero { padding: 56px 0 40px; }
-    .hero-photo { text-align: center; margin-bottom: 1.85rem; }
-    .portrait-frame { width: 132px; height: 132px; margin: 0 auto; }
-    .hero-slogan { font-size: 0.88rem; letter-spacing: 0.24em; }
-    .hero-rule { margin-top: 1.35rem; }
-    .name-title { text-align: center; margin-bottom: 1.1rem; }
-    .title-role { text-align: center; font-size: 0.7rem; }
-    .hero-desc { text-align: left; font-size: 0.9rem; margin-top: 1.5rem; }
-    .stat-row { justify-content: center; gap: 2rem; }
-    .stat-number { font-size: 1.3rem; }
-    .section-header { margin: 50px 0 28px; scroll-margin-top: 80px; }
-    .hero + .section-header { margin-top: 56px; }
-    .section-header h2 { font-size: 1.2rem; }
-    .curator-head { margin: 50px 0 24px; scroll-margin-top: 80px; }
-    .curator-head h3 { font-size: 1.4rem; text-align: center; }
-    .curator-head .sub { text-align: center; font-size: 0.65rem; }
-    .grid-3, .grid-4, .grid-stickers { grid-template-columns: 1fr; }
-    .curator-block { padding: 32px 24px; }
-    .curator-text { font-size: 0.9rem; }
-    .curator-measure { gap: 1.75rem; padding: 32px 0 28px; margin-top: 36px; }
-    .measure-item .stat-number { font-size: 1.45rem; }
-    .measure-item .stat-item { font-size: 0.6rem; letter-spacing: 0.1em; }
-    .list-role { width: 100%; font-size: 0.75rem; }
-    .list-detail { font-size: 0.8rem; }
-    .list-item { gap: 12px; }
-    .work-title { font-size: 1.15rem; }
-    .film-gallery { gap: 9px; padding: 0 16px 18px; }
-    .film-item figcaption { font-size: 0.6rem; }
-    .work-desc { font-size: 0.8rem; }
-    .sticker-name-zh { font-size: 0.9rem; }
-    .sticker-sub { font-size: 0.65rem; }
-    .sticker-desc { font-size: 0.75rem; }
-    .contact-email-link { font-size: 0.75rem; padding: 10px 28px; }
-    .privacy-link { font-size: 0.65rem; }
-    footer { font-size: 0.65rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">作品</a>
 <nav class="navbar">
     <div class="container nav-bar">
+        <a class="nav-monogram" href="/zh-cn/" aria-label="Ansel Bi">AB<span>.</span></a>
         <div class="nav-menu">
-            <a href="#apps-title" class="nav-link">作品</a>
-            <a href="#stickers-title" class="nav-link">贴图</a>
-            <a href="#curator-title" class="nav-link">策展</a>
+            <a href="#work" class="nav-link">作品</a>
+            <a href="#services" class="nav-link">服务</a>
+            <a href="#about" class="nav-link">关于</a>
+            <a href="#contact" class="nav-link nav-contact">联系 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="lang-switch">
-            <a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a><span class="lang-divider">/</span>
-            <a href="/zh-cn/" class="lang-btn active" hreflang="zh-Hans">簡中</a><span class="lang-divider">/</span>
-            <a href="/en/" class="lang-btn" hreflang="en">EN</a><span class="lang-divider">/</span>
-            <a href="/ja/" class="lang-btn" hreflang="ja">日本語</a><span class="lang-divider">/</span>
+        <div class="lang-switch" aria-label="Language">
+            <a href="/zh-tw/" class="lang-btn" hreflang="zh-Hant">繁中</a>
+            <a href="/zh-cn/" class="lang-btn active" hreflang="zh-Hans" aria-current="page">簡中</a>
+            <a href="/en/" class="lang-btn" hreflang="en">EN</a>
+            <a href="/ja/" class="lang-btn" hreflang="ja">日本語</a>
             <a href="/ko/" class="lang-btn" hreflang="ko">한국어</a>
         </div>
     </div>
 </nav>
 
-<main>
+<main id="main-content">
     <div class="container">
-        <div class="hero">
-            <div class="hero-photo">
-                <div class="portrait-frame">
-                    <img src="/images/ansel_portrait.png?v=bb7b52c2" alt="Ansel Bi">
-                </div>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span>独立数字产品工作室</p>
+                <h1 id="hero-title">把想法，做成真正有人使用的产品。</h1>
+                <p class="hero-intro">我是毕弘伟 Ansel，独立 iOS 开发者与数字产品设计者。从产品定位、界面体验到上架部署，我以 AI 协作工作流打造能持续运行的产品。</p>
+                <div class="hero-actions"><a class="button button-primary" href="#work">探索作品 <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#contact">洽谈合作 <span aria-hidden="true">↗</span></a></div>
+                <div class="hero-proof"><span>3 款 App 已上架</span><span>5 种语系网站</span><span>设计到部署</span></div>
             </div>
-            <div class="name-title">
-                <h1><span class="chinese-name">毕弘伟</span> <span class="name-en">Ansel Bi</span></h1>
-            </div>
-            <div class="hero-epigraph">
-                <p class="hero-slogan">闻而后作</p>
-                <div class="hero-rule" aria-hidden="true"></div>
-            </div>
-        </div>
+            <div class="hero-visual"><div class="portrait-frame"><img src="/images/ansel_portrait.png?v=bb7b52c2" alt="Ansel Bi" fetchpriority="high"></div><div class="portrait-note"><span>ANSEL BI</span><span>独立数字产品工作室</span></div><div class="floating-app floating-app-one"><img src="/images/ProfitFairy_icon.png" alt="ProfitFairy"><span>ProfitFairy</span></div><div class="floating-app floating-app-two"><img src="/images/RubyDays_icon.png?v=834c3040" alt="RubyDays"><span>RubyDays</span></div><div class="visual-orbit" aria-hidden="true"></div></div>
+        </section>
 
-        <div id="apps-title" class="section-header">
-            <h2>原创应用</h2>
-        </div>
-        <div class="grid-3">
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">ProfitFairy 毛利率和定价计算器</div><div class="work-sub">成本、售价、折扣、平台费与净利润试算</div><div class="work-desc">给一个人或两三个人小团队的定价决策工具。报价前先看清真实毛利，把成本、售价、折扣、平台费、运费与税务收进同一张全景图。三栏联动试算，支持正向与逆向定价。内置成本分析与高清长图导出，历史记录完整保存。依装置地区采用熟悉的数字格式，例如 12,345.67。五语系界面，摊商、店面、接案与小团队都能用。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 01"><source src="/images/app-films/profitfairy-haggle.mp4" type="video/mp4"></video><figcaption>ProfitFairy 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 02"><source src="/images/app-films/profitfairy-01.mp4" type="video/mp4"></video><figcaption>ProfitFairy 02</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 03"><source src="/images/app-films/profitfairy-02.mp4" type="video/mp4"></video><figcaption>ProfitFairy 03</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 04"><source src="/images/app-films/profitfairy-holiday.mp4" type="video/mp4"></video><figcaption>ProfitFairy 04</figcaption></figure></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/RubyDays_icon.png?v=834c3040" alt="小主日记：老中医月事养生手札"></div><div class="card-info"><div class="work-title">小主日记：老中医月事养生手札</div><div class="work-sub">看古籍，读节奏，愿天下女子皆得自在</div><div class="work-desc">周期与备孕月历、可上锁手札，以及依周期阶段呈现的养生阁典藏。记录经期、推算排卵与安全期，图表与提醒助你从容规划。养生阁融汇《黄帝内经》《本草纲目》《傅青主女科》《针灸甲乙经》精要，依经期阶段整理起居、典籍饮食、情绪与日常读物。资料存于本机，可选 iCloud 私密同步。文字搭配瞬间照片，Face ID 守护个人内容。古籍摘录仅供日常阅读参考。全程无广告。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="RubyDays 01"><source src="/images/app-films/rubydays-01.mp4" type="video/mp4"></video><figcaption>RubyDays 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="RubyDays 02"><source src="/images/app-films/rubydays-02.mp4" type="video/mp4"></video><figcaption>RubyDays 02</figcaption></figure></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="艾奥斯海"></div><div class="card-info"><div class="work-title">艾奥斯海</div><div class="work-sub">合并潮印，唤醒女神</div><div class="work-desc">在艾奥斯海乘风启航。滑动合并潮印，唤醒三十七位女神，打捞深渊记忆。三大入口涵盖经典合并关卡、深渊记忆轻松小游戏，以及女神法典图鉴收集。海洋主题视觉与治愈氛围，适合碎片时间。Game Center 成就与每日试炼，五语系界面持续更新。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="AIOS Sea 01"><source src="/images/app-films/aios-sea-merge.mp4" type="video/mp4"></video><figcaption>AIOS Sea 01</figcaption></figure></div></div>
-        </div>
+        <section class="work-section section-block" id="work" aria-labelledby="work-title">
+            <div class="section-heading"><div><p class="eyebrow">精选作品</p><h2 id="work-title">从真实产品，认识我的工作方式。</h2></div><p>每个案例都包含已上架产品、实际界面，以及从构想到交付的完整经验。</p></div>
+            <article class="product-case" id="profitfairy">
+    <div class="case-topline"><span>01</span><span>精选作品</span><span class="case-topline-rule"></span><img src="/images/ProfitFairy_icon.png" alt="" loading="lazy"></div>
+    <div class="case-copy"><div><p class="eyebrow">主画面精选</p><h3>ProfitFairy 毛利率和定价计算器</h3></div><div class="case-summary"><p>为个人卖家与小型团队打造的定价工具。把成本、折扣、平台费与税务放在同一个清晰的试算流程里。</p><ul class="feature-list"><li>正向与逆向定价</li><li>成本与平台费分析</li><li>五语系界面</li></ul><div class="case-actions"><a class="text-link" href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener">在 App Store 查看 <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=ProfitFairy%20%E6%AF%9B%E5%88%A9%E7%8E%87%E5%92%8C%E5%AE%9A%E4%BB%B7%E8%AE%A1%E7%AE%97%E5%99%A8">获取帮助 <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="screen-rail" aria-label="主画面精选"><figure class="screen-frame"><img src="/images/app-screens/profitfairy/zh-Hans/01.jpg" alt="应用程序画面 01" loading="lazy" decoding="async"><figcaption>01</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/profitfairy/zh-Hans/02.jpg" alt="应用程序画面 02" loading="lazy" decoding="async"><figcaption>02</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/profitfairy/zh-Hans/03.jpg" alt="应用程序画面 03" loading="lazy" decoding="async"><figcaption>03</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/profitfairy/zh-Hans/04.jpg" alt="应用程序画面 04" loading="lazy" decoding="async"><figcaption>04</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/profitfairy/zh-Hans/05.jpg" alt="应用程序画面 05" loading="lazy" decoding="async"><figcaption>05</figcaption></figure></div>
+    <details class="film-details"><summary>产品短片</summary><div class="film-gallery"><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 01"><source src="/images/app-films/profitfairy-haggle.mp4" type="video/mp4"></video><figcaption>产品短片 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 02"><source src="/images/app-films/profitfairy-01.mp4" type="video/mp4"></video><figcaption>产品短片 02</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 03"><source src="/images/app-films/profitfairy-02.mp4" type="video/mp4"></video><figcaption>产品短片 03</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 04"><source src="/images/app-films/profitfairy-holiday.mp4" type="video/mp4"></video><figcaption>产品短片 04</figcaption></figure></div></details>
+  </article><article class="product-case product-case-dark" id="rubydays">
+    <div class="case-topline"><span>02</span><span>精选作品</span><span class="case-topline-rule"></span><img src="/images/RubyDays_icon.png?v=834c3040" alt="" loading="lazy"></div>
+    <div class="case-copy"><div><p class="eyebrow">主画面精选</p><h3>小主日记：老中医月事养生手札</h3></div><div class="case-summary"><p>将经期记录、周期日历、私密手札与典籍养生内容，整理成温柔而完整的日常体验。</p><ul class="feature-list"><li>周期与备孕日历</li><li>Face ID 私密手札</li><li>Apple Watch 同步体验</li></ul><div class="case-actions"><a class="text-link" href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener">在 App Store 查看 <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=%E5%B0%8F%E4%B8%BB%E6%97%A5%E8%AE%B0%EF%BC%9A%E8%80%81%E4%B8%AD%E5%8C%BB%E6%9C%88%E4%BA%8B%E5%85%BB%E7%94%9F%E6%89%8B%E6%9C%AD">获取帮助 <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="screen-rail" aria-label="主画面精选"><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/iphone/01.jpg" alt="应用程序画面 01" loading="lazy" decoding="async"><figcaption>01</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/iphone/02.jpg" alt="应用程序画面 02" loading="lazy" decoding="async"><figcaption>02</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/iphone/03.jpg" alt="应用程序画面 03" loading="lazy" decoding="async"><figcaption>03</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/iphone/04.jpg" alt="应用程序画面 04" loading="lazy" decoding="async"><figcaption>04</figcaption></figure></div>
+    <details class="film-details"><summary>产品短片</summary><div class="film-gallery"><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 01"><source src="/images/app-films/rubydays-01.mp4" type="video/mp4"></video><figcaption>产品短片 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 02"><source src="/images/app-films/rubydays-02.mp4" type="video/mp4"></video><figcaption>产品短片 02</figcaption></figure></div></details>
+  </article><article class="product-case" id="aios">
+    <div class="case-topline"><span>03</span><span>精选作品</span><span class="case-topline-rule"></span><img src="/images/AIOS_icon.png?v=9cfe6de2" alt="" loading="lazy"></div>
+    <div class="case-copy"><div><p class="eyebrow">主画面精选</p><h3>艾奥斯海</h3></div><div class="case-summary"><p>以海洋神话为灵感的合并解谜游戏。通过清晰的关卡节奏、女神图鉴与完整视觉世界，陪玩家逐步探索。</p><ul class="feature-list"><li>合并解谜关卡</li><li>女神图鉴收集</li><li>iPhone 与 iPad</li></ul><div class="case-actions"><a class="text-link" href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener">在 App Store 查看 <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=%E8%89%BE%E5%A5%A5%E6%96%AF%E6%B5%B7">获取帮助 <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="screen-rail" aria-label="主画面精选"><figure class="screen-frame"><img src="/images/app-screens/aios/01.jpg" alt="应用程序画面 01" loading="lazy" decoding="async"><figcaption>01</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/aios/02.jpg" alt="应用程序画面 02" loading="lazy" decoding="async"><figcaption>02</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/aios/03.jpg" alt="应用程序画面 03" loading="lazy" decoding="async"><figcaption>03</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/aios/04.jpg" alt="应用程序画面 04" loading="lazy" decoding="async"><figcaption>04</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/aios/05.jpg" alt="应用程序画面 05" loading="lazy" decoding="async"><figcaption>05</figcaption></figure></div>
+    <details class="film-details"><summary>产品短片</summary><div class="film-gallery"><figure class="film-item"><video controls playsinline preload="none" aria-label="产品短片 01"><source src="/images/app-films/aios-sea-merge.mp4" type="video/mp4"></video><figcaption>产品短片 01</figcaption></figure></div></details>
+  </article>
+            <section class="watch-feature" aria-labelledby="watch-title"><div class="watch-copy"><p class="eyebrow">iPhone 与 Apple Watch</p><h3 id="watch-title">小主日记，把每日照护带到腕上。</h3><p>从手腕查看今日周期状态与日常提醒，搭配 iPhone 上的日历、手札和养生阁，形成完整的个人照护体验。</p><a class="text-link" href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener">在 App Store 查看 <span aria-hidden="true">↗</span></a></div><div class="watch-rail"><div class="screen-rail" aria-label="Apple Watch 画面"><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/watch/01.jpg" alt="应用程序画面 01" loading="lazy" decoding="async"><figcaption>01</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/watch/02.jpg" alt="应用程序画面 02" loading="lazy" decoding="async"><figcaption>02</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/watch/03.jpg" alt="应用程序画面 03" loading="lazy" decoding="async"><figcaption>03</figcaption></figure><figure class="screen-frame"><img src="/images/app-screens/rubydays/zh-Hans/watch/04.jpg" alt="应用程序画面 04" loading="lazy" decoding="async"><figcaption>04</figcaption></figure></div></div></section>
+        </section>
 
-        <div id="stickers-title" class="section-header">
-            <h2>iMessage 贴图</h2>
-        </div>
-        <div class="grid-stickers">
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_icon.png" alt="Taiwan Shiba"><div class="sticker-name-zh">台客柴：江湖日常</div><div class="sticker-sub">蓝白拖＋复古安全帽＋超派口头禅，看起来很凶其实超北烂</div><div class="sticker-desc">聊天没话题？那是因为你少了一只「台客柴」！本系列收录江湖吐槽神句与爆笑表情，专门对付已读不回、需要被狠呛的朋友。从蓝白拖到复古安全帽，超派口头禅俗搁有力，台到没朋友。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_daily_icon.png" alt="Taiwan Shiba Daily"><div class="sticker-name-zh">台客柴：日常篇</div><div class="sticker-sub">蓝白拖+复古安全帽，无字纯图40张</div><div class="sticker-desc">聊天室缺一位狠角色吗。台客柴日常篇来了。四十张纯图无字贴纸，蓝白拖和复古安全帽，超派表情一次收齐。没有台词绑死你，已读不回、朋友北烂、群组失控，用一张贴纸就把心情喊出来。深浅色聊天背景都清楚。爱台味爱柴犬的你，这包会天天开。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6783024876" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-1_icon.png" alt="MeowCAT-1"><div class="sticker-name-zh">MeowCAT-1: 办公室猫爪</div><div class="sticker-sub">你的每日可爱剂量 / Your Daily Dose of Cuteness</div><div class="sticker-desc">踏入办公室日常！冒雨通勤、KPI 奋战，每个瞬间变得可爱又共鸣。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-2_icon.png" alt="MeowCAT-2"><div class="sticker-name-zh">MeowCAT-2: 职场崩溃日记</div><div class="sticker-sub">嚣张不改，崩溃常来 / Sassy &amp; Stressed-out</div><div class="sticker-desc">收件箱九头蛇、老板紧急要求，办公猫魂压力山大，呛辣态度陪你度过崩溃日常。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-3_icon.png" alt="MeowCAT-3"><div class="sticker-name-zh">MeowCAT-3: 隔间喵趣</div><div class="sticker-sub">用一声喵，说一切 / Say It with a Meow</div><div class="sticker-desc">无限会议、键盘旁困倦小猫，肉球击掌庆祝成功，毛茸茸伙伴疗愈日常。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-        </div>
+        <section class="services-section section-block" id="services" aria-labelledby="services-title"><div class="section-heading"><div><p class="eyebrow">合作服务</p><h2 id="services-title">从第一个想法，到真正上线。</h2></div><p>以精简的协作流程，将产品策略、视觉体验与实际开发串联起来。</p></div><div class="service-grid"><article class="service-card"><span class="service-index">01</span><h3>iOS App 开发与上架</h3><p>以 Xcode、AI 协作与 Fastlane，完成产品规划、界面实现、内购接入与 App Store 发布。</p><div class="service-tags"><span>产品规划</span><span>iOS 开发</span><span>App Store</span></div></article><article class="service-card"><span class="service-index">02</span><h3>品牌网站与多语系网站</h3><p>设计并构建快速、易维护的品牌网站，连接 GitHub 与 Cloudflare Pages 完成预览及正式部署。</p><div class="service-tags"><span>网站设计</span><span>五语系</span><span>Cloudflare</span></div></article><article class="service-card"><span class="service-index">03</span><h3>AI 工作流与部署自动化</h3><p>梳理重复的开发与交付工作，整合 AI 工具、脚本和发布流程，让小团队也能稳定推出产品。</p><div class="service-tags"><span>AI 协作</span><span>Fastlane</span><span>自动化</span></div></article></div></section>
 
-        <div id="curator-title" class="curator-head">
-            <h3>聆听，然后共振</h3>
-            <div class="sub">策展笔记 · 从展场到屏幕</div>
-        </div>
-        <div class="curator-block">
-            <div class="curator-inner">
-                <div class="curator-text">策展是一条长河
+        <section class="process-section section-block" aria-labelledby="process-title"><div class="section-heading"><div><p class="eyebrow">合作流程</p><h2 id="process-title">每一步都看得见进度。</h2></div></div><div class="process-grid"><article class="process-step"><span>01</span><h3>明确目标</h3><p>确认用户、需求、时程与成功条件。</p></article><article class="process-step"><span>02</span><h3>规划体验</h3><p>整理功能优先级，定义信息架构与视觉方向。</p></article><article class="process-step"><span>03</span><h3>构建交付</h3><p>以短周期完成实现，持续展示可操作成果。</p></article><article class="process-step"><span>04</span><h3>部署维护</h3><p>协助上架或上线，整理后续维护与扩展方式。</p></article></div></section>
 
-学会的不是如何展示
-而是如何聆听
-聆听作品自身的语言
-聆听空间的呼吸
-聆听观者沉默的凝视
+        <section class="about-section section-block" id="about" aria-labelledby="about-title"><div class="about-mark" aria-hidden="true">AB</div><div class="about-copy"><p class="eyebrow">策展思维，落实在数字产品里</p><h2 id="about-title">先聆听，再打造值得留下的体验。</h2><p>在成为独立开发者之前，我曾长期策划当代艺术展览。策展训练让我重视画面节奏、信息层次和观者感受。我将这套方法带进 App 与网站，兼顾美感、易用性和实际交付。</p><div class="about-stats"><span>15 年以上策展经验</span><span>近 60 场展览</span><span>3 款独立上架 App</span></div></div></section>
 
-真正的展览
-是让这三者找到共振的频率</div>
-                <div class="curator-text">后来
-这份聆听被带进数字世界
+        <section class="more-section section-block" aria-labelledby="more-title"><div class="section-heading"><div><p class="eyebrow">延伸作品</p><h2 id="more-title">iMessage 贴图系列</h2></div></div><div class="sticker-list"><a class="sticker-item" href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/shiba_icon.png" alt="" loading="lazy"><span>台客柴：江湖日常</span><span class="sticker-arrow" aria-hidden="true">↗</span></a><a class="sticker-item" href="https://apps.apple.com/app/id6783024876" target="_blank" rel="noopener"><img src="/images/shiba_daily_icon.png" alt="" loading="lazy"><span>台客柴：日常篇</span><span class="sticker-arrow" aria-hidden="true">↗</span></a><a class="sticker-item" href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/MeowCAT-1_icon.png" alt="" loading="lazy"><span>MeowCAT 办公室猫爪</span><span class="sticker-arrow" aria-hidden="true">↗</span></a><a class="sticker-item" href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/MeowCAT-2_icon.png" alt="" loading="lazy"><span>MeowCAT 职场崩溃日记</span><span class="sticker-arrow" aria-hidden="true">↗</span></a><a class="sticker-item" href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/MeowCAT-3_icon.png" alt="" loading="lazy"><span>MeowCAT 隔间喵趣</span><span class="sticker-arrow" aria-hidden="true">↗</span></a></div></section>
 
-每一个App 每一款贴图
-都不再只是单方面的设计
-像从前聆听作品那样
-聆听每一个使用者的声音
-他们的想法 困惑 期盼
-一点一滴渗进代码里
+        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">开始合作</p><h2 id="contact-title">正在规划产品，或想让构想真正上线？</h2><p>告诉我你的目标、时程和目前的挑战，我们可以从一次对谈开始。</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com">通过电子邮件洽谈 <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://x.com/Ans1LBi" target="_blank" rel="noopener" aria-label="Email 或 X 联系 Ansel Bi">在 X 关注我 <span aria-hidden="true">↗</span></a></div></section>
 
-这些全是使用者与独立开发者的我共同完成的形状
-而我从来不是那个单独塑造氛围的人
-只是试着站在不同的位置上
-去感受 去揣摩 去共振
-正是这种未知
-让创作有了温柔的可能
-
-它们不是被封装的成品
-而是等待被聆听 被共鸣 被一起完成的
-
-策展如此
-数字商品亦是如此
-
-永不落幕</div>
-                <div class="curator-measure">
-                    <div class="measure-item">
-                        <div class="stat-number">15+</div>
-                        <div class="stat-item">年策展经历</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">≈60</div>
-                        <div class="stat-item">场展览策划</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">4</div>
-                        <div class="stat-item">大洲足迹</div>
-                    </div>
-                </div>
-                <div class="curated-list">
-                    <div class="list-grid">
-                        <div class="list-item"><div class="list-role">个展策划 / Solo Exhibitions</div><div class="list-detail">足迹横跨亚洲、欧洲、美洲、澳洲，为多位艺术家策划个人展览</div></div>
-                        <div class="list-item"><div class="list-role">联展统筹 / Group Shows</div><div class="list-detail">统筹主题性联展，梳理群体创作中的对话脉络</div></div>
-                        <div class="list-item"><div class="list-role">艺术博览会 / Art Fairs</div><div class="list-detail"><span>诸如 </span><span>ArtExpo New York / 纽约艺术博览会 </span><span>Art Shopping – Carrousel du Louvre / 法国巴黎罗浮宫卡鲁塞尔艺术博览会 </span><span>Art Taipei / 台北艺术博览会 </span><span>AArt Shanghai / 上海城市艺术博览会 </span><span> 等</span></div></div>
-                        <div class="list-item"><div class="list-role">艺术顾问 / Art Advisor</div><div class="list-detail">私人美术馆顾问、藏家与艺术机构策展咨询</div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="contact-area">
-            <a href="mailto:hi@anselbi.com" class="contact-email-link">聊聊</a>
-            <div class="contact-note">无话不谈 / 反馈 / 有话就说</div>
-        </div>
-
-        <div class="privacy-footer">
-            <a href="/zh-cn/privacy/" class="privacy-link">隐私权政策</a>
-        </div>
+        <div class="privacy-footer"><a href="mailto:hi@anselbi.com">App 支持与合作咨询</a><a href="/zh-cn/privacy/" class="privacy-link">隐私政策</a></div>
     </div>
 </main>
 
 <footer>
-    <div class="container">
-        <p>© 2026 Ansel Bi</p>
+    <div class="container footer-content">
+        <a class="footer-brand" href="/zh-cn/">ANSEL BI<span>.</span></a><p>© 2026 Ansel Bi</p><a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
     </div>
 </footer>
 </body>

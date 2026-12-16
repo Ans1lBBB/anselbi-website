@@ -23,6 +23,7 @@ const OG_LOCALES = {
   ko: "ko_KR",
 };
 const homeContent = require("../content/home");
+const siteContent = require("../content/site");
 const privacyContent = require("../content/privacy");
 const homeCss = fs.readFileSync(path.join(ROOT, "assets/home.css"), "utf8");
 const privacyCss = fs.readFileSync(path.join(ROOT, "assets/privacy.css"), "utf8");
@@ -91,12 +92,39 @@ const appFilms = {
 };
 
 function filmGallery(films, label) {
-  return `<div class="film-gallery" aria-label="${esc(label)}">${films
+  return `<details class="film-details"><summary>${esc(label)}</summary><div class="film-gallery">${films
     .map(
-      ([title, file]) =>
-        `<figure class="film-item"><video controls playsinline preload="none" aria-label="${esc(title)}"><source src="/images/app-films/${file}" type="video/mp4"></video><figcaption>${esc(title)}</figcaption></figure>`
+      ([, file], index) =>
+        `<figure class="film-item"><video controls playsinline preload="none" aria-label="${esc(label)} ${String(index + 1).padStart(2, "0")}"><source src="/images/app-films/${file}" type="video/mp4"></video><figcaption>${esc(label)} ${String(index + 1).padStart(2, "0")}</figcaption></figure>`
+    )
+    .join("")}</div></details>`;
+}
+
+const screenshotLocales = {
+  pf: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "en-US", ja: "ja", ko: "ko" },
+  ruby: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "zh-Hant", ja: "zh-Hant", ko: "zh-Hant" },
+};
+
+function screenshotRail(images, label, alt) {
+  return `<div class="screen-rail" aria-label="${esc(label)}">${images
+    .map(
+      (src, index) =>
+        `<figure class="screen-frame"><img src="${src}" alt="${esc(alt)} ${String(index + 1).padStart(2, "0")}" loading="lazy" decoding="async"><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`
     )
     .join("")}</div>`;
+}
+
+function featureList(items) {
+  return `<ul class="feature-list">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+}
+
+function projectCard({ id, index, icon, title, intro, features, storeUrl, screenPaths, c, s, inverse = false }) {
+  return `<article class="product-case${inverse ? " product-case-dark" : ""}" id="${id}">
+    <div class="case-topline"><span>${String(index).padStart(2, "0")}</span><span>${esc(s.work_eyebrow)}</span><span class="case-topline-rule"></span><img src="${icon}" alt="" loading="lazy"></div>
+    <div class="case-copy"><div><p class="eyebrow">${esc(s.screen_label)}</p><h3>${esc(title)}</h3></div><div class="case-summary"><p>${esc(intro)}</p>${featureList(features)}<div class="case-actions"><a class="text-link" href="${storeUrl}" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=${encodeURIComponent(title)}">${esc(s.support_link)} <span aria-hidden="true">↗</span></a></div></div></div>
+    ${screenshotRail(screenPaths, s.screen_label, s.image_alt)}
+    ${filmGallery(appFilms[id], s.video_label)}
+  </article>`;
 }
 
 function hreflangTags(currentLang, pageType) {
@@ -118,7 +146,7 @@ function hreflangTags(currentLang, pageType) {
     <link rel="canonical" href="${canonical}">`;
 }
 
-function langSwitch(currentLang, pageType) {
+function langSwitch(currentLang, pageType, compact = false) {
   const content = pageType === "home" ? homeContent : privacyContent;
   const paths = LANGS.map((lang) => ({
     lang,
@@ -130,8 +158,9 @@ function langSwitch(currentLang, pageType) {
   return paths
     .map((item, i) => {
       const active = item.lang === currentLang ? " active" : "";
-      const divider = i < paths.length - 1 ? '<span class="lang-divider">/</span>' : "";
-      return `<a href="${item.href}" class="lang-btn${active}" hreflang="${item.hreflang}">${item.label}</a>${divider}`;
+      const current = compact && active ? ' aria-current="page"' : "";
+      const divider = !compact && i < paths.length - 1 ? '<span class="lang-divider">/</span>' : "";
+      return `<a href="${item.href}" class="lang-btn${active}" hreflang="${item.hreflang}"${current}>${item.label}</a>${divider}`;
     })
     .join("\n            ");
 }
@@ -145,21 +174,54 @@ function nameHeading(c) {
 
 function buildHome(lang, c) {
   const privacyPath = privacyContent[lang].path;
+  const s = siteContent[lang];
+  const pfLocale = screenshotLocales.pf[lang];
+  const rubyLocale = screenshotLocales.ruby[lang];
+  const pfScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/profitfairy/${pfLocale}/${n}.jpg`);
+  const rubyScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/iphone/${n}.jpg`);
+  const aiosScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/aios/${n}.jpg`);
+  const watchScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/watch/${n}.jpg`);
+  const serviceCards = s.services
+    .map(
+      (service, index) =>
+        `<article class="service-card"><span class="service-index">0${index + 1}</span><h3>${esc(service.title)}</h3><p>${esc(service.body)}</p><div class="service-tags">${service.tags.map((tag) => `<span>${esc(tag)}</span>`).join("")}</div></article>`
+    )
+    .join("");
+  const processSteps = s.process
+    .map(
+      (step, index) =>
+        `<article class="process-step"><span>0${index + 1}</span><h3>${esc(step.title)}</h3><p>${esc(step.body)}</p></article>`
+    )
+    .join("");
+  const stickerItems = [
+    ["/images/shiba_icon.png", s.sticker_titles[0], "https://apps.apple.com/app/id6761126835"],
+    ["/images/shiba_daily_icon.png", s.sticker_titles[1], `https://apps.apple.com/app/id${esc(c.shiba_daily_app_id)}`],
+    ["/images/MeowCAT-1_icon.png", s.sticker_titles[2], "https://apps.apple.com/app/id6755613138"],
+    ["/images/MeowCAT-2_icon.png", s.sticker_titles[3], "https://apps.apple.com/app/id6755665538"],
+    ["/images/MeowCAT-3_icon.png", s.sticker_titles[4], "https://apps.apple.com/app/id6755676294"],
+  ]
+    .map(([icon, title, url]) => `<a class="sticker-item" href="${url}" target="_blank" rel="noopener"><img src="${icon}" alt="" loading="lazy"><span>${esc(title)}</span><span class="sticker-arrow" aria-hidden="true">↗</span></a>`)
+    .join("");
+  const appCases = [
+    projectCard({ id: "profitfairy", index: 1, icon: "/images/ProfitFairy_icon.png", title: c.pf_title, intro: s.pf_intro, features: s.pf_features, storeUrl: "https://apps.apple.com/app/id6740332215", screenPaths: pfScreens, c, s }),
+    projectCard({ id: "rubydays", index: 2, icon: rubyIconSrc, title: c.ruby_title, intro: s.ruby_intro, features: s.ruby_features, storeUrl: "https://apps.apple.com/app/id6752606069", screenPaths: rubyScreens, c, s, inverse: true }),
+    projectCard({ id: "aios", index: 3, icon: aiosIconSrc, title: c.aios_title, intro: s.aios_intro, features: s.aios_features, storeUrl: "https://apps.apple.com/app/id6745821288", screenPaths: aiosScreens, c, s }),
+  ].join("");
   return `<!DOCTYPE html>
 <html lang="${c.htmlLang}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>${esc(c.title)}</title>
-    <meta name="description" content="${esc(c.description)}">
+    <meta name="description" content="${esc(s.hero_intro)}">
     <meta name="keywords" content="${esc(c.keywords)}">
 ${hreflangTags(lang, "home")}
     <meta property="og:type" content="website">
     <meta property="og:url" content="${SITE}${c.path}">
     <meta property="og:title" content="${esc(c.title)}">
-    <meta property="og:description" content="${esc(c.description)}">
+    <meta property="og:description" content="${esc(s.hero_intro)}">
     <meta property="og:locale" content="${OG_LOCALES[lang]}">
-    <meta property="og:image" content="${SITE}/apple-touch-icon.png">
+    <meta property="og:image" content="${SITE}/images/ansel_portrait.png">
     <meta name="twitter:card" content="summary">
 ${faviconHead}
 ${analyticsHead}
@@ -167,103 +229,58 @@ ${analyticsHead}
     <style>${homeCss}</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">${esc(s.nav_work)}</a>
 <nav class="navbar">
     <div class="container nav-bar">
+        <a class="nav-monogram" href="${c.path}" aria-label="Ansel Bi">AB<span>.</span></a>
         <div class="nav-menu">
-            <a href="#apps-title" class="nav-link">${esc(c.nav_works)}</a>
-            <a href="#stickers-title" class="nav-link">${esc(c.nav_stickers)}</a>
-            <a href="#curator-title" class="nav-link">${esc(c.nav_curator)}</a>
+            <a href="#work" class="nav-link">${esc(s.nav_work)}</a>
+            <a href="#services" class="nav-link">${esc(s.nav_services)}</a>
+            <a href="#about" class="nav-link">${esc(s.nav_about)}</a>
+            <a href="#contact" class="nav-link nav-contact">${esc(s.nav_contact)} <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="lang-switch">
-            ${langSwitch(lang, "home")}
+        <div class="lang-switch" aria-label="Language">
+            ${langSwitch(lang, "home", true)}
         </div>
     </div>
 </nav>
 
-<main>
+<main id="main-content">
     <div class="container">
-        <div class="hero">
-            <div class="hero-photo">
-                <div class="portrait-frame">
-                    <img src="${portraitSrc}" alt="Ansel Bi">
-                </div>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span>${esc(s.hero_eyebrow)}</p>
+                <h1 id="hero-title">${esc(s.hero_title)}</h1>
+                <p class="hero-intro">${esc(s.hero_intro)}</p>
+                <div class="hero-actions"><a class="button button-primary" href="#work">${esc(s.hero_primary)} <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#contact">${esc(s.hero_secondary)} <span aria-hidden="true">↗</span></a></div>
+                <div class="hero-proof"><span>${esc(s.proof_one)}</span><span>${esc(s.proof_two)}</span><span>${esc(s.proof_three)}</span></div>
             </div>
-            <div class="name-title">
-                ${nameHeading(c)}
-            </div>
-            <div class="hero-epigraph">
-                <p class="hero-slogan">${esc(c.slogan)}</p>
-                <div class="hero-rule" aria-hidden="true"></div>
-            </div>
-        </div>
+            <div class="hero-visual"><div class="portrait-frame"><img src="${portraitSrc}" alt="Ansel Bi" fetchpriority="high"></div><div class="portrait-note"><span>ANSEL BI</span><span>${esc(s.hero_eyebrow)}</span></div><div class="floating-app floating-app-one"><img src="/images/ProfitFairy_icon.png" alt="ProfitFairy"><span>ProfitFairy</span></div><div class="floating-app floating-app-two"><img src="${rubyIconSrc}" alt="RubyDays"><span>RubyDays</span></div><div class="visual-orbit" aria-hidden="true"></div></div>
+        </section>
 
-        <div id="apps-title" class="section-header">
-            <h2>${esc(c.apps_title)}</h2>
-        </div>
-        <div class="grid-3">
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">${esc(c.pf_title)}</div><div class="work-sub">${esc(c.pf_sub)}</div><div class="work-desc">${esc(c.pf_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.profitfairy, c.film_label)}</div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="${rubyIconSrc}" alt="${esc(c.ruby_title)}"></div><div class="card-info"><div class="work-title">${esc(c.ruby_title)}</div><div class="work-sub">${esc(c.ruby_sub)}</div><div class="work-desc">${esc(c.ruby_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.rubydays, c.film_label)}</div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="${aiosIconSrc}" alt="${esc(c.aios_title)}"></div><div class="card-info"><div class="work-title">${esc(c.aios_title)}</div><div class="work-sub">${esc(c.aios_sub)}</div><div class="work-desc">${esc(c.aios_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.aios, c.film_label)}</div>
-        </div>
+        <section class="work-section section-block" id="work" aria-labelledby="work-title">
+            <div class="section-heading"><div><p class="eyebrow">${esc(s.work_eyebrow)}</p><h2 id="work-title">${esc(s.work_title)}</h2></div><p>${esc(s.work_intro)}</p></div>
+            ${appCases}
+            <section class="watch-feature" aria-labelledby="watch-title"><div class="watch-copy"><p class="eyebrow">${esc(s.watch_eyebrow)}</p><h3 id="watch-title">${esc(s.watch_title)}</h3><p>${esc(s.watch_intro)}</p><a class="text-link" href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a></div><div class="watch-rail">${screenshotRail(watchScreens, s.watch_screen_label, s.image_alt)}</div></section>
+        </section>
 
-        <div id="stickers-title" class="section-header">
-            <h2>${esc(c.sticker_title)}</h2>
-        </div>
-        <div class="grid-stickers">
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_icon.png" alt="Taiwan Shiba"><div class="sticker-name-zh">${esc(c.taiger_name)}</div><div class="sticker-sub">${esc(c.taiger_sub)}</div><div class="sticker-desc">${esc(c.taiger_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6761126835" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/shiba_daily_icon.png" alt="Taiwan Shiba Daily"><div class="sticker-name-zh">${esc(c.shiba_daily_name)}</div><div class="sticker-sub">${esc(c.shiba_daily_sub)}</div><div class="sticker-desc">${esc(c.shiba_daily_desc)}</div>${stickerStoreBadge(c.shiba_daily_app_id)}</div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-1_icon.png" alt="MeowCAT-1"><div class="sticker-name-zh">${esc(c.meow1_name)}</div><div class="sticker-sub">${esc(c.meow1_sub)}</div><div class="sticker-desc">${esc(c.meow1_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755613138" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-2_icon.png" alt="MeowCAT-2"><div class="sticker-name-zh">${esc(c.meow2_name)}</div><div class="sticker-sub">${esc(c.meow2_sub)}</div><div class="sticker-desc">${esc(c.meow2_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755665538" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-            <div class="sticker-card"><img class="sticker-icon" src="/images/MeowCAT-3_icon.png" alt="MeowCAT-3"><div class="sticker-name-zh">${esc(c.meow3_name)}</div><div class="sticker-sub">${esc(c.meow3_sub)}</div><div class="sticker-desc">${esc(c.meow3_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6755676294" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div></div>
-        </div>
+        <section class="services-section section-block" id="services" aria-labelledby="services-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.services_eyebrow)}</p><h2 id="services-title">${esc(s.services_title)}</h2></div><p>${esc(s.services_intro)}</p></div><div class="service-grid">${serviceCards}</div></section>
 
-        <div id="curator-title" class="curator-head">
-            <h3>${esc(c.curator_title)}</h3>
-            <div class="sub">${esc(c.curator_sub)}</div>
-        </div>
-        <div class="curator-block">
-            <div class="curator-inner">
-                <div class="curator-text">${esc(c.curator_p1)}</div>
-                <div class="curator-text">${esc(c.curator_p2)}</div>
-                <div class="curator-measure">
-                    <div class="measure-item">
-                        <div class="stat-number">${esc(c.stat1_num)}</div>
-                        <div class="stat-item">${esc(c.stat1_txt)}</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">${esc(c.stat2_num)}</div>
-                        <div class="stat-item">${esc(c.stat2_txt)}</div>
-                    </div>
-                    <div class="measure-item">
-                        <div class="stat-number">${esc(c.stat3_num)}</div>
-                        <div class="stat-item">${esc(c.stat3_txt)}</div>
-                    </div>
-                </div>
-                <div class="curated-list">
-                    <div class="list-grid">
-                        <div class="list-item"><div class="list-role">${esc(c.expo_role1)}</div><div class="list-detail">${esc(c.expo_detail1)}</div></div>
-                        <div class="list-item"><div class="list-role">${esc(c.expo_role2)}</div><div class="list-detail">${esc(c.expo_detail2)}</div></div>
-                        <div class="list-item"><div class="list-role">${esc(c.expo_role3)}</div><div class="list-detail"><span>${esc(c.expo_fair_note)}</span><span>${esc(c.expo_fair1)}</span><span>${esc(c.expo_fair2)}</span><span>${esc(c.expo_fair3)}</span><span>${esc(c.expo_fair4)}</span><span>${esc(c.expo_fair_more)}</span></div></div>
-                        <div class="list-item"><div class="list-role">${esc(c.expo_role4)}</div><div class="list-detail">${esc(c.expo_detail4)}</div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <section class="process-section section-block" aria-labelledby="process-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.process_eyebrow)}</p><h2 id="process-title">${esc(s.process_title)}</h2></div></div><div class="process-grid">${processSteps}</div></section>
 
-        <div class="contact-area">
-            <a href="mailto:hi@anselbi.com" class="contact-email-link">${esc(c.contact_btn)}</a>
-            <div class="contact-note">${esc(c.contact_note)}</div>
-        </div>
+        <section class="about-section section-block" id="about" aria-labelledby="about-title"><div class="about-mark" aria-hidden="true">AB</div><div class="about-copy"><p class="eyebrow">${esc(s.about_eyebrow)}</p><h2 id="about-title">${esc(s.about_title)}</h2><p>${esc(s.about_body)}</p><div class="about-stats"><span>${esc(s.about_stat_one)}</span><span>${esc(s.about_stat_two)}</span><span>${esc(s.about_stat_three)}</span></div></div></section>
 
-        <div class="privacy-footer">
-            <a href="${privacyPath}" class="privacy-link">${esc(c.privacy_link)}</a>
-        </div>
+        <section class="more-section section-block" aria-labelledby="more-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.more_eyebrow)}</p><h2 id="more-title">${esc(s.more_title)}</h2></div></div><div class="sticker-list">${stickerItems}</div></section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">${esc(s.contact_eyebrow)}</p><h2 id="contact-title">${esc(s.contact_title)}</h2><p>${esc(s.contact_intro)}</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com">${esc(s.contact_email)} <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://x.com/Ans1LBi" target="_blank" rel="noopener" aria-label="${esc(s.contact_label)}">${esc(s.contact_x)} <span aria-hidden="true">↗</span></a></div></section>
+
+        <div class="privacy-footer"><a href="mailto:hi@anselbi.com">${esc(s.footer_support)}</a><a href="${privacyPath}" class="privacy-link">${esc(s.footer_privacy)}</a></div>
     </div>
 </main>
 
 <footer>
-    <div class="container">
-        <p>© 2026 Ansel Bi</p>
+    <div class="container footer-content">
+        <a class="footer-brand" href="${c.path}">ANSEL BI<span>.</span></a><p>© 2026 Ansel Bi</p><a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
     </div>
 </footer>
 </body>
