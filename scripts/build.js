@@ -187,7 +187,7 @@ function buildHome(lang, c) {
   const aiosLocale = screenshotLocales.aios[lang];
   const pfScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/profitfairy/${pfLocale}/${n}.jpg`);
   const rubyScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/iphone/${n}.jpg`);
-  const aiosScreenNames = ["merge", "victory-card", "album", "divinity", "reversi", "jigsaw", "slide-puzzle", "memory", "goddess-select", "tide"];
+  const aiosScreenNames = ["merge", "victory-card", "album", "divinity", "reversi", "jigsaw", "slide-puzzle", "memory", "tide"];
   const aiosScreens = aiosScreenNames.map((name) => `/images/app-screens/aios/${aiosLocale}/${name}.jpg`);
   const watchScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/watch/${n}.jpg`);
   const serviceCards = s.services
