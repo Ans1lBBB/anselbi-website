@@ -103,6 +103,7 @@ function filmGallery(films, label, playLabel) {
 const screenshotLocales = {
   pf: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "en-US", ja: "ja", ko: "ko" },
   ruby: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "zh-Hant", ja: "zh-Hant", ko: "zh-Hant" },
+  aios: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "en-US", ja: "ja", ko: "ko" },
 };
 
 function screenshotRail(images, label, alt, captions = []) {
@@ -182,10 +183,11 @@ function buildHome(lang, c) {
   const s = siteContent[lang];
   const pfLocale = screenshotLocales.pf[lang];
   const rubyLocale = screenshotLocales.ruby[lang];
+  const aiosLocale = screenshotLocales.aios[lang];
   const pfScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/profitfairy/${pfLocale}/${n}.jpg`);
   const rubyScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/iphone/${n}.jpg`);
-  const aiosScreenNames = ["hub", "album", "divinity", "victory-card", "slide-puzzle", "jigsaw", "memory", "reversi", "goddess-select", "tide"];
-  const aiosScreens = aiosScreenNames.map((name) => `/images/app-screens/aios/${name}.jpg`);
+  const aiosScreenNames = ["merge", "victory-card", "album", "divinity", "reversi", "jigsaw", "slide-puzzle", "memory", "goddess-select", "tide"];
+  const aiosScreens = aiosScreenNames.map((name) => `/images/app-screens/aios/${aiosLocale}/${name}.jpg`);
   const watchScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/watch/${n}.jpg`);
   const serviceCards = s.services
     .map(
@@ -228,7 +230,6 @@ ${hreflangTags(lang, "home")}
     <meta property="og:description" content="${esc(s.hero_intro)}">
     <meta property="og:locale" content="${OG_LOCALES[lang]}">
     <meta property="og:image" content="${SITE}/images/ansel_portrait.png">
-    <meta name="twitter:card" content="summary">
 ${faviconHead}
 ${analyticsHead}
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -277,7 +278,7 @@ ${analyticsHead}
 
         <section class="more-section section-block" aria-labelledby="more-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.more_eyebrow)}</p><h2 id="more-title">${esc(s.more_title)}</h2></div></div><div class="sticker-list">${stickerItems}</div></section>
 
-        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">${esc(s.contact_eyebrow)}</p><h2 id="contact-title">${esc(s.contact_title)}</h2><p>${esc(s.contact_intro)}</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com?subject=${encodeURIComponent(s.project_email_subject)}">${esc(s.contact_email)} <span aria-hidden="true">↗</span></a><a class="social-profile-link" href="https://x.com/Ans1LBi" target="_blank" rel="noopener">${esc(s.contact_x)} <span aria-hidden="true">↗</span></a></div></section>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">${esc(s.contact_eyebrow)}</p><h2 id="contact-title">${esc(s.contact_title)}</h2><p>${esc(s.contact_intro)}</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com?subject=${encodeURIComponent(s.project_email_subject)}">${esc(s.contact_email)} <span aria-hidden="true">↗</span></a></div></section>
 
         <div class="privacy-footer"><a href="mailto:hi@anselbi.com?subject=${encodeURIComponent(s.app_support_subject)}">${esc(s.footer_support)}</a><a href="${privacyPath}" class="privacy-link">${esc(s.footer_privacy)}</a></div>
     </div>
@@ -285,7 +286,7 @@ ${analyticsHead}
 
 <footer>
     <div class="container footer-content">
-        <a class="footer-brand" href="${c.path}">ANSEL BI<span>.</span></a><p>© 2026 Ansel Bi</p><a href="https://x.com/Ans1LBi" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+        <a class="footer-brand" href="${c.path}">ANSEL BI<span>.</span></a><p>© 2026 Ansel Bi</p>
     </div>
 </footer>
 </body>

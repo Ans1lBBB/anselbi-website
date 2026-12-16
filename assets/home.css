@@ -141,8 +141,6 @@ html[lang^="zh"] .watch-copy h4, html[lang="ja"] .watch-copy h4, html[lang="ko"]
 .contact-actions { margin-top: 29px; }
 .contact-section .button-primary { color: #20211e; background: #f5eee3; }
 .contact-section .button-primary:hover { background: #fff; }
-.social-profile-link { align-self: center; color: #f5e1d4; font-size: .72rem; text-decoration-color: rgba(245,225,212,.55); text-underline-offset: 4px; }
-.social-profile-link:hover { color: #fff; }
 .button-outline { color: #fffaf1; border-color: rgba(255,250,241,.45); }
 .privacy-footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(32,33,30,.15); }
 .privacy-footer a { color: #77766e; font-size: .62rem; text-decoration: none; }
