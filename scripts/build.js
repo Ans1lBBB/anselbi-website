@@ -91,13 +91,13 @@ const appFilms = {
   aios: [["AIOS Sea 01", "aios-sea-merge.mp4"]],
 };
 
-function filmGallery(films, label) {
-  return `<details class="film-details"><summary>${esc(label)}</summary><div class="film-gallery">${films
+function filmGallery(films, label, playLabel) {
+  return `<section class="film-section" aria-label="${esc(label)}"><div class="film-section-heading"><span>${esc(label)}</span><span>${String(films.length).padStart(2, "0")}</span></div><div class="film-gallery">${films
     .map(
       ([, file], index) =>
-        `<figure class="film-item"><video controls playsinline preload="none" aria-label="${esc(label)} ${String(index + 1).padStart(2, "0")}"><source src="/images/app-films/${file}" type="video/mp4"></video><figcaption>${esc(label)} ${String(index + 1).padStart(2, "0")}</figcaption></figure>`
+        `<figure class="film-item"><div class="film-poster"><video controls playsinline preload="none" poster="/images/app-posters/${file.replace(/\.mp4$/i, ".jpg")}" aria-label="${esc(label)} ${String(index + 1).padStart(2, "0")}"><source src="/images/app-films/${file}" type="video/mp4"></video></div><figcaption>${esc(label)} ${String(index + 1).padStart(2, "0")}</figcaption></figure>`
     )
-    .join("")}</div></details>`;
+    .join("")}</div></section>`;
 }
 
 const screenshotLocales = {
@@ -105,11 +105,11 @@ const screenshotLocales = {
   ruby: { "zh-tw": "zh-Hant", "zh-cn": "zh-Hans", en: "zh-Hant", ja: "zh-Hant", ko: "zh-Hant" },
 };
 
-function screenshotRail(images, label, alt) {
+function screenshotRail(images, label, alt, captions = []) {
   return `<div class="screen-rail" aria-label="${esc(label)}">${images
     .map(
       (src, index) =>
-        `<figure class="screen-frame"><img src="${src}" alt="${esc(alt)} ${String(index + 1).padStart(2, "0")}" loading="lazy" decoding="async"><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`
+        `<figure class="screen-frame"><img src="${src}" alt="${esc(alt)} ${esc(captions[index] || String(index + 1).padStart(2, "0"))}" loading="lazy" decoding="async"><figcaption>${esc(captions[index] || String(index + 1).padStart(2, "0"))}</figcaption></figure>`
     )
     .join("")}</div>`;
 }
@@ -118,12 +118,17 @@ function featureList(items) {
   return `<ul class="feature-list">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
 }
 
-function projectCard({ id, index, icon, title, intro, features, storeUrl, screenPaths, c, s, inverse = false }) {
+function projectCard({ id, index, icon, title, intro, features, storeUrl, screenPaths, screenCaptions = [], watchScreens = [], c, s, inverse = false }) {
+  const supportSubject = encodeURIComponent(`${s.app_support_subject}: ${title}`);
+  const watchCompanion = id === "rubydays"
+    ? `<section class="watch-companion" aria-label="${esc(s.watch_eyebrow)}"><div class="watch-copy"><p class="eyebrow">${esc(s.watch_eyebrow)}</p><h4>${esc(s.watch_title)}</h4><p>${esc(s.watch_intro)}</p><a class="text-link" href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a></div><div class="watch-rail">${screenshotRail(watchScreens, s.watch_screen_label, s.image_alt, s.watch_screens)}</div></section>`
+    : "";
   return `<article class="product-case${inverse ? " product-case-dark" : ""}" id="${id}">
     <div class="case-topline"><span>${String(index).padStart(2, "0")}</span><span>${esc(s.work_eyebrow)}</span><span class="case-topline-rule"></span><img src="${icon}" alt="" loading="lazy"></div>
-    <div class="case-copy"><div><p class="eyebrow">${esc(s.screen_label)}</p><h3>${esc(title)}</h3></div><div class="case-summary"><p>${esc(intro)}</p>${featureList(features)}<div class="case-actions"><a class="text-link" href="${storeUrl}" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=${encodeURIComponent(title)}">${esc(s.support_link)} <span aria-hidden="true">↗</span></a></div></div></div>
-    ${screenshotRail(screenPaths, s.screen_label, s.image_alt)}
-    ${filmGallery(appFilms[id], s.video_label)}
+    <div class="case-copy"><div><p class="eyebrow">${esc(s.screen_label)}</p><h3>${esc(title)}</h3></div><div class="case-summary"><p>${esc(intro)}</p>${featureList(features)}<div class="case-actions"><a class="text-link" href="${storeUrl}" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a><a class="text-link support-link" href="mailto:hi@anselbi.com?subject=${supportSubject}">${esc(s.support_link)} <span aria-hidden="true">↗</span></a></div></div></div>
+${screenshotRail(screenPaths, s.screen_label, s.image_alt, screenCaptions)}
+${watchCompanion}
+${filmGallery(appFilms[id], s.video_label, s.play_video)}
   </article>`;
 }
 
@@ -179,7 +184,8 @@ function buildHome(lang, c) {
   const rubyLocale = screenshotLocales.ruby[lang];
   const pfScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/profitfairy/${pfLocale}/${n}.jpg`);
   const rubyScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/iphone/${n}.jpg`);
-  const aiosScreens = ["01", "02", "03", "04", "05"].map((n) => `/images/app-screens/aios/${n}.jpg`);
+  const aiosScreenNames = ["hub", "album", "divinity", "victory-card", "slide-puzzle", "jigsaw", "memory", "reversi", "goddess-select", "tide"];
+  const aiosScreens = aiosScreenNames.map((name) => `/images/app-screens/aios/${name}.jpg`);
   const watchScreens = ["01", "02", "03", "04"].map((n) => `/images/app-screens/rubydays/${rubyLocale}/watch/${n}.jpg`);
   const serviceCards = s.services
     .map(
@@ -204,8 +210,8 @@ function buildHome(lang, c) {
     .join("");
   const appCases = [
     projectCard({ id: "profitfairy", index: 1, icon: "/images/ProfitFairy_icon.png", title: c.pf_title, intro: s.pf_intro, features: s.pf_features, storeUrl: "https://apps.apple.com/app/id6740332215", screenPaths: pfScreens, c, s }),
-    projectCard({ id: "rubydays", index: 2, icon: rubyIconSrc, title: c.ruby_title, intro: s.ruby_intro, features: s.ruby_features, storeUrl: "https://apps.apple.com/app/id6752606069", screenPaths: rubyScreens, c, s, inverse: true }),
-    projectCard({ id: "aios", index: 3, icon: aiosIconSrc, title: c.aios_title, intro: s.aios_intro, features: s.aios_features, storeUrl: "https://apps.apple.com/app/id6745821288", screenPaths: aiosScreens, c, s }),
+    projectCard({ id: "rubydays", index: 2, icon: rubyIconSrc, title: c.ruby_title, intro: s.ruby_intro, features: s.ruby_features, storeUrl: "https://apps.apple.com/app/id6752606069", screenPaths: rubyScreens, watchScreens, c, s, inverse: true }),
+    projectCard({ id: "aios", index: 3, icon: aiosIconSrc, title: c.aios_title, intro: s.aios_intro, features: s.aios_features, storeUrl: "https://apps.apple.com/app/id6745821288", screenPaths: aiosScreens, screenCaptions: s.aios_screens, c, s }),
   ].join("");
   return `<!DOCTYPE html>
 <html lang="${c.htmlLang}">
@@ -261,7 +267,6 @@ ${analyticsHead}
         <section class="work-section section-block" id="work" aria-labelledby="work-title">
             <div class="section-heading"><div><p class="eyebrow">${esc(s.work_eyebrow)}</p><h2 id="work-title">${esc(s.work_title)}</h2></div><p>${esc(s.work_intro)}</p></div>
             ${appCases}
-            <section class="watch-feature" aria-labelledby="watch-title"><div class="watch-copy"><p class="eyebrow">${esc(s.watch_eyebrow)}</p><h3 id="watch-title">${esc(s.watch_title)}</h3><p>${esc(s.watch_intro)}</p><a class="text-link" href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener">${esc(s.app_store)} <span aria-hidden="true">↗</span></a></div><div class="watch-rail">${screenshotRail(watchScreens, s.watch_screen_label, s.image_alt)}</div></section>
         </section>
 
         <section class="services-section section-block" id="services" aria-labelledby="services-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.services_eyebrow)}</p><h2 id="services-title">${esc(s.services_title)}</h2></div><p>${esc(s.services_intro)}</p></div><div class="service-grid">${serviceCards}</div></section>
@@ -272,9 +277,9 @@ ${analyticsHead}
 
         <section class="more-section section-block" aria-labelledby="more-title"><div class="section-heading"><div><p class="eyebrow">${esc(s.more_eyebrow)}</p><h2 id="more-title">${esc(s.more_title)}</h2></div></div><div class="sticker-list">${stickerItems}</div></section>
 
-        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">${esc(s.contact_eyebrow)}</p><h2 id="contact-title">${esc(s.contact_title)}</h2><p>${esc(s.contact_intro)}</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com">${esc(s.contact_email)} <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://x.com/Ans1LBi" target="_blank" rel="noopener" aria-label="${esc(s.contact_label)}">${esc(s.contact_x)} <span aria-hidden="true">↗</span></a></div></section>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">${esc(s.contact_eyebrow)}</p><h2 id="contact-title">${esc(s.contact_title)}</h2><p>${esc(s.contact_intro)}</p><div class="contact-actions"><a class="button button-primary" href="mailto:hi@anselbi.com?subject=${encodeURIComponent(s.project_email_subject)}">${esc(s.contact_email)} <span aria-hidden="true">↗</span></a><a class="social-profile-link" href="https://x.com/Ans1LBi" target="_blank" rel="noopener">${esc(s.contact_x)} <span aria-hidden="true">↗</span></a></div></section>
 
-        <div class="privacy-footer"><a href="mailto:hi@anselbi.com">${esc(s.footer_support)}</a><a href="${privacyPath}" class="privacy-link">${esc(s.footer_privacy)}</a></div>
+        <div class="privacy-footer"><a href="mailto:hi@anselbi.com?subject=${encodeURIComponent(s.app_support_subject)}">${esc(s.footer_support)}</a><a href="${privacyPath}" class="privacy-link">${esc(s.footer_privacy)}</a></div>
     </div>
 </main>
 
