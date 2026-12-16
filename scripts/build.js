@@ -47,7 +47,8 @@ const portraitSrc = `/images/ansel_portrait.png?v=${crypto
   .digest("hex")
   .slice(0, 8)}`;
 
-const faviconHead = `    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+const faviconHead = `    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">`;
 
@@ -221,13 +222,13 @@ function buildHome(lang, c) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>${esc(c.title)}</title>
-    <meta name="description" content="${esc(s.hero_intro)}">
+    <meta name="description" content="${esc(s.seo_description)}">
     <meta name="keywords" content="${esc(c.keywords)}">
 ${hreflangTags(lang, "home")}
     <meta property="og:type" content="website">
     <meta property="og:url" content="${SITE}${c.path}">
     <meta property="og:title" content="${esc(c.title)}">
-    <meta property="og:description" content="${esc(s.hero_intro)}">
+    <meta property="og:description" content="${esc(s.seo_description)}">
     <meta property="og:locale" content="${OG_LOCALES[lang]}">
     <meta property="og:image" content="${SITE}/images/ansel_portrait.png">
 ${faviconHead}
