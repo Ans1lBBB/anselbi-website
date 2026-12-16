@@ -76,6 +76,29 @@ function stickerStoreBadge(appId) {
   return `<div class="store-badge"><a href="https://apps.apple.com/app/id${esc(appId)}" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" style="height:36px;" alt="App Store"></a></div>`;
 }
 
+const appFilms = {
+  profitfairy: [
+    ["ProfitFairy 01", "profitfairy-haggle.mp4"],
+    ["ProfitFairy 02", "profitfairy-01.mp4"],
+    ["ProfitFairy 03", "profitfairy-02.mp4"],
+    ["ProfitFairy 04", "profitfairy-holiday.mp4"],
+  ],
+  rubydays: [
+    ["RubyDays 01", "rubydays-01.mp4"],
+    ["RubyDays 02", "rubydays-02.mp4"],
+  ],
+  aios: [["AIOS Sea 01", "aios-sea-merge.mp4"]],
+};
+
+function filmGallery(films, label) {
+  return `<div class="film-gallery" aria-label="${esc(label)}">${films
+    .map(
+      ([title, file]) =>
+        `<figure class="film-item"><video controls playsinline preload="none" aria-label="${esc(title)}"><source src="/images/app-films/${file}" type="video/mp4"></video><figcaption>${esc(title)}</figcaption></figure>`
+    )
+    .join("")}</div>`;
+}
+
 function hreflangTags(currentLang, pageType) {
   const paths =
     pageType === "home"
@@ -178,9 +201,9 @@ ${analyticsHead}
             <h2>${esc(c.apps_title)}</h2>
         </div>
         <div class="grid-3">
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">${esc(c.pf_title)}</div><div class="work-sub">${esc(c.pf_sub)}</div><div class="work-desc">${esc(c.pf_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="${rubyIconSrc}" alt="${esc(c.ruby_title)}"></div><div class="card-info"><div class="work-title">${esc(c.ruby_title)}</div><div class="work-sub">${esc(c.ruby_sub)}</div><div class="work-desc">${esc(c.ruby_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="${aiosIconSrc}" alt="${esc(c.aios_title)}"></div><div class="card-info"><div class="work-title">${esc(c.aios_title)}</div><div class="work-sub">${esc(c.aios_sub)}</div><div class="work-desc">${esc(c.aios_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">${esc(c.pf_title)}</div><div class="work-sub">${esc(c.pf_sub)}</div><div class="work-desc">${esc(c.pf_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.profitfairy, c.film_label)}</div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="${rubyIconSrc}" alt="${esc(c.ruby_title)}"></div><div class="card-info"><div class="work-title">${esc(c.ruby_title)}</div><div class="work-sub">${esc(c.ruby_sub)}</div><div class="work-desc">${esc(c.ruby_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.rubydays, c.film_label)}</div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="${aiosIconSrc}" alt="${esc(c.aios_title)}"></div><div class="card-info"><div class="work-title">${esc(c.aios_title)}</div><div class="work-sub">${esc(c.aios_sub)}</div><div class="work-desc">${esc(c.aios_desc)}</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div>${filmGallery(appFilms.aios, c.film_label)}</div>
         </div>
 
         <div id="stickers-title" class="section-header">

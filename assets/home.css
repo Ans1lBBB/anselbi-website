@@ -264,6 +264,10 @@ html[lang="zh-CN"] .sticker-name-zh {
 .work-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
 .work-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 12px; letter-spacing: 0.5px; }
 .work-desc { font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; margin-bottom: 20px; }
+.film-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 20px 22px; }
+.film-item { min-width: 0; margin: 0; }
+.film-item video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: radial-gradient(ellipse at 50% 35%, #38342e, #0d0d0d 72%); border: 1px solid rgba(201,170,123,0.22); border-radius: 10px; }
+.film-item figcaption { padding-top: 8px; color: #9e9589; font-size: 0.65rem; letter-spacing: 0.08em; text-align: center; }
 .store-badge img { height: 42px; width: auto; border-radius: 10px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .grid-stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
@@ -370,6 +374,8 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
     .list-detail { font-size: 0.8rem; }
     .list-item { gap: 12px; }
     .work-title { font-size: 1.15rem; }
+    .film-gallery { gap: 9px; padding: 0 16px 18px; }
+    .film-item figcaption { font-size: 0.6rem; }
     .work-desc { font-size: 0.8rem; }
     .sticker-name-zh { font-size: 0.9rem; }
     .sticker-sub { font-size: 0.65rem; }

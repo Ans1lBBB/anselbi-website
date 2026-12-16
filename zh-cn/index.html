@@ -292,6 +292,10 @@ html[lang="zh-CN"] .sticker-name-zh {
 .work-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
 .work-sub { font-size: 0.7rem; color: #c9aa7b; margin-bottom: 12px; letter-spacing: 0.5px; }
 .work-desc { font-size: 0.85rem; color: #b8b0a2; line-height: 1.6; margin-bottom: 20px; }
+.film-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 20px 22px; }
+.film-item { min-width: 0; margin: 0; }
+.film-item video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: radial-gradient(ellipse at 50% 35%, #38342e, #0d0d0d 72%); border: 1px solid rgba(201,170,123,0.22); border-radius: 10px; }
+.film-item figcaption { padding-top: 8px; color: #9e9589; font-size: 0.65rem; letter-spacing: 0.08em; text-align: center; }
 .store-badge img { height: 42px; width: auto; border-radius: 10px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .grid-stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
@@ -398,6 +402,8 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
     .list-detail { font-size: 0.8rem; }
     .list-item { gap: 12px; }
     .work-title { font-size: 1.15rem; }
+    .film-gallery { gap: 9px; padding: 0 16px 18px; }
+    .film-item figcaption { font-size: 0.6rem; }
     .work-desc { font-size: 0.8rem; }
     .sticker-name-zh { font-size: 0.9rem; }
     .sticker-sub { font-size: 0.65rem; }
@@ -431,7 +437,7 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
         <div class="hero">
             <div class="hero-photo">
                 <div class="portrait-frame">
-                    <img src="/images/ansel_portrait.png?v=9d7f0741" alt="Ansel Bi">
+                    <img src="/images/ansel_portrait.png?v=bb7b52c2" alt="Ansel Bi">
                 </div>
             </div>
             <div class="name-title">
@@ -447,9 +453,9 @@ footer { text-align: center; padding: 24px 0 40px; font-size: 0.7rem; color: #6a
             <h2>原创应用</h2>
         </div>
         <div class="grid-3">
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">ProfitFairy 毛利率和定价计算器</div><div class="work-sub">成本、售价、折扣、平台费与净利润试算</div><div class="work-desc">给一个人或两三个人小团队的定价决策工具。报价前先看清真实毛利，把成本、售价、折扣、平台费、运费与税务收进同一张全景图。三栏联动试算，支持正向与逆向定价。内置成本分析与高清长图导出，历史记录完整保存。依装置地区采用熟悉的数字格式，例如 12,345.67。五语系界面，摊商、店面、接案与小团队都能用。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/RubyDays_icon.png?v=834c3040" alt="小主日记：老中医月事养生手札"></div><div class="card-info"><div class="work-title">小主日记：老中医月事养生手札</div><div class="work-sub">看古籍，读节奏，愿天下女子皆得自在</div><div class="work-desc">周期与备孕月历、可上锁手札，以及依周期阶段呈现的养生阁典藏。记录经期、推算排卵与安全期，图表与提醒助你从容规划。养生阁融汇《黄帝内经》《本草纲目》《傅青主女科》《针灸甲乙经》精要，依经期阶段整理起居、典籍饮食、情绪与日常读物。资料存于本机，可选 iCloud 私密同步。文字搭配瞬间照片，Face ID 守护个人内容。古籍摘录仅供日常阅读参考。全程无广告。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
-            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="艾奥斯海"></div><div class="card-info"><div class="work-title">艾奥斯海</div><div class="work-sub">合并潮印，唤醒女神</div><div class="work-desc">在艾奥斯海乘风启航。滑动合并潮印，唤醒三十七位女神，打捞深渊记忆。三大入口涵盖经典合并关卡、深渊记忆轻松小游戏，以及女神法典图鉴收集。海洋主题视觉与治愈氛围，适合碎片时间。Game Center 成就与每日试炼，五语系界面持续更新。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div></div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/ProfitFairy_icon.png" alt="ProfitFairy"></div><div class="card-info"><div class="work-title">ProfitFairy 毛利率和定价计算器</div><div class="work-sub">成本、售价、折扣、平台费与净利润试算</div><div class="work-desc">给一个人或两三个人小团队的定价决策工具。报价前先看清真实毛利，把成本、售价、折扣、平台费、运费与税务收进同一张全景图。三栏联动试算，支持正向与逆向定价。内置成本分析与高清长图导出，历史记录完整保存。依装置地区采用熟悉的数字格式，例如 12,345.67。五语系界面，摊商、店面、接案与小团队都能用。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6740332215" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 01"><source src="/images/app-films/profitfairy-haggle.mp4" type="video/mp4"></video><figcaption>ProfitFairy 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 02"><source src="/images/app-films/profitfairy-01.mp4" type="video/mp4"></video><figcaption>ProfitFairy 02</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 03"><source src="/images/app-films/profitfairy-02.mp4" type="video/mp4"></video><figcaption>ProfitFairy 03</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="ProfitFairy 04"><source src="/images/app-films/profitfairy-holiday.mp4" type="video/mp4"></video><figcaption>ProfitFairy 04</figcaption></figure></div></div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/RubyDays_icon.png?v=834c3040" alt="小主日记：老中医月事养生手札"></div><div class="card-info"><div class="work-title">小主日记：老中医月事养生手札</div><div class="work-sub">看古籍，读节奏，愿天下女子皆得自在</div><div class="work-desc">周期与备孕月历、可上锁手札，以及依周期阶段呈现的养生阁典藏。记录经期、推算排卵与安全期，图表与提醒助你从容规划。养生阁融汇《黄帝内经》《本草纲目》《傅青主女科》《针灸甲乙经》精要，依经期阶段整理起居、典籍饮食、情绪与日常读物。资料存于本机，可选 iCloud 私密同步。文字搭配瞬间照片，Face ID 守护个人内容。古籍摘录仅供日常阅读参考。全程无广告。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6752606069" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="RubyDays 01"><source src="/images/app-films/rubydays-01.mp4" type="video/mp4"></video><figcaption>RubyDays 01</figcaption></figure><figure class="film-item"><video controls playsinline preload="none" aria-label="RubyDays 02"><source src="/images/app-films/rubydays-02.mp4" type="video/mp4"></video><figcaption>RubyDays 02</figcaption></figure></div></div>
+            <div class="work-card"><div class="card-media"><img class="app-icon" src="/images/AIOS_icon.png?v=9cfe6de2" alt="艾奥斯海"></div><div class="card-info"><div class="work-title">艾奥斯海</div><div class="work-sub">合并潮印，唤醒女神</div><div class="work-desc">在艾奥斯海乘风启航。滑动合并潮印，唤醒三十七位女神，打捞深渊记忆。三大入口涵盖经典合并关卡、深渊记忆轻松小游戏，以及女神法典图鉴收集。海洋主题视觉与治愈氛围，适合碎片时间。Game Center 成就与每日试炼，五语系界面持续更新。</div><div class="store-badge"><a href="https://apps.apple.com/app/id6745821288" target="_blank" rel="noopener"><img src="/images/Download_on_the_App_Store_Badge.png" alt="App Store"></a></div></div><div class="film-gallery" aria-label="App 影像"><figure class="film-item"><video controls playsinline preload="none" aria-label="AIOS Sea 01"><source src="/images/app-films/aios-sea-merge.mp4" type="video/mp4"></video><figcaption>AIOS Sea 01</figcaption></figure></div></div>
         </div>
 
         <div id="stickers-title" class="section-header">
